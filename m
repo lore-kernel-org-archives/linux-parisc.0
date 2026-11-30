@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.71.208.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.71.212.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003099;
-	b=slHqwRUAMeF65eZG+srVL4lK7ynn3ItoFIB4n282+VAvV0OC24ihww4goZ4Q6EXc3tTi
-	 7GtCr8Db/e0Lz0LLh1PP+Cgibylm2dmE2YubI4RIhd+I87s1JEjkhp6u+rLJo4IaZlGV8
-	 KLNfZw5x1YJldoOJoDa/xJyoYtTGjZVhxxvUNHpPWBvfbo4c+wDlDgeymdgDQ29FieB3V
-	 OjUXtRLXwPmQ5x34+8PKyRXffxKvhKufft5ApNtM/1iPu7Qp4kIYZbhKOhEPI+1PDuuGk
-	 hAwAw8VgprGGJ9iFrD80sRwDvXZq0gaHh0Xa3RWoUbzq8TnN0dN7Kpv7tt5KqPjgBRQ==
+	t=1796005062;
+	b=jGeoIndZu+sFMobwpn9Qmyvlo9KoTvoiGuBoDJYSR+Ejqt9MWU995VnepCqzH5bDFQAh
+	 WJAtTHjH6ALPdiVxSEVldjsOzmNy1u7U1ENDoXet7sK5Fz9OAm9hvgvtNjAtZcxqIUZa+
+	 5sODWFe+ys6PxH7srQr8jadWa+qq/SPRxr84MFMsIphuSoksUHear40j/nB5BwQ6z1sUK
+	 qzSel+VdPG7Gml9PiaTDq5digfkZTgsQru++MVoapuFNmK/T9LwWigaEOSv5yggX7Nyyn
+	 ncfYR88mETut4Jsh0xAZhamRzgitgvLW+LxoejACS3K248zi9tZed+TfbVtpYRg0J9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005062;
 	h=DMARC-Filter:DKIM-Signature:X-RG-SOPHOS:X-RG-VADE-SC:X-RG-VADE:
 	 X-Originating-IP:X-RG-Env-Sender:X-RG-Rigid:X-RazorGate-Vade:
 	 X-RazorGate-Vade-Verdict:X-RazorGate-Vade-Classification:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:References:
+	 Content-Language:Cc:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IDpEPejAjrdWagRVxiqZOTwzRZ2PstppZI/ztq1hKnc=;
-	b=5NuKJ5T8uu2g6suPoSslz6yLnYfsbmLFUwAX6Waoz4ya2khjI7lg3vW7rBmxrT+DJilP
-	 VhCpZtSs1qkxGii9qugRLfkKYqBUVgjw3pbODhteslW03shf6glItg0MoIy098+sNyamC
-	 G0SqQFCVfMH809moR4SJOaG9e5nNHFsOrYxqRtGm/Z0QnCuoW9fr2g5q2Lv0w2EV7GZLQ
-	 Pjh4Byfcs5/ETv3Q2TvwnwB/oDHqte9G9i9zqzGNGerJBDb3meJ4H4LnhDERPBo7Xs7Vg
-	 3W+h0gDVFgFNhXU8pCDhIHGhUUpPvSOhWk2GKYK43eSBbegQUXCJvimoicTjQu+rBSg==
+	bh=dyKkogMOAOJa1iBL2dS0kuOBsv13oWOMobPP20FcLLA=;
+	b=dFQehzA+TwEhjiroX9xaxItFBhiS0GIbG6y7LgiCvZlyON0HrowKs5bW2HGzSWzRoioR
+	 0A3lfmbQ5YtkiT7/TrmSfnEUw9MP6JS/3/o4P6t/0xVpOC1CMnJsOJ80PXwk84uWycq1N
+	 84d7pI3x2GBb1hqMTAMNQJio2onElmk93Zcu13CgNJtt4h9R7IA43mYMw+6Vwv73vP3u3
+	 ncGDVn7qyFK+MELwRSEdb+RmiyNxWdZjLeBicPPYYrstMldMHYC+u80lR++4AaVzQj428
+	 NTg8Z+1LmmJHnnxVoXFh2gg4pUWJkme1wGTPw9Su1xaHSRwXXpaTVcJIuycC6i0gBow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bell.net;
 	spf=pass smtp.mailfrom=bell.net;
-	dkim=pass header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=0iqajl2p;
-	arc=none smtp.remote-ip=209.71.208.12
-Received: from cmx-mtlrgo002.bell.net (mta-mtl-002.bell.net [209.71.208.12])
+	dkim=pass header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=pG06dfPn;
+	arc=none smtp.remote-ip=209.71.212.43
+Received: from cmx-torrgo001.bell.net (mta-tor-006.bell.net [209.71.212.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBF1606A31C
-	for <linux-parisc@vger.kernel.org>; Mon, 30 Nov 2026 01:44:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFBF1606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC32606A31C
+	for <linux-parisc@vger.kernel.org>; Mon, 30 Nov 2026 02:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC32606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bell.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bell.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=0iqajl2p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bell.net; s=selector1; t=1796003098; 
-        bh=IDpEPejAjrdWagRVxiqZOTwzRZ2PstppZI/ztq1hKnc=;
-        h=Message-ID:Date:MIME-Version:Subject:To:References:From:In-Reply-To:Content-Type;
-        b=0iqajl2pP87QcufiOwmB1MoJm3Ylg20Iy2MDVi+60sNoJfOiimXCrIKemgI++oQ6tGr8tFwyNrICNM9VZ7Ek5w+I6tBtDZk3+eOs2EdGT0cOAtiqB5h70AtzxmaMGUufjGS5bN/zYREG4T4PJUahrXfv0hbGSK3ZUWNGR2Us78dMd+IXU/lO1bUn8PzygKMDRjAZBduYlzxJhcTFbWRSR/w4svcRmWqb73AJ5ufiUJGwFgHSu0a9MBkin1iP+FQMq2AnqIAaOzmFsUYUim/BQiM0V3VyeHM3x7t0xRGyuzYEux09t1S/EQ/Qx6A1wqPhGvU797I99cSo3wOpQ0nvzA==
+	dkim=pass (2048-bit key, unprotected) header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=pG06dfPn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bell.net; s=selector1; t=1796005061; 
+        bh=dyKkogMOAOJa1iBL2dS0kuOBsv13oWOMobPP20FcLLA=;
+        h=Message-ID:Date:MIME-Version:Subject:From:To:References:In-Reply-To:Content-Type;
+        b=pG06dfPnLuhRJc8kjst+vesDucOcg4UMSzttJCY9Ebjg9sHWsG3VL08hJi7gxqfpASV0BghIUKCGGKiC4P2NqQ7X4LmubwtmZ6llrG0QT+fy7LsGZboxMw4j/x62s+c5Y5nUMqtrvZTVb0OED5UuWm2IJCbe/+1IZujEkTFg1/4doCDfLQIYl12qjjQKC9Nuyy/nD0/x2gHC8y934ksaQgwDAMg3j+HFBw6PTYk2S7uCBYlGTE6TWJVl5hD/5LnXqo5UnGkIgG3OWvhF7KEMGBEi6oaA8f+IYnW5oaw2X3gtLM9hvrHxL/q4klK66wO69J96fBWW1kTPT0MQLDCkVg==
 X-RG-SOPHOS: Clean
 X-RG-VADE-SC: 0
 X-RG-VADE: Clean
 X-RG-Env-Sender: dave.anglin@bell.net
-X-RG-Rigid: 6ADAFE9202A21BDF
-X-RazorGate-Vade: dmFkZTGQysYuKSarjcCIVMJBUMOZg3Q1SZ5p9R/+RO7ccrVkEtPo8P8LPDunsrT0637T744ZnmAt0H2Bs/p3UEV5a8GcgJeFVWZE/OeMS3mUE/lSMHxvrRq0H6f5g3DS5damqffpzRpfRK2fFArDTFGuQTznX18XDJGbp80AD/hHaice9nSVeD505N15PqA6TkWATsQ7qt+exvesxzxMJDMgOFeN0UjWbBscEMIKsO9iT8b+s7VRgviE/puvcZFA6tu1oaNlHZWOxtOKK7yjywF8XlAGhdOB4BpXraCMDMwBdAtEDDMHnmj5kwhje6ajctqJFtz+3b7jUpe2CBZqP10iJoh8gYUV6XEkncShWRK5YP9kJ0SL0QwO3HP8S8dFT531qbl63UYUd3BR3ExQvUsqt0ipaoMcv5vhRujpAkQzsQQRrsL+Ao5VpBG4czK8YgWAhQRYcdseXYXc7RJCVmouREoe1shAYivpBQcc8mOijo8Ko5mCa8LjJXaI/nz+Yz5MTtNj0/8NzhoU2TLCxmBfbNKq/I48vRW0WPMEL9zJofkY92qOuToG7ByL3hVqw/abxqKqqtWlAmLYJZASnrEENnFadgvbaAXLch8xbuLYtOBjNNvb8FJqt2v5pczwEuacLPKzHyE9lCO3vN03qFxa5u72tG0iAQTGRYVVxYogrus35Q
+X-RG-Rigid: 6AE7633903136B05
+X-RazorGate-Vade: dmFkZTEhJAbGMB+7SWqwb4ml42rkEw9ZSOS3PbMTXJ3qmJwdlyi7HBkfuOZdw1mEqbch6PDZTmugi2fwAlZmC6jWXdBTVSkUlynozQccRXLzE4CnY1COQYVcy2UQ9AXGlmPQvxh1CjV/buP5zje6BM7lCE1X2cN2tYk1J6fjkH9OS7JnregYIRQ/PjtcA+pRzG50Smwv+s9gCoWBeBZ5dkdwHlSwiC1nf+yGE/RnrjBt9E0htGYzrLB2ZGcYkz99FAoQ7rtLWmEhmBgHEeNTwrlUAEkzHogbmzmh1kSjdutmDW9HylWVT+dvEHwmADlVMnvCkbxLb8Tl8sV9EgMZg8wB7RqgYv9MgFNyAG05oqEBi5N75BYPYxq48W4kdb9n3SGcL1BhfUrUy1gS1jFQbO1Lee43mxI3inR+RajQAFKir2+KEyiE59x+xyYy9v1oEmY6Vv9Wp0qKU7ay3jgWQkKgM1gmIbJWe6v/zyUDu4wkg+pqsbJm2a8hkPdFY6X47cgeMm3l4nZ7MYd40eyNaGSki/VX8L5AngC0YrcHXsaIxO2yfl5P519d/MSOkltReZhEI+NpjGjM4ycdUPHVpu4krphU3Mthn/f0zByeQStZzu0c9BBDwvHr0GI6oQnzPwmuJUvxDVS06eT/xlDIghosneLE9yq9srYKRifVnBFjD1YrIg
 X-RazorGate-Vade-Verdict: clean 0
 X-RazorGate-Vade-Classification: clean
-Received: from [192.168.2.49] (70.52.161.120) by cmx-mtlrgo002.bell.net (authenticated as dave.anglin@bell.net)
-        id 6ADAFE9202A21BDF; Sun, 29 Nov 2026 20:44:51 -0500
-Message-ID: <a57a5e11-8783-4c48-8473-1ad93063c6f8@bell.net>
-Date: Sun, 29 Nov 2026 20:44:51 -0500
+Received: from [192.168.2.49] (70.52.161.120) by cmx-torrgo001.bell.net (authenticated as dave.anglin@bell.net)
+        id 6AE7633903136B05; Sun, 29 Nov 2026 21:17:35 -0500
+Message-ID: <352933bd-45f2-4201-8643-dab000f70e66@bell.net>
+Date: Sun, 29 Nov 2026 21:17:35 -0500
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -64,10 +64,12 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [SPAM] [PATCH] parisc: Mark cr16 clocksource unstable on SMP
  again
+From: John David Anglin <dave.anglin@bell.net>
 To: linux-parisc@vger.kernel.org
 References: <20261126-parisc-cr16-smp-v1-1-fb8e1f730eca@gmail.com>
-From: John David Anglin <dave.anglin@bell.net>
+ <a57a5e11-8783-4c48-8473-1ad93063c6f8@bell.net>
 Content-Language: en-US
+Cc: Matt Turner <mattst88@gmail.com>, Helge Deller <deller@gmx.de>
 Autocrypt: addr=dave.anglin@bell.net; keydata=
  xsFNBFJfN1MBEACxBrfJ+5RdCO+UQOUARQLSsnVewkvmNlJRgykqJkkI5BjO2hhScE+MHoTK
  MoAeKwoLfBwltwoohH5RKxDSAIWajTY5BtkJBT23y0hm37fN2JXHGS4PwwgHTSz63cu5N1MK
@@ -111,90 +113,120 @@ Autocrypt: addr=dave.anglin@bell.net; keydata=
  XV2KRzaE359RgbM3pNEViXp3NclPYmeu+XI8Ls/y6tSq5e/o/egktdyJj+xvAj9ZS18b10Jp
  e67qK8wZC/+N7LGON05VcLrdZ+FXuEEojJWbabF6rJGN5X/UlH5OowVFEMhD9s31tciAvBwy
  T70V9SSrl2hiw38vRzsl
-In-Reply-To: <20261126-parisc-cr16-smp-v1-1-fb8e1f730eca@gmail.com>
+In-Reply-To: <a57a5e11-8783-4c48-8473-1ad93063c6f8@bell.net>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi,
+Following up on my previous message: on my rp3440 (SMP), cr16 is the only hardware
+clocksource available (there is no 64-bit platform counter):
+$ cat /sys/devices/system/clocksource/clocksource0/available_clocksource
+cr16
 
-Did you check whether ntp syncs with this change?
+Marking clocksource_cr16 with CLOCK_SOURCE_UNSTABLE and rating = 0 on SMP forces
+the kernel to fall back to jiffies, which is too coarse for ntpd to discipline the
+clock (producing the ~320-750 ms offsets and ~400 ms jitter above).  After reverting
+this patch so cr16 remains the active clocksource, ntpd syncs cleanly with
+sub-millisecond offset and jitter:
 
 dave@mx3210:~/gnu/gcc/gcc$ ntpq
 ntpq> peers
      remote           refid      st t when poll reach   delay   offset   jitter
 ===============================================================================
- time.nrc.ca     132.246.11.233   2 u   10   64    1  16.9890 322.8841 415.8595
- time.cloudflare 10.70.8.36       3 u   10   64    1   3.9136 323.0037 422.1554
- time.cloudflare 10.70.8.36       3 u    9   64    1   3.9537 750.5569 411.6891
- ntp2.torix.ca   .PTP0.           1 u    8   64    1  23.8445 748.7844 294.9728
- zero.gotroot.ca 38.39.162.140    2 u    7   64    1  58.8008 758.6313 266.1229
-ntpq> quit
++time13.nrc.ca   132.246.11.233   2 u   45   64  377  18.1744   0.1666   0.3055
+-s-216-232-132-1 216.232.132.102  2 u   52   64  377  59.3704   1.3913   0.3310
+*ntp1.yul.canix. .PTP.            1 u   52   64  377   5.2611  -0.2417   0.3823
+-s-216-232-132-1 .PPS.            1 u   52   64  377  59.9847   1.4720   0.8548
++mctnnbsa45w-142 .PPS.            1 u   50   64  377  23.3632  -0.5432   0.6421
+
+Perhaps cr16 should only be marked unstable/downgraded on SMP if another higher-resolution
+clocksource is actually registered, rather than falling back to jiffies.
 
 Dave
 
-On 2026-11-26 9:38 p.m., Matt Turner wrote:
-> Commit 340233dcc016 ("parisc: Mark cr16 clock unstable on all SMP
-> machines") stopped the kernel from using cr16 as its clocksource on SMP,
-> because the cr16 interval timers of different CPUs are not synchronized.
-> Commit b5ff52be8913 ("parisc: Convert to generic clockevents") moved the
-> clocksource registration into time_init() and dropped that check, so
-> SMP machines use cr16 for timekeeping again.
+On 2026-11-29 8:44 p.m., John David Anglin wrote:
+> Hi,
 > 
-> On a C8000 with two PA-8900s, the cr16 timers of all four CPUs differ,
-> by 0.5 seconds between the cores of one processor and by almost 3
-> seconds across processors. With cr16 as the clocksource, time jumps
-> backwards whenever a task moves to another CPU, and systemd-journald
-> keeps rotating its journal with "Time jumped backwards".
+> Did you check whether ntp syncs with this change?
 > 
-> Register the clocksource from a device_initcall() again, once the
-> secondary CPUs are online, and mark it unstable on SMP as before.
+> dave@mx3210:~/gnu/gcc/gcc$ ntpq
+> ntpq> peers
+>      remote           refid      st t when poll reach   delay   offset   jitter
+> ===============================================================================
+>  time.nrc.ca     132.246.11.233   2 u   10   64    1  16.9890 322.8841 415.8595
+>  time.cloudflare 10.70.8.36       3 u   10   64    1   3.9136 323.0037 422.1554
+>  time.cloudflare 10.70.8.36       3 u    9   64    1   3.9537 750.5569 411.6891
+>  ntp2.torix.ca   .PTP0.           1 u    8   64    1  23.8445 748.7844 294.9728
+>  zero.gotroot.ca 38.39.162.140    2 u    7   64    1  58.8008 758.6313 266.1229
+> ntpq> quit
 > 
-> Fixes: b5ff52be8913 ("parisc: Convert to generic clockevents")
-> Cc: stable@vger.kernel.org # v6.12+
-> Signed-off-by: Matt Turner <mattst88@gmail.com>
-> ---
->  arch/parisc/kernel/time.c | 22 +++++++++++++++++++---
->  1 file changed, 19 insertions(+), 3 deletions(-)
+> Dave
 > 
-> diff --git a/arch/parisc/kernel/time.c b/arch/parisc/kernel/time.c
-> index 71c9d5426995..c14fb9002cdd 100644
-> --- a/arch/parisc/kernel/time.c
-> +++ b/arch/parisc/kernel/time.c
-> @@ -229,7 +229,23 @@ void __init time_init(void)
->  
->  	/* check for free-running 64-bit platform counter */
->  	parisc_find_64bit_counter();
-> -
-> -	/* register at clocksource framework */
-> -	clocksource_register_hz(&clocksource_cr16, cr16_clock_freq);
->  }
-> +
-> +/*
-> + * Registered once the secondary CPUs are up: time_init() runs before that,
-> + * when num_online_cpus() is still 1.
-> + */
-> +static int __init init_cr16_clocksource(void)
-> +{
-> +	/* The cr16 interval timers are not synchronized across CPUs. */
-> +	if (num_online_cpus() > 1 && !running_on_qemu) {
-> +		clocksource_cr16.name = "cr16_unstable";
-> +		clocksource_cr16.flags = CLOCK_SOURCE_UNSTABLE;
-> +		clocksource_cr16.rating = 0;
-> +	}
-> +
-> +	clocksource_register_hz(&clocksource_cr16, cr16_clock_freq);
-> +
-> +	return 0;
-> +}
-> +device_initcall(init_cr16_clocksource);
+> On 2026-11-26 9:38 p.m., Matt Turner wrote:
+>> Commit 340233dcc016 ("parisc: Mark cr16 clock unstable on all SMP
+>> machines") stopped the kernel from using cr16 as its clocksource on SMP,
+>> because the cr16 interval timers of different CPUs are not synchronized.
+>> Commit b5ff52be8913 ("parisc: Convert to generic clockevents") moved the
+>> clocksource registration into time_init() and dropped that check, so
+>> SMP machines use cr16 for timekeeping again.
+>>
+>> On a C8000 with two PA-8900s, the cr16 timers of all four CPUs differ,
+>> by 0.5 seconds between the cores of one processor and by almost 3
+>> seconds across processors. With cr16 as the clocksource, time jumps
+>> backwards whenever a task moves to another CPU, and systemd-journald
+>> keeps rotating its journal with "Time jumped backwards".
+>>
+>> Register the clocksource from a device_initcall() again, once the
+>> secondary CPUs are online, and mark it unstable on SMP as before.
+>>
+>> Fixes: b5ff52be8913 ("parisc: Convert to generic clockevents")
+>> Cc: stable@vger.kernel.org # v6.12+
+>> Signed-off-by: Matt Turner <mattst88@gmail.com>
+>> ---
+>>  arch/parisc/kernel/time.c | 22 +++++++++++++++++++---
+>>  1 file changed, 19 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/arch/parisc/kernel/time.c b/arch/parisc/kernel/time.c
+>> index 71c9d5426995..c14fb9002cdd 100644
+>> --- a/arch/parisc/kernel/time.c
+>> +++ b/arch/parisc/kernel/time.c
+>> @@ -229,7 +229,23 @@ void __init time_init(void)
+>>  
+>>  	/* check for free-running 64-bit platform counter */
+>>  	parisc_find_64bit_counter();
+>> -
+>> -	/* register at clocksource framework */
+>> -	clocksource_register_hz(&clocksource_cr16, cr16_clock_freq);
+>>  }
+>> +
+>> +/*
+>> + * Registered once the secondary CPUs are up: time_init() runs before that,
+>> + * when num_online_cpus() is still 1.
+>> + */
+>> +static int __init init_cr16_clocksource(void)
+>> +{
+>> +	/* The cr16 interval timers are not synchronized across CPUs. */
+>> +	if (num_online_cpus() > 1 && !running_on_qemu) {
+>> +		clocksource_cr16.name = "cr16_unstable";
+>> +		clocksource_cr16.flags = CLOCK_SOURCE_UNSTABLE;
+>> +		clocksource_cr16.rating = 0;
+>> +	}
+>> +
+>> +	clocksource_register_hz(&clocksource_cr16, cr16_clock_freq);
+>> +
+>> +	return 0;
+>> +}
+>> +device_initcall(init_cr16_clocksource);
+>>
+>> ---
+>> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+>> change-id: 20261126-parisc-cr16-smp-c6327c4c178e
+>>
+>> Best regards,
+>> --  
+>> Matt Turner <mattst88@gmail.com>
 > 
-> ---
-> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-> change-id: 20261126-parisc-cr16-smp-c6327c4c178e
 > 
-> Best regards,
-> --  
-> Matt Turner <mattst88@gmail.com>
 
 
 -- 
