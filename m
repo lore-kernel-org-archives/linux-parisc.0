@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.71.212.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232865;
-	b=gIt9szsEvf2YMh3aB5xLdkMwGDvfCtIUQFu/wYsaxxH3uNOnPJTbuC1vbrUqv5N08db8
-	 CL2xl5npGT5ryBFCDsn9tB2lSSK/eUlo5mobWoAhxMLbwJ2ZpWyDPlsLS1nRtOfWIwugz
-	 vFbWAYrtBvuhy7d3LItGpj9vpHysO6I+wRO6lkL6Qd1iLY5tGZTGHHoq0esHOyca8/Nbe
-	 u9FIVbTVQqca8V0hNt8xmkyrBiEHSp2/6LzqVcKg1NUfcoMZKiEm8QzbtjrSzCkopWC3O
-	 hR1rUwVkDtl8HNxJz6KpEsfl4nwcEfXQTbDn/PGjqcYohA1g6AZkd/a4xo8vDHKE7vw==
+	t=1796234514;
+	b=V8inDmfGqmSKG6WCnfvOoYTLpB6ckjGtxXPSAEg9pk7uAraIIdA0x8vyei0eGjlJyfQv
+	 1fAeeXFkTc9ymV0rdT3pTnvgPxNXUtbAlQ3F20Wb65pA481QxhV1dIxIDfCx9Sr8Fc06W
+	 vcFabT8Bel1x7mwBrJYFcRmfEAb/3FPRtJ6qOSSHnZQORWXLQ5w+9+YxXx4MKkjab1iby
+	 xZB0Swunb+ML2XulJ1hZ/VCDpCjgh+2Oew2sF5CB7ANdhFBC8iv9qW+ohBM332GyKkbW8
+	 ZrB83VgqWM6PYjahpJBGxhv2ylFFanDv0snLGQrbJjdiBKPAuBBLn+ZfIjw9wxfgXEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232865;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	b=WxbzN0zQqNhK/rP86L3W5qftBgSQeNltUA+KYtuwBdjWCQpH0vosyztoIpqpLsYEsq0u
-	 zNy2RVo6ZQNXqMjhdhrKIQxBxyDHb5SyxHZVCgj3LmbZICn73MrLZU4BqXnWNh7SEFz7T
-	 fNnTHXjz4aCryHs06L1/mm11Bl8uqoVdRAiRt0M3tR7Gc3LoZhXmKpF3coOowZ3dxxAM/
-	 k03ZgY89pH6VrdLRUkm44ZxdcvhhymNOC997BYPl4+66HUm6WtxZxhoa8ZxJdv3+D0xJy
-	 mCXu6aGL5GOajcubZDyd2dMPqVMl6TnU5UBQIzJgZaq3dPrJ6a9GrYcFJyVYDQSC55Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234514;
+	h=DMARC-Filter:DKIM-Signature:X-RG-SOPHOS:X-RG-VADE-SC:X-RG-VADE:
+	 X-Originating-IP:X-RG-Env-Sender:X-RG-Rigid:X-RazorGate-Vade:
+	 X-RazorGate-Vade-Verdict:X-RazorGate-Vade-Classification:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=6QOsff+CWZdpyjK+7ck5TVSIuIFkzG7cyXTAdD6N8IA=;
+	b=D8d4h43YvOyIBluk7+Nj5+MvZUXan8JxeCP3XoN6KezQTIU5hZtyQ3Btf+5ZXZZ1hgE+
+	 BxaRZ19UoKuem5gRTr2zpXZq3hKig42yxqYOi3TkEMbCC/d+OdKAT0Bly2LO6YPbI82Jc
+	 XSniyTXX7wzGjsT2hICKxbTbcZi3QlGxPeO3kVLt9k51E89lAms4vv6YVLxE4KRYfk7OI
+	 CFkt2LbZpn3BAwB8bljMsUblzOTmidgy/nneoaQFSjlFtWrC16P5KBBNI7Fp/ar0cAxHG
+	 QbVM8eTf0XHeDKS4eudHMNxtQYz6wByG6b/9zyQBddqOjzolXrUYkuKz8QEi1hSOLJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bell.net;
+	spf=pass smtp.mailfrom=bell.net;
+	dkim=pass header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=SgvYnaXP;
+	arc=none smtp.remote-ip=209.71.212.29
+Received: from cmx-torrgo001.bell.net (mta-tor-002.bell.net [209.71.212.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CC0606F934;
-	Wed,  2 Dec 2026 17:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CC0606F934
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65620606A322
+	for <linux-parisc@vger.kernel.org>; Wed,  2 Dec 2026 18:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65620606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bell.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bell.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r;
-	Wed,  2 Dec 2026 17:34:23 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232863;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=E4hXEoBKCe7freN8u6bzh0R7pP0qv3XTcAnxq2ROoAr3Qz+cq9A6zoI74wWgFeuXL
-	 GXWpgqf9lgnchzxvdBhFYUGcpWmImsQwNfgDTlT/VRVw+S5BsovK+IgmNdo45PkWDW
-	 8BAMoDO+5QKquLfeVsdL9oPyA34FBgI8k54cWbdE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173422eucas1p1c0bded15d94152e6de9c610fee428531~tgEWPDw3r2217822178eucas1p1l;
-	Wed,  2 Dec 2026 17:34:22 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173420eusmtip2ed0a8144b1650ac721bd003c389ec8bf~tgEUMdS8f1126211262eusmtip2Q;
-	Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:33:02 +0100
-Subject: [PATCH v3 18/18] lib/lz4: leave out lz4hc pattern analysis
+	dkim=pass (2048-bit key, unprotected) header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=SgvYnaXP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bell.net; s=selector1; t=1796234513; 
+        bh=6QOsff+CWZdpyjK+7ck5TVSIuIFkzG7cyXTAdD6N8IA=;
+        h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+        b=SgvYnaXPKLaswDQiq8KYur0JLEwSCGqjzV7mfHvTUJwpCj8WHxdOgQtqeegfRhesVCSJymMTM+AVcyQqSaD3fx8o9P4TMZY5NHDzB2f2U+fEcJLBRdCjSFV1/d3QGOxc2NEG4vbunA6/pv3H/TIcF7hamNEI8SYFp+xuJMEff1E9ZyXzUK0IEwUKr5PysSUDRpzpJpY9yXWETdbmKfjqQQjpZlbmlYDIfli05WQ9VsNCDo8GKq/iZ4QyaAMEjtmYmHclK1XrgquHE9T2zOieRLbwG5k2dBuGogSvkT9SB5d5DBnd07EZYXC4hFDJotZkcetVl8w6wTLdy6fJvUD/dA==
+X-RG-SOPHOS: Clean
+X-RG-VADE-SC: 0
+X-RG-VADE: Clean
+X-RG-Env-Sender: dave.anglin@bell.net
+X-RG-Rigid: 6AE76339035B064A
+X-RazorGate-Vade: dmFkZTFhEnwQrpyY9oEhumx7F8lCYuRPoezk/SKgds0lUUCSeOpWNnx9ncoJyiALySbNR3sdPr8xbizJUDDRqGpVKVwD73W1/e1J4k2xv/ZvR9aFfGHqwoyQapzOgHO1rjDHjqEaPzL/vhFu5NgGO62ZjZVJsOP7RDZ5fjAWVarzxtyB/J5uuNoIU9D68YNxRCrIttzUr3zOvKR7NVwEhoD/I9/tZ4r6Ey8Tl3l0PmzupCTj9CW+yR+1YuUJkRWTF8KCwoIsmshN3hQsWOmGhTfc3QuyKUZ865A44mZX0itabkgbIAgzWC2MGzY9x35v7Glp6ZpXewC1dtZnSsulofhOmFh9oAcxvvqwltpTvKssjEJquZA3H4FMxC2CPVIg465Rdb2vj1gZVwdWelvlxDUquB0N3OduGr0aKMrSFpHkwRMkasxCZKp69ErT07UoNktUHNkHBDzBIzO7NqFF1AqAoaBUf3CmfCGMb6fhXBK8vNV4/3XqZg6Rq7G6ByHPMo/3yc1LIn3g5e+9AqPLHntGHzK99ulO+L6Hwt6CnEmbkbIskLxOM+CQImpxOJgmNiOdvFiqxSQ8+lC4M70tHBcQSys1gg2Zf+h6mA8qvqMsKw6gQkZuKGD9t0SdEVTV7Xjys0QSqf1fycL8PbOPm9Gu101kmyKl2SHUDBnKLoTZ1SmxVg
+X-RazorGate-Vade-Verdict: clean 0
+X-RazorGate-Vade-Classification: clean
+Received: from mx3210.local (70.52.161.120) by cmx-torrgo001.bell.net (authenticated as dave.anglin@bell.net)
+        id 6AE76339035B064A; Wed, 2 Dec 2026 13:01:42 -0500
+Date: Wed, 2 Dec 2026 13:01:41 -0500
+From: John David Anglin <dave.anglin@bell.net>
+To: Helge Deller <deller@gmx.de>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Cc: linux-parisc@vger.kernel.org
+Subject: [PATCH] parisc: uaccess: Avoid double evaluation of ptr in
+ __get_user()
+Message-ID: <axBc-vYxkagk890Y@mx3210.local>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -65,112 +66,83 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-18-a53bffa82fbb@samsung.com>
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
-	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
-	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
-	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
-	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
-	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>,  Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>,  Herbert Xu
-	<herbert@gondor.apana.org.au>,  David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2643;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=8wb6e0uoA5gPwA1KVgByG3xERlmnvrsB3+hBIcJJS8s=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU1CxbXns/YPCXkMsPfuFvcEw+8Lcm5flzJb3ru0
-	uAnDBnOHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAioQsZGR6d3X3u86f5l6/6
-	vHvIe/9mb7j2gb5GtyLrxUfe/Yiee7Ob4X+BYMHLrt5fWR9DLmw8cq1htgxrgtiFglkGU47Pn/Z
-	3kSY/AA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173422eucas1p1c0bded15d94152e6de9c610fee428531@eucas1p1.samsung.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="xwYwumiIAJy6zo1y"
+Content-Disposition: inline
 
-Pattern analysis lets lz4hc levels 9 and up jump over long runs of a
-single byte. The fork never had it. In v1.11.1 its code sits in the
-match search every level runs. It causes most of lz4hc's slowdown at
-level 9, zram's default: with a dictionary, v1.11.1 is a third slower
-than the fork there on the memory of real programs.
+--xwYwumiIAJy6zo1y
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-zram stores pages that hold a single repeated value without
-compressing them, so pattern analysis seldom pays off there. Set
-LZ4HC_PATTERN_ANALYSIS to 0 in lz4_deps.h.
+parisc: uaccess: Avoid double evaluation of ptr in __get_user()
 
-With this commit and the two before it, zram's write speed on the
-anonymous memory of four programs (headless Firefox and Chrome, cc1
-compiling kernel/sched/core.c, Python running scripts/kernel-doc), in
-a KVM guest on one core, median of 5 boots of 20 passes each, against
-today's kernel, before and after these three commits:
+In __get_user(val, ptr), the pointer argument `ptr` is passed directly to
+both __get_user_internal() and __probe_user_internal(). When callers pass
+an expression with side effects (such as a post-increment), `ptr` is
+evaluated twice: once during the load and a second time during the
+subsequent `proberi` check.
 
-                lz4hc:3        lz4hc:6        lz4hc:9   9, 16K dict
-  Firefox     -6.0  -1.3     -4.2  +2.3     -1.0 +10.9    -32.2 +10.4
-  Chrome      -6.1  -0.7     -3.1  +3.0     +2.5 +10.8    -31.4  +8.2
-  gcc (cc1)   -6.1  -1.1     -2.5  +4.1     -2.5 +14.4    -33.8 +12.5
-  Python      -5.0  -0.5     -2.2  +4.5     -5.8 +12.1    -40.4  +9.0
+This causes callers such as compat_get_bitmap()=E2=80=94which invokes
+`unsafe_get_user(l1, umask++, Efault)` inside its loop when copying
+bitmaps larger than 32 bits=E2=80=94to advance the source pointer by two wo=
+rds
+per read and skip every other word. On 64-bit parisc kernels running a
+32-bit userspace, this breaks select()/pselect6() whenever any monitored
+file descriptor is >=3D 32, causing pselect6() to poll an empty fd_set and
+hang until timeout (manifesting as cascading DejaGnu timeouts in the GCC
+testsuite when Expect spawn_ids are not immediately closed).
 
-in percent. Compressed size stays within 0.05% of today's.
+Additionally, probing the incremented pointer can spuriously fail with
+-EFAULT if the original read occurred at the end of a mapped page.
 
-The other lz4hc users are f2fs and the crypto API's lz4hc. They lose
-the speedup on long runs of one byte too: at levels 9 to 12 such input
-compresses up to 22 times slower and up to 7% larger in upstream's own
-benchmark, and level 12 on source text is 8-18% slower. Levels 9 and
-10 on binaries and text get 6-29% faster. On other input, output at
-levels 9 to 12 grows slightly: by under 1% in most cases tested, up to
-1.8% at level 10 on a 4K block with a dictionary. Levels below 9
-compress the same.
+Cache `ptr` in a local `__ptr` variable in __get_user(), matching how
+__put_user() is already implemented.
 
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Fixes: 89f686a0fb6e ("parisc: Revise __get_user() to probe user read access=
+")
+Cc: stable@vger.kernel.org # v5.12+
+Signed-off-by: John David Anglin <dave.anglin@bell.net>
 ---
- lib/lz4/lz4_deps.h | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
-index 2c6f5ecdccc6566e4433962149988e2b91fa9e48..baa9a75fd22e8f4f2d44a2e916f77b62ad952532 100644
---- a/lib/lz4/lz4_deps.h
-+++ b/lib/lz4/lz4_deps.h
-@@ -45,6 +45,12 @@
- #define LZ4_HEAPMODE 1
- #define LZ4HC_HEAPMODE 1
- 
-+/* Pattern analysis only helps lz4hc levels 9 and up on long runs of one
-+ * byte, and its code slows the match search of every level.  zram stores
-+ * pages of a single value without compressing them, so leave it out.
-+ */
-+#define LZ4HC_PATTERN_ANALYSIS 0
-+
- /* Failing stubs; nothing in the kernel reaches these. */
- static void *LZ4_malloc(size_t s) { return NULL; }
- static void *LZ4_calloc(size_t n, size_t s) { return NULL; }
+diff --git a/arch/parisc/include/asm/uaccess.h b/arch/parisc/include/asm/ua=
+ccess.h
+index 6c531d2c847e..0c823f70a546 100644
+--- a/arch/parisc/include/asm/uaccess.h
++++ b/arch/parisc/include/asm/uaccess.h
+@@ -55,10 +55,11 @@
+ #define __get_user(val, ptr)					\
+ ({								\
+ 	register long __gu_err;					\
++	__typeof__(&*(ptr)) __ptr =3D (ptr);			\
+ 								\
+-	__gu_err =3D __get_user_internal(SR_USER, val, ptr);	\
++	__gu_err =3D __get_user_internal(SR_USER, val, __ptr);	\
+ 	if (likely(!__gu_err))					\
+-		__probe_user_internal(SR_USER, __gu_err, ptr);	\
++		__probe_user_internal(SR_USER, __gu_err, __ptr);\
+ 	__gu_err;						\
+ })
+=20
 
--- 
-2.34.1
+--xwYwumiIAJy6zo1y
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEnRzl+6e9+DTrEhyEXb/Nrl8ZTfEFAmsQXPsACgkQXb/Nrl8Z
+TfFyfA//VeSHUlZFTci+tsM9huG3CZsZd/UwzBorLt6lxiqWJksSKgw0bd7EwnTu
+tuzM9UBTFkjapSmQgWbZf6/EPAbxuDDXl+W4oylBKWa/8tY7C3wEq9KV3kle26Gk
+g4udeSxUekKQVg8mzk+1/t1PXjrRvR54g7hW3JDxWoAaEZKZ9i3DPr4WarXnNRzl
+v73Kz9VU27W9UazX3vr+suFC9QutNC1BEu3Ixf+M3po/ok28lCZQlEx1E3QiEcRM
+oeabNeKjZ/6TsdC2VR7h2hMrZw0SHCyJwyiESdjszsqTZev2NiBkWOt6R+MaXlH4
+tBrZpNH/dfYzlKm5BdFwtDYv9XVM3jl6gQGuDPcyfkKJArAq6hxCdBNuRbVgWeGy
+ih0VSai5ZcUrOhwLznJYlua6sGRjsw4wsNFT0WnMgPRdlxPSaJXKzHCN9MkY0cpb
+IfdqLHEzXyUGApI/CkT/fohpys5itwEHM0XDquJCoseEWI2ILQHT2Kz1gT1NkrN0
+IIP5IQre8Linj7ffwi6seAhu3w8oAw85zcCCoFAn8yz+t9e0NoWG3l2kwfhfw2ln
+WsQ8mbT4LQiSkTy2d9stiB6gAJC2c9G/Go/kiZYFGPQ4Qo5sKnHe+CFngmSXjs23
+QrIgVyU0l2OrRZ4p+ot9qVrNlag3zxn7RQOjxwVDCHcscVOkfkI=
+=T+fu
+-----END PGP SIGNATURE-----
+
+--xwYwumiIAJy6zo1y--
