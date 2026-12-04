@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409393;
-	b=W8ndrE0YwJNV/bujELxqtVp3Hd5U0g7lWkLEz38zdH2zPWeG1gqm0N1XQS/WncVh5JGm
-	 vGwnOIFQJFsqdLgjHTyD6h83GCRENBo9EuPOwkGvxQpdwfIQkS/ngpasOmTqTmaBpbzcD
-	 U81IBQ7QoTyqJ/alZ1cVVm6Gsj6AqcOO7JYGDXV0NIr4ViBvHcXLpXKr0cBixssFkppAG
-	 dc/ailoIvh7OXDD/yeF4vteYaKxIL55aaC3bAzESgPUhe0uWgYHxs+ZmKN9T92llpJ/wQ
-	 Y481I/3nUvEUe0r9lTbsCsHUG8Y+sd1kQxWR5hnsU917yLaPs2GiTrnf6lswa56RswQ==
+	t=1796409444;
+	b=Io+SECJxOmLSLX3lR+bGZsC+0yTRFQXx9wL4WyYVIbh/Y86GVy0eT/cgN2fB/JvGjbTW
+	 3fg/3rRAQKiK2NqKTWkzjiSG8861xMDYguWu7LEEUl4dMeyR4ezA09SsP1IV0oRnaPevp
+	 yZtXjArLfhY8FZr7gWqne7qf/DR2A/yX4GOmyle/GPyV9CgVgT++LrN0YigQgBVmTNVGZ
+	 dHPer+lXP3Y6vWULysHAb1NrIw47vPG2PxdYo+MObtLBcMUHzqM7na1knmpUMSWgKfrhE
+	 FGN2WEiXCUBiFSwWDzxP2iP8YAlraYvCaCc/G4GJi0bHdIYdpc5UgN4mUPkVNTiQevQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409444;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
 	 UI-OutboundReport;
-	bh=FlnjFrxMkYDXdUIMc0EsXMlcu8FLWnZGMYXzhPQHqwI=;
-	b=nnjxTvK1NsfnLjUiGM5GGJ9AuFrfo/fxSMOyfDdDLYnpelWDt1rjHxE/x1HHGWcr/emY
-	 7cHzTieGNwXc+xoCE4Z/+rWI1cRiuApprSNcbP7UDZVtBIEVZPDt9fbdArAWDB4px8fwH
-	 FA9NyxSHDopRGOdumgdYdPJ7+YYdGcEyK115B4EwOKWb2/25dydKpOlkCt2fFKEG6Kg/G
-	 6gtv6jTODQJljHbKOUwaJ0QBXMzCTnsPmbm7DcwBBt45GhnEmfa7JaX7OqYBrxlFLFmqc
-	 6NQL58aSuhBphoMergfEkHrlmlHXFHKVtAS5/8EvncKAplpV939wRGsiOKTBmesVrPw==
+	bh=IhD944M3twqBtRna53yRUU5CjyzQFqOjxWZAwL/sjZA=;
+	b=zPuYWGjuHzkGTOEHUrQU+mr8zE+EJqapAJtyVe9IMCZdXTI5zpZRgqkibd78iYUb3Am6
+	 ux2TaRjaDcRnCj7i90fTLqRXuJUoUr5cgS8qTh0iAkpgKB1iQVi9A6+y5xTULx/5zAMcE
+	 K1LAZHSA0ngmgRVgnHwV9kAYUbjB3jL0gGctF50tZaIyK3pnMh4JY03uK5rNdpq1VUqS6
+	 L+xH4KMdSrJa8gc6FPWQLl8+WyboYdpI1jTGVS4eQGpPGDSZs4IOXvpOOCe0S8GqF0azC
+	 UpQ4IduAh+B11Y/vC2jxlQO9g1Qd1TcSok7maS1PS83zTx8p3yD2JNlrya4tLx0+guw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=df+9D26i;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=JeKUoQOc;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81516606A322
-	for <linux-parisc@vger.kernel.org>; Fri,  4 Dec 2026 18:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81516606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DFF606A33C
+	for <linux-parisc@vger.kernel.org>; Fri,  4 Dec 2026 18:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30DFF606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=df+9D26i
-DKIM2-Signature:  i=1; m=1; t=1796409390;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=JeKUoQOc
+DKIM2-Signature:  i=1; m=1; t=1796409441;
  mf=PGRlbGxlckBnbXguZGU+;
  rt=PGxpbnV4LXBhcmlzY0B2Z2VyLmtlcm5lbC5vcmc+;
  d=gmx.de;
- s=s31663417:rsa-sha256:By5tGJAYtKDDPqy2gxB7klwGDnn0
-   aXVQY4Aj4Tcui9dRR2ai6NdI1Dfh2Ck6u3M7b/xDN62ykJ1W8UwWOgK6Y0srTEZPxSRCgBF/eXp
-   /WTUpM80fe53LOhNcj2TVj7m2wgnSGD+++BRfIvbfcWzzNXyQSvIraocWH9u86OvllhOqsgFlSD
-   PhckmWUeAGhRaT6HcxYinG6vc+atrD8hHT0Z3h0z/4qzgpzrgmh13MZef88Pkx9xGYGwB3MuHIV
-   dWNIa+ZgzSAVGZa1VqnxrUbDtU5eqlxfUN8C9pGRyBC8bZCYA8LUjd2I/mZLqKM4bO5QggpnxiS
-   4kTifBnfgJvqmg==;
+ s=s31663417:rsa-sha256:KCHRhcr1sPHLbd3gUj+ankveokMy
+   H4rRK+uTdAgTB0aOSQhW+jjPXA8FtOsKUBUkrm/5WNbDNnFL7HR90D+gMDQUIYyU58boSgCDV/c
+   BIDfS9l0JS5NdxWkKHMXKd371yer+hv6sE1qBlRX1bCbt/Yc2pVmJuTFO3ntRtM9zn2syCZ94c7
+   haWMWsMFulVVJ/oje653QFOSujMXf9PW/cxOe4L0myJp/u+bSiougTV732SHsAhaCzxD3AM3P99
+   evjbAXQNruOXDmm1rsGOgc74BkFuQfOa21xl3iH/6lYWbZCmORFVerJnBMWIa1aRDE0KurAj4tJ
+   1KWsPUByJ66JmQ==;
 Message-Instance:  m=1;
  h=sha256:
-   uH85pfGn3YYGyfcWAaymTLXxJzkzRmFEALgG1Q3y5LI=:
-   ju7XT9sf1/AyNWhhwBrRbbaXLjJh0tYn/DkLzGQ6v6I=,
+   3a2xUbLYhnqsS7/31PTBc9j9wjOjYdzhdq+xpLlFh+4=:
+   bxZAKmgGcOizvuLBivyMBoAPks2XyDPu21MIc4Zq+kM=,
   sha512:
-   hoTjjDtZeaHEb08O7zG6IuKxUsipWSPyG2w0xTguHuN125AQr2BI1SkWMCYZtNAPqQzJuMz7tjCK4UkfOFSfsA==:
-   Dyso0VwQKdhuHrH0VHRzMs2JDRFxogcusCkG7fSFNOYgCqPicgJIvCaD7bQm41XQ31qi1L9HX+ypOlwirLNwkA==;
+   Khkca9QPkTncXpmUKTnSe6uHwLMupFmQR9G2FNCKABnDlyBICTPK1WOv8dCqN/NPVslxRPCjwah+4FRcs4zpkA==:
+   sspmV+1qrYIT1flca8aW6YcY+tmvS0v5HYj4L3/1iqpOVo6L1hFsIKt7qvdmkqO8YpanHVPhSsCevUIWDU5SpQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796409390; x=1797014190; i=deller@gmx.de;
-	bh=FlnjFrxMkYDXdUIMc0EsXMlcu8FLWnZGMYXzhPQHqwI=;
+	s=s31663417; t=1796409425; x=1797014225; i=deller@gmx.de;
+	bh=IhD944M3twqBtRna53yRUU5CjyzQFqOjxWZAwL/sjZA=;
 	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=df+9D26itC4AzOHHOAWmcyolLWOVpJ8hytbsUmmXlZvnUTRyNkd1mPqCjKWEMIYe
-	 qdsfIs74MTkenKnfXH/rU47Ek7taNWfBA+XLy28+teZmXmiptMMIHWAzhNH+0F0if
-	 v7bkfhR4pnV9q6NlHovE5SN2X6EiGS8AYZgGPDKK5k62Q3VzW7I6HtmF4ROw6yYcW
-	 1uIsTZyHSa8DnnqeqqPwgYvHooYWcXD5zTUnWP8hVPfekURhdYLhL6+6yWVqdma3c
-	 A85x8+0OGEEYd2q4NuK946wYwU7XwsApGNGAjPR7rpPmrCDW6O6h1nba/LddSrVre
-	 jPNwjvOgpUrTlrsGPA==
+	b=JeKUoQOcWEf8xXxLCKXJLrOBylCD0byYx3UtVZE6pCQ8tchPeyIjY+XrBflkXDLU
+	 rvu+ezmL2rHvoNn0SIcEtKlQOOzKqhqzjw1e14T56CDYWhjRBOLQvMoKJn08ZzrLY
+	 zv9tJRMAe8pBw4NU52QVzCaXa3M87820UrjD4+cU7kdUqI0h9YqxHV+ilYQg+z2yr
+	 UasAmio0BD+wZGQgiAu85ehEEWcnu/c36ApSUYX6KDLRXwvvIBmVO1c+DUeQx2wTN
+	 jaTxC/dELmEIZOyVE0ueoO0hL5zbaMOisnOI+5fMxGGLHjUiQRPi6dhl+WgknYel0
+	 irA/GkIZZ2bfhoNbqQ==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MbAcs-1yB4oo0uuO-00jIQZ; Fri, 04
- Dec 2026 19:36:30 +0100
-Message-ID: <6045b5d3-e82c-4acb-836e-13080cf251a4@gmx.de>
-Date: Fri, 4 Dec 2026 19:36:26 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M8QWA-1xVAQq31fs-00GoM9; Fri, 04
+ Dec 2026 19:37:05 +0100
+Message-ID: <ad66b58b-1239-463a-9e62-667f6d7c1dcf@gmx.de>
+Date: Fri, 4 Dec 2026 19:36:59 +0100
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -82,12 +82,19 @@ List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] parisc: fix the TOC and HPMC handlers on 64-bit SMP
+Subject: Re: [PATCH 0/7] parisc: perf: fix the RDR tables and add
+ PA-8800/PA-8900 counters
 To: Matt Turner <mattst88@gmail.com>,
  "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Sven Schnelle <svens@stackframe.org>
-Cc: linux-parisc@vger.kernel.org, stable@vger.kernel.org
-References: <20261126-parisc-hpmc-fixes-v1-0-80fb55336ac6@gmail.com>
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>
+Cc: linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261127-parisc-perf-pa8800-v1-0-4f3f077010ce@gmail.com>
 Content-Language: en-US
 From: Helge Deller <deller@gmx.de>
 Autocrypt: addr=deller@gmx.de; keydata=
@@ -133,162 +140,202 @@ Autocrypt: addr=deller@gmx.de; keydata=
  FwRDcGV6nxanxZGKEkSHHOm8jHwvQWvPP73pvuPBEPtKGLzbgd7OOcGZWtq2hNC6cRtsRdDx
  4TAGMCz4j238m+2mdbdhRh3iBnWT5yPFfnv/2IjFAk+sdix1Mrr+LIDF++kiekeq0yUpDdc4
  ExBy2xf6dd+tuFFBp3/VDN4U0UfG4QJ2fg19zE5Z8dS4jGIbLg==
-In-Reply-To: <20261126-parisc-hpmc-fixes-v1-0-80fb55336ac6@gmail.com>
+In-Reply-To: <20261127-parisc-perf-pa8800-v1-0-4f3f077010ce@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:73CxQr1BIAftpVgnh5TUiuIO2LkE6NVOivXKLN5UB6qBga5uVMM
- /DpaAi0t20yO2wWRm/T1t+Ch/Gq6bbqRp3izjLh9Dhwb6Q0axff0pQacE3cwGIxgPEFgmwh
- Io5VoTii9ljgbauVUsLX06raauzNZR6n3Fk8SyhNXE/mFY2gAUhXvn7Lb11T8HUSY6OozjQ
- YSHcnw+tQ3SeaDOyLKOZQ==
+X-Provags-ID: V03:K1:5prg0zitBVzm191HQQDSqAg6EIRejMv7CM+ZcGODBmmpDcXKAQN
+ 5dRcRw20oFo8HGIUI9oUopXl2O5pmLFg96+9RilRrUNmleTinclmo/tSE9DvPD6WZKdKaQ6
+ 1aA0J9PB+qy4dpxmlAS2gTgWp5EFMjUxnusoSF5I2cxbanPVWkbbubH2MpcM1L4VBQV8CDA
+ r/2xcFJWBdF65CSBqS0bA==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:s4Up8OIXQDc=;xW332mJkPg2NSGKCSFKTAPnREut
- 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
+UI-OutboundReport: notjunk:1;M01:P0:KSf2tcRNbwI=;GQebQ5pQBVNhoabWqPwQDDuhH8L
+ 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
+ 6dqlevovBSfbKkiitEWZ+O4Gde7F3ww5p
 
-On 11/27/26 04:27, Matt Turner wrote:
-> On a C8000 (two PA-8900 sockets, PDC 2.13) an HPMC never produced a
-> report: the machine either reset or took a second HPMC before Linux
-> printed anything. These patches fix what stood in the way, in the order
-> the handler runs into them.
+On 11/27/26 06:02, Matt Turner wrote:
+> The first two patches fix the RDR width tables of the existing /dev/perf
+> driver: the PCX-U and PCX-W tables have been swapped since the driver
+> was added, and PCX-W2 needs widths of its own. Both are taken from the
+> RDR description tables in the PA-8500/PA-8600 and PA-8700 PDC firmware.
+> I have no PA-8x00 machine older than PA-8800 to test them on.
 >=20
-> Patch 1 fixes the TOC handler's CPU number load (an unaligned ldd of a
-> 32-bit field), and patch 2 gives os_hpmc a per-CPU stack. os_hpmc has
-> used the per-cpu template of toc_stack since commit e486288d116a, and
-> that template is freed init memory on SMP kernels. Both are Cc'd to
-> stable.
+> The rest adds support for the PA-8800 and PA-8900 (Mako) counters, which
+> /dev/perf claimed to support but could not program: they sit in RDR15
+> of a second RDR chain that is shared by the two cores of a processor.
+> The access sequences and the event image come from the C8000 PDC 2.13
+> firmware's PDC_INTRIGUE implementation.
 >=20
-> Patch 3 lets only the first CPU through os_hpmc; any other spins. The
-> C8000 delivers an HPMC to both cores of a socket, and two CPUs running
-> PDC_PIM and PDC_IO at once ended in a bus timeout inside PDC.
+> The firmware's image counts only TLB misses and cycles, on the first
+> core, and nothing documents the other event selections, so I found them
+> on a C8000. I flipped every bit of the RDRs the image writes, one at a
+> time, in sweeps of several thousand settings each, and compared the
+> counts against about 30 small assembly loops with known numbers of
+> loads, stores, branches, cache and TLB misses and nullified
+> instructions. Many settings take an HPMC or hang the machine and need a
+> reset through the BMC. The bits that select events turned out to be
+> spread over three RDRs on both chains. This found cycles, stall and
+> non-stall cycles, instructions with and without nullified ones, TLB
+> misses of either kind, TLB handler cycles, loads and stores, D-cache
+> misses, branches, taken branches and an instruction match filter.
 >=20
-> Patches 4 and 5 deal with the wide PDC calling convention: the fifth
-> argument of PDC_PIM and PDC_IO now also goes in %r22, and the IODC
-> console init, which passes arguments 4 and up only on the stack and
-> which the C8000 rejects, is skipped on 64-bit kernels. The report goes
-> out through the kernel's own console driver anyway.
+> I expected to find at least what the PA-8500 to PA-8700 images in
+> perf_images.h count, but mispredicted branches, I-cache misses, return
+> stack predictions, branch abort stalls and D-cache misses inside the TLB
+> handler are still missing. I also could not find any HP-UX tool that
+> used the counters on PA-8800 or later. The last release of CXperf was in
+> 2001, two years before the PA-8800 came out, and its HP-UX 11.11 kernel
+> module does not program the PA-8x00 counters at all. Caliper was to be
+> ported to PA-RISC but only ever shipped for Itanium. The PA-RISC kernel
+> of HP-UX 11.31 has a cpu_is_a_MAKO flag, but nothing reads it.
 >=20
-> Patch 6 makes parisc_terminate() enter the nbcon emergency state, so the
-> report reaches an 8250 console even though interrupts are off.
+> On a Mako, PA_PERF_ON currently runs pmenb on counters that have never
+> been configured, and that takes an HPMC on both cores of the processor.
+> Patch 4 loads the firmware's image first. Getting a report out of that
+> HPMC, and out of the ones the RDR bit sweep caused, took the HPMC
+> handler fixes sent as "parisc: fix the TOC and HPMC handlers on 64-bit
+> SMP":
 >=20
-> With all six, an HPMC on the C8000 prints the register dump and panics.
-> The firmware side (monarch selection, what PDC expects of the other
-> CPUs) was checked against a static analysis of the PDC 2.13 image: it
-> does no rendezvous after branching to the OS, so spinning the other CPUs
-> in os_hpmc is all it needs.
+> https://lore.kernel.org/r/20261126-parisc-hpmc-fixes-v1-0-80fb55336ac6@g=
+mail.com
+>=20
+> The two series do not depend on each other.
+>=20
+> Patch 5 exposes the counters as a perf events "cpu" PMU, so that perf
+> stat works, and patches 6 and 7 add the stall, TLB handler, filtered,
+> memory and branch events. The counters cannot interrupt and do not
+> distinguish privilege levels, so there is no sampling and no exclude_*
+> support. /dev/perf only loads the firmware's image and gains no new ABI.
+>=20
+> Tested on a C8000 (2x PA-8900, 4 CPUs, 1.1 GHz) together with the cr16
+> and HPMC series: on every CPU, alone and with all four counting at once,
+> a pinned loop of known instructions counts 1.0011-1.0014 of them, also
+> over 18 * 10^9 instructions and eight counter wraps, and the cycle count
+> read through /dev/perf runs at 1100.6-1101.5 MHz. The memory, branch and
+> filter events count the expected number per iteration of small loops of
+> loads, stores, branches and adds. Events that would disturb the other
+> core of a processor wait while it has events, and /dev/perf and perf
+> events refuse each other with EBUSY.
 >=20
 > ---
-> Matt Turner (6):
->        parisc: Load the CPU number with ldw in the TOC handler
->        parisc: Fix the HPMC handler stack on SMP kernels
->        parisc: Let only one CPU run the HPMC handler
->        parisc: Pass the fifth PDC argument in a register in the HPMC han=
-dler
->        parisc: Skip the IODC console init in the HPMC handler on 64-bit
->        parisc: Print the parisc_terminate() report on nbcon consoles
+> Matt Turner (7):
+>        parisc: perf: swap the PCX-U and PCX-W RDR tables
+>        parisc: perf: add an RDR table for PCX-W2 (PA-8700)
+>        parisc: perf: add PA-8800/PA-8900 RDR and DR2 access
+>        parisc: perf: program the PA-8800/PA-8900 counters
+>        parisc: perf: add a perf events PMU for PA-8800/PA-8900
+>        parisc: perf: add PA-8800/PA-8900 event sets and an instruction f=
+ilter
+>        parisc: perf: add PA-8800/PA-8900 memory and branch events
 >=20
->   arch/parisc/kernel/hpmc.S    | 56 ++++++++++++++++++++++++++++++++++++=
-+-------
->   arch/parisc/kernel/toc_asm.S |  2 +-
->   arch/parisc/kernel/traps.c   |  6 +++++
->   3 files changed, 54 insertions(+), 10 deletions(-)
+>   arch/parisc/kernel/Makefile          |   5 +-
+>   arch/parisc/kernel/perf.c            |  88 +++++-
+>   arch/parisc/kernel/perf_asm.S        | 163 ++++++++++
+>   arch/parisc/kernel/perf_event_mako.c | 586 +++++++++++++++++++++++++++=
+++++++++
+>   arch/parisc/kernel/perf_mako.c       | 565 +++++++++++++++++++++++++++=
+++++++
+>   arch/parisc/kernel/perf_mako.h       |  88 ++++++
+>   arch/parisc/kernel/perf_mako_image.h | 208 +++++++++++++
+>   7 files changed, 1685 insertions(+), 18 deletions(-)
 series applied.
 
 Thanks!
