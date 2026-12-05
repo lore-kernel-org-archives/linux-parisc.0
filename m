@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442142;
-	b=ZyuwKzkEQeEgkfr6F/SKxZKPlk0KCggsOzjfHfq3JhVGaVTFrDq6JZna786+LKKSiEqi
-	 rzbiGkeV6skXL1ztrOxvtH6N3bpxLZV4dnNQ4lIHiHE/yfYegRCzG40L2Tb0bBPpNm8oL
-	 QA5bOCGtmTmRspBqvXHzo3VmbJ6Cds4RGv3nkbdyrgaV7ztGQzY1vutjwpsnGzwQ+njOv
-	 xMHdNcCn+0Eu8SByCw03puCUec8TPYnEWrFUeIr7GdchL3PdR/EUhXvv7qtxH01xNmHD8
-	 /AXod2NeixOMWJ4pHeak6R8pmrQZC5C21yL0Ut4yhmegGs3G7pUC/n2qgJWIlMP5bLg==
+	t=1796442145;
+	b=liG9uESn+plzMeuXhIZtOA/RaRuU/IoAMRrHBmTovhgNvByhRMn3+f3/0SwGnxDavFXv
+	 U1HC+FB7gC8JIlcHX1MIFL7aHTZ91yby6FtA+w4gSIR11yne7mP8aeEMlYqMxacUNFo/K
+	 +Ubdd6dK41K+oMYmNdOMDNugJJarT1uosrDIobYb7D4D6mIQ0NkUT+aJzBUj0n6JE2o4n
+	 Po7FAoL1kMBLyp6uKyhvjxDzXjdmz2PdQNhwL9gJH/gkFG9WxAZJCruqQEce+A7ZWzFBp
+	 PcBFDjUGwgsRBGM2pZTaeBueQ8xE3bwlFVLvdDCcOKpTgwOjRNRz6eCCw7koHM7BJ5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=KBIoc9sxfNuuN0QAhCWddeUBgOJo68lahxy1cgU5iJU=;
-	b=o0Ilu7M3/03FJtTm2pakMCiIoII8BHiak1Ux+qS+CTf5Fo5Pfi+wxYFDJnqys8GQ+jIV
-	 xtavQbVJMTicJHdSd4ez5gVFQGcivVRaZtHllEz9WFYpqKoKdM5FLJ7gMrstZEQ/rI9wZ
-	 1rWBB7wZCDqdpouF4Vpx7lSrAdZCOmepSeA7m0oIM0PIdAThLcScr1mLOX0u19Daf06mN
-	 t/kB7W64mksVJXUwU+3vKqHgc+86bnDsqkeIt43iQB4Ue5twUB1N6S1x/D2u8bvvOrOqF
-	 CUuS1etzsJr6hT6LKJORJ3m6XwvWp1CT4SWQHPMyc5STYSH1IjWMqS/dmmhGf4osgZQ==
+	bh=Ltm3lO9UKJbOLXI36x9k965qTYaUxctFP9xoVuOeIFk=;
+	b=VNexBvHeaL3mmvfNMK1HtLp8sM9LaWZN8B41p7dLfnswZarXVF0rewA9c/Rr1pEH+91g
+	 HXTfq0VMGhy7PYDVnMwZj/TNeU2lz/ehF60dbXeymJva8cJWVRiIond88ZpxkOGEiiVb8
+	 a56XBy5UGxalE6JgvDSUYrQCnJ4vwGYymDVzhwXAVMJEvnw6c7C5GAWEht/9lIkgXRAn8
+	 /IdYrEXmNEEsX0wr4zWo/Ug3f5UTajccvKnMmLOKZl6QDjBbuZJmz4LDvLZae3DcMMYHK
+	 JJbDsWPdYvbWx71EKZOoiePetUwQEwgJV09SyNQceUE8WZ1ac9KuPS+PcE7hP3JRdfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVaIadAd;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUJmucln;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D02606A322
-	for <linux-parisc@vger.kernel.org>; Sat,  5 Dec 2026 03:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D02606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83C3606A32D
+	for <linux-parisc@vger.kernel.org>; Sat,  5 Dec 2026 03:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D83C3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVaIadAd
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6798eb0d190so1242675d50.3
-        for <linux-parisc@vger.kernel.org>; Fri, 04 Dec 2026 19:42:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUJmucln
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4c2da74c0so8838657b3.1
+        for <linux-parisc@vger.kernel.org>; Fri, 04 Dec 2026 19:42:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442141; x=1797046941; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796442144; x=1797046944; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KBIoc9sxfNuuN0QAhCWddeUBgOJo68lahxy1cgU5iJU=;
-        b=NVaIadAdcb/C3fOQG1MWTeBltI6fCFzxmr1FJsdNkd9fLnA0Ggjeuz6KvYgS/FIUv5
-         vNXKyg3zSHNohy7WKCZCT0AWnZl+mmoHA6wvy3CenRfKDfTwIkxO+FwROwV7YZBxpcC9
-         4O4H0plhsjOQ/jXtjUdSFviCOyJD+jurWQ0tJKojhjPYS7XXoH0RB2GrfbMZ1JrGUm4q
-         ZevLVSW1I3uEMnYpzwGU/US0VfcfJI6Ds5bIcx1fcNpjtzv2QF9fRkSoKaI80cgYEdQI
-         //0GZB+/JIA/9yN8kb6QUUYPKAiLvZb4aZ8xjv2wZie59ELOg8Jzb7k41LdBN9fsW0al
-         smmA==
+        bh=Ltm3lO9UKJbOLXI36x9k965qTYaUxctFP9xoVuOeIFk=;
+        b=RUJmuclnbMGV4zb7ZkOYEE8oBpjWeVeCcGNYEDZsUo3kGoBzTj/DhD2Ow6zIFQakwp
+         XfRhXljMNdUoeTNWIT8waPlkAEnVux90lC5v9EhAGq4QivBqvcHulAHIS4V5uSKOWeFq
+         DiT0PKxeF7VPXVmnpU0txLvrRVpYc3ak7EqNp0MjdplUMILLsOXq993mwwKuVC1JlHAU
+         jtWkSPXfawnZ6i8G1KuiQ213ivE19qlkJigE6ULtzMCVc/B8iQj4H7IP53cLmBQ7ahHA
+         tRBm2awBstJzkBcs3laB3n9wODvZ+An96BzWUEu8nZ+j5KziyXaKsIzTH4ByE973z2HF
+         wOUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442141; x=1797046941;
+        d=1e100.net; s=20260707; t=1796442144; x=1797046944;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KBIoc9sxfNuuN0QAhCWddeUBgOJo68lahxy1cgU5iJU=;
-        b=0+BrGRonT4rvaDPItwS5pcWh5RT9cJgsZMHnzM/7OgggHYZ228e8ka8bvgFYbbOLFc
-         S3Saz4bFj4yh/AkSTW8mWagULTSAwIpA4qdBNTJ0h9VHffMR2aA0HVO6D9cPpVntepxj
-         1dXbAXWvwBQcNd1h882woHj7gXhxgkdWrGjTrK+2vGTCEqBTMBqGNXYe14vv+PP9qLun
-         bVUDOBNSQ6NJY/zpZRtd0FUlzB1NGRh2wer+nHKcxXbJRVjsjNIMC1s6GGWwl3BS8dvg
-         ZwV5YxqeAbmyJXjpMJbFpNJwqZfQ6EgJUMPB/2aDZO/BSc2aXwJfkh4YQsp22JtWH2ZD
-         M9vQ==
-X-Gm-Message-State: AB4q+uETvWrIVq2ecRLDyDyxR74E+0jzepEB6TSWAfC+z8of5A5Ku//l
-	CLGlUn6hnzFJaixlZB3QH2Tk4LgcbAYi0ClrrksSzGq/6ooB8RnhHn7t
-X-Gm-Gg: AZFdTZfsb06CgBgX3ZJz9q+z8KOZrpsrJY7ee8N0cWx1KKu1kj2Umr9494X3EIt8eKC
-	9J/Nhgr9tWaUBJ4vzsCohT9rXnXeQWnqFE9nuAzKBdNYjCGXtJ/hao4NKhzx8Y9FUz/CxB7b++x
-	m3hG7eqZj/yl1h8xvN8mX+PKFx7gaH44qX8I80cGPItSRb3qmj4YHz58BGuRnEhngLt5shT36WR
-	v4Zuyfcw5gSJwBrP6bqPa+gUM1WPOd/P+LrhDbhZWYwBAvJtgvhkD9lQQ+SlwpNnxYRt8DCxrIq
-	5Z/FlJp/CD0hq+ZTBT6duw3e3+E82yfCdcHL/nKTzTC2lcWu3OPdqGNNKWBrkBLVbzgIaCzQSQt
-	o4lp/FN8i2jc6KQAf8r0G+ZqFM8nMITYhXdJBHpOxbGsWm/8WHnedTgfMLiibw5L0uX5KBkLV3H
-	7w8WLI0I0ZGng4sYAKvbBUQyn3o0fE6Tmg8H2JATPKlujiNi8+Za19Nt2cJUQ2OKxreOGwkeEQu
-	Qjylrq/Ohj07ANNG6oEMpbBnhtxpmtu0l4NvFMisYY3er6IO/KPy64uvlQP1gb+noRo3pQdx0Pn
-	jchnmJephh7PyRrVcaSoZxjbe8aPjV11TLVv/+If3nz7ERZChsUnTge647pMrehQrihSJfp8KTA
-	klgLu2wPE2BbccM1hV8TThoeFASsW4nh7oE97yrUwBQBuPlOtPDmT0hwoEBXQ7bkfulEI8XToyR
-	YERfC8W0+7olo18RJ6oJg=
-X-Received: by 2002:a05:690e:1918:b0:67d:ab84:3bc4 with SMTP id 956f58d0204a3-67f6a3a9000mr2165723d50.4.1796442140943;
-        Fri, 04 Dec 2026 19:42:20 -0800 (PST)
+        bh=Ltm3lO9UKJbOLXI36x9k965qTYaUxctFP9xoVuOeIFk=;
+        b=MFJWp8Z8Sb13EPUJ2U05X2GDvFdVTJgqhnffISVlYcGZiUzMd1DyCUvYee+/2OX0Rf
+         n/3Zlk+ZVvGg21rtHs8eQyZ0qTYg+rI6XflDxjqaPfsBxkfrQdsp8uBAWCg0YXkRSal3
+         rx/sVLJYwICqXm1ILhDdvFyuRZk+l5Qr2nN4V2MI+nKMs996WFLAeMFUI6KdvrPEbRcE
+         sOq7LPCT7hGxKVXV7+h7dVM4l8Eja5L/MCtO5S0jO0KE73Tf1KSaJV05AgEmrpnX9RXy
+         zDsFgk/R2V2pUwISEn33rhfHi7C4qYZTOv5Dey9slboGq0R1K4W013/tKR+4xrIqs+V3
+         xskg==
+X-Gm-Message-State: AB4q+uFwqFNf6FRRsU+wTOcTuq0leJbz3S5CnoFo8h9YJ0ujq/8IrK39
+	tJv9gfZYpUp4f8JrHhSTeRAVTKufT/YbIp2UgC7ozzNjYlZS9yn3Z5dG
+X-Gm-Gg: AZFdTZfUhcT12/7QMANsrp1W6sg8hUOOsxIXdXq+uywLvqy4I2WHyip8f14jl8myY18
+	D1OyEG1dGRxxE5mBOv3ReMskzujSeTpduL5bBtWSmwi7DRtWDNStcv9jUt0MOY4k3L1HcmzobRY
+	uX4uSu5Fuj9PcZm/vlhW/uCRhX3IPOcuyWgvRhthLcaOR7yyeM8pAjDqEtyNxb1UsYQoOyMYGK8
+	wtCx+9t4mUYilqrYQ/h6tN86tZ9qoFUxSdkiYufVioRQ31rhGH11UbzZPR5ZJwgLFL/zBL/zDsj
+	AIaXg5EcTIxuS9JswmuzimuSK4x9ZeabPb6rww35S/Dzt8DJjHGnxaFR9Mqx88XkQfU39tExewN
+	Wea+L8yhHc4Z2wJ03uJ7RrZjhcbSvC5LwCdE0yXi6OKQ8eXyYJsR7gm91JaQpohMQYXnlhM6WI3
+	8dUu/iqBey73QdhUIkeRG186HmnhYLTowOVQ80dsCoGfY9NOQ+NpWOlL0QtHfZOAXWe1C/b89cF
+	fKYUjx9+r/Z+kVTcmIBnmZPZyuWbspJTra6X1rrJq/RtmGHXKQcjflmfTOAFLfhJzUM1fdIQ1FG
+	SJeyqZcpsPVbY85A81c8dYbQFPzz+zJFFq+z5JMQeQ7cC+yvOUhfGW4zs7yNJNP3PpiZeA7acMn
+	tnvexKElgJk2idvdjKOJVLyuyLeEJDpaNi8XvNn35Rd3Zcf70EVI5tcijeNSkpQ1CbyZDjj7sGL
+	qvr9vnwFdmcf9Qqymg/g==
+X-Received: by 2002:a05:690c:968a:b0:8b4:e794:87ff with SMTP id 00721157ae682-8b660627e9dmr18168897b3.23.1796442143851;
+        Fri, 04 Dec 2026 19:42:23 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0378dsm1963763d50.9.2026.12.04.19.42.18
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f9873297sm59017b3.41.2026.12.04.19.42.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:42:20 -0800 (PST)
+        Fri, 04 Dec 2026 19:42:22 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Fri, 04 Dec 2026 22:42:13 -0500
-Subject: [PATCH 2/5] parisc: unwind: Stop at interruptions from user space
+Date: Fri, 04 Dec 2026 22:42:14 -0500
+Subject: [PATCH 3/5] parisc: Use inc_irq_stat() for the FP assist and
+ unaligned counters
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-parisc-lockdep-fixes-v1-2-6b0cdd3ead82@gmail.com>
+Message-Id: <20261204-parisc-lockdep-fixes-v1-3-6b0cdd3ead82@gmail.com>
 References: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
 In-Reply-To: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
 To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
@@ -103,98 +104,74 @@ To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 Cc: linux-parisc@vger.kernel.org, John David Anglin <dave.anglin@bell.net>, 
  stable@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3189; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=Elup9cEp1RHs3BsgMYMToKFA5YF/5dOvVY0KUyBYibQ=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO4RfmQkeOf/N7U/jQu1Ob0N2adXC/HBOpy19D74yS
- 392tc7o+MjCIMbFMFNMkSVuvSLLrLYdS31OS/+CmcPKBDJEWqSBAQhYGPhyE/NKjXSM9Ey1DfUM
- gQwdo3iInB6DRmZxcWlqkW5aQZFDXn5JYklmfl6xXn5Bal5BeoFeWmZaSUZGflFxKtAIvbzUElN
- XRzcjQwMTS0cLMycLR1MTZ2cnQyc3R0dnVycjS3MTA2dLRxNXS3MGLk4BmGv2r2dk+GO+P5Dt8f
- +FAdn7nqgW3zjUsrqlMMso1fJCb5/77y9m7xgZ/t2cGS3MK/R468bCC6E35xpxnrWNlRVf3b/wa
- NGtjDPz2QA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2346; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=T/x6rXUhNl9KfL01ffOZPweD6YComeaiBJpPxUzeodA=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO4Rdd/8JS6la/4B1gnxIgLXp68n/qzblM4vK9dYLH
+ ii9Urii4yMLgxgXw0wxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jOIhcnoMGpnFxaWpRbppBUUOefkliSWZ+XnFevkFqXkF6QV6aZlpJRkZ+UXFqUAj9PJSS0x
+ dHd2MDA1MLB0tzJwsHE1NnJ2dDJ3cHB2dXZ2MLM1NDJwtHU1cLc0ZuDgFYK5xesDIMP9b3j7O1z
+ ezj7xwP/Wm6fstljvy/bdXb2Je6vGvWSL+sC7DX3HRafcMrS8KaKh6BunafY22nl7x/PlKGZEJX
+ 0+VcDJYMQIA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-When the unwinder reaches handle_interruption() or intr_return, it
-reads the interrupted context's sp and pc from the pt_regs just below
-the frame. That only holds for an interruption from kernel space.
-For one from user space, get_stack_use_cr30 saves the registers in
-task->thread.regs and starts the kernel stack PT_SZ_ALGN bytes above
-the base of the stack, so the unwinder reads whatever stale data is at
-the base of the stack.
+handle_interruption() enables interrupts when the trapping context had
+them enabled, so the FP assist trap (code 14) and the unaligned access
+handler can run preemptible. Both bump a per-CPU counter with
+__inc_irq_stat(), which is only safe with preemption disabled. A task
+can migrate in the middle of the read-modify-write and lose an update
+to another CPU's count, and with CONFIG_DEBUG_PREEMPT it warns:
 
-dump_stack() from such a trap then unwinds through a bogus frame into
-stale frames left on the stack, and repeats them:
-
+  BUG: using __this_cpu_add() in preemptible [00000000] code: systemd-timesyn/1338
+  caller is __this_cpu_preempt_check+0x38/0x4c
+  ...
   Backtrace:
-   ...
-   handle_interruption+0x674/0x106c
-   __cmpxchg_u64+0x118/0x170
-   unwind_once+0x30/0x74
-   do_show_stack+0x10c/0x170
    show_stack+0x68/0x80
    dump_stack_lvl+0x1a8/0x260
    dump_stack+0x34/0x48
    check_preemption_disabled+0x18c/0x194
    __this_cpu_preempt_check+0x38/0x4c
    handle_interruption+0x674/0x106c
-   __cmpxchg_u64+0x118/0x170
-   ...
 
-On a C8000 with lockdep enabled, this left one CPU unwinding forever
-and the other CPUs soft-locked in smp_call_function_many_cond().
+(The rest of the trace is garbage from the unwinder bug fixed by
+"parisc: unwind: Stop at interruptions from user space".)
 
-End the unwind when the pt_regs would sit at the base of the stack.
+Use inc_irq_stat() instead.
 
-Fixes: 05dc16d6a175 ("[PARISC] unwinder improvements")
-Fixes: c8921d72e390 ("parisc: Fix and improve kernel stack unwinding")
+Fixes: d0c3be806a3f ("parisc: show number of FPE and unaligned access handler calls in /proc/interrupts")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- arch/parisc/kernel/unwind.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ arch/parisc/kernel/traps.c     | 2 +-
+ arch/parisc/kernel/unaligned.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/parisc/kernel/unwind.c b/arch/parisc/kernel/unwind.c
-index fab9ae22191a..5f129c5d6e07 100644
---- a/arch/parisc/kernel/unwind.c
-+++ b/arch/parisc/kernel/unwind.c
-@@ -211,6 +211,19 @@ static bool pc_is_kernel_fn(unsigned long pc, void *fn)
- 	return (unsigned long)dereference_kernel_function_descriptor(fn) == pc;
- }
+diff --git a/arch/parisc/kernel/traps.c b/arch/parisc/kernel/traps.c
+index 4c7c5df80bd0..b3528696e572 100644
+--- a/arch/parisc/kernel/traps.c
++++ b/arch/parisc/kernel/traps.c
+@@ -633,7 +633,7 @@ void notrace handle_interruption(int code, struct pt_regs *regs)
+ 	case 14:
+ 		/* Assist Exception Trap, i.e. floating point exception. */
+ 		die_if_kernel("Floating point exception", regs, 0); /* quiet */
+-		__inc_irq_stat(irq_fpassist_count);
++		inc_irq_stat(irq_fpassist_count);
+ 		perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, regs, 0);
+ 		handle_fpe(regs);
+ 		return;
+diff --git a/arch/parisc/kernel/unaligned.c b/arch/parisc/kernel/unaligned.c
+index fb64d9ce0b17..454daf1f22d4 100644
+--- a/arch/parisc/kernel/unaligned.c
++++ b/arch/parisc/kernel/unaligned.c
+@@ -378,7 +378,7 @@ void handle_unaligned(struct pt_regs *regs)
+ 	int modify = 0;
+ 	int ret = ERR_NOTHANDLED;
  
-+/*
-+ * An interruption from user space saves its registers in the task struct
-+ * and starts the kernel stack PT_SZ_ALGN bytes above the base of the
-+ * stack, leaving stale data where a pt_regs would be. End the unwind there.
-+ */
-+static bool unwind_stop_at_user_regs(struct unwind_frame_info *info, struct pt_regs *regs)
-+{
-+	if ((unsigned long)regs != (unsigned long)task_stack_page(info->t))
-+		return false;
-+	info->prev_sp = info->prev_ip = 0;
-+	return true;
-+}
-+
- static int unwind_special(struct unwind_frame_info *info, unsigned long pc, int frame_size)
- {
- 	/*
-@@ -231,6 +244,8 @@ static int unwind_special(struct unwind_frame_info *info, unsigned long pc, int
- 	if (pc_is_kernel_fn(pc, handle_interruption)) {
- 		struct pt_regs *regs = (struct pt_regs *)(info->sp - frame_size - PT_SZ_ALGN);
- 		dbg("Unwinding through handle_interruption()\n");
-+		if (unwind_stop_at_user_regs(info, regs))
-+			return 1;
- 		info->prev_sp = regs->gr[30];
- 		info->prev_ip = regs->iaoq[0];
- 		return 1;
-@@ -247,6 +262,8 @@ static int unwind_special(struct unwind_frame_info *info, unsigned long pc, int
+-	__inc_irq_stat(irq_unaligned_count);
++	inc_irq_stat(irq_unaligned_count);
+ 	perf_sw_event(PERF_COUNT_SW_ALIGNMENT_FAULTS, 1, regs, regs->ior);
  
- 		dbg("Found intr_return()\n");
- 		regs = (struct pt_regs *)(info->sp - PT_SZ_ALGN);
-+		if (unwind_stop_at_user_regs(info, regs))
-+			return 1;
- 		info->prev_sp = regs->gr[30];
- 		info->prev_ip = regs->iaoq[0];
- 		info->rp = regs->gr[2];
+ 	/* log a message with pacing */
 
 -- 
 2.56.1
