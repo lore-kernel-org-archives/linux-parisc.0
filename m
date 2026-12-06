@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534471;
-	b=afBS5huM7PcCI7VZAd0wGDiqPzHAbXM0wWyijvAiBMJ7DJhlwa9J4A/nAnOAktfMU8u8
-	 qSXbHyYD50kBPAV6Q+56S2KpCNcLEoepXd7jIEKsG5Bwtg8CzbsUx2zTBElYpxJO1g/2U
-	 7RxrqWUvikNtV9Z7DFx1TH0HYjhZvewB4/1T1HEe8kEBomhPTeCcOjif8xAkLkSQesup3
-	 VPpqbn6d4CIgS0JrTmKdMxbAisXDsfJ1pCV1eXjZ0ceklE+1GKR347SyzZXpj2M6sJQ7b
-	 v3ayWG4JePWsdQ1PodOpCys+bZwO+aaoUIGtO3H1ZQPzD8k3Uci+oyN3l1B82+UAjxQ==
+	t=1796561669;
+	b=30XviRKWYc8o2Hv3+SgYF7r6yChc/+CZ1k1fme2gfQnjNzZQ/mdZZYTVKOycb4n7TM+x
+	 FUcmfjaeuF4cgU8o72S3i8WIHG55GAdowHFHpwxVWANQb0XsuXR9BB7pQgZvvfoEnxbNK
+	 V73TSgr07ds1B9ZsOxTayVZHhuoaQ7b0mV2fXCuacHv3Cblh2Upmpa7KnB/dDBoQrZ0q3
+	 9RMLmn1oy76GSPYHc4CODu4YtkHGwrSY4hJERnX9NxXDwZjGi5zGXrWdn0+1rU2Czkc8w
+	 tY+gkye6oGvhS84cTdHbj/S2OqDZfiaulUrf9ACZ4i/zBmT8X8oatPYErWF2ikjOy5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534471;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+0H+cSKD2at//I7On9scmMRwQRLZqKZ8CNvXe58dxLo=;
-	b=WYvGMHrP5nDJf/3GpOaZDExWOBWC0i6+lQS6Nr5+NCIbTvQXF8RigCEETrfVL2cODtUo
-	 O0M32JgC9Fbsu34twpjXZHHaFn3/kbF4VHHjrms9dIEVXzw0O0hgLYySKdnPU3ZU1YIPE
-	 O7vb8TMp7g5OwNoCQlsgpXkA6FMI2DGN/SQsW0BK5HRqyJ8DAsVxEd+feHOYB71yAPlLF
-	 +T5RgaOE6XwKi5qbAf1NThJbCwp513GD1ujaH3IvQbxYBxPtRzsLc4r2b4xuKDVWyFSFA
-	 s34gcXpqi6+gHJhQ5rsbizJFtKFhEuyw0lR9LmfAF9tffTyj7Mtk7WuySBEieobDu2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796561669;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=bUtr7LPclqNlXybGf1owM2SVb28rEZ+quC/A8nUakPk=;
+	b=EoateYBfOaZgIBuNq15LIZ989Cu7K9srRuXK2fqpIZx5EYZfg1mEdUERXoWnT+tyARMm
+	 P6dgSnb298+Xd+Bh3j9sz6ughzlvhvKMBOP+4ljXx8DZAQrvdDAgAomFrQV+uNtVOm4/w
+	 Ey/j1KH5THqBj73MYBXj7+MC/LaDTlD1uvwGXibi1B2rRmEmFFTjd5Pi9FYcUGGoQwzid
+	 38966p98l+4bQa/LdjeDeUj6F4Kz+cS/S77qRqWkyInEDq3PT1dEGnfat5c6+936SuGFS
+	 xiZuo1vkeybce2jOOC5vp2oQGgu4uWeEq0vs6AuuizbLfh7wHN+aO0drXThZQFywJ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwbfCkZe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mg/LidoY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D102E606A33B;
-	Sun,  6 Dec 2026 05:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C2A606A31F;
+	Sun,  6 Dec 2026 12:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwbfCkZe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947971F0093B;
-	Sun,  6 Dec 2026 05:21:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mg/LidoY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1848F1F0092B;
+	Sun,  6 Dec 2026 12:54:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534471;
-	bh=+0H+cSKD2at//I7On9scmMRwQRLZqKZ8CNvXe58dxLo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LwbfCkZe4hZ2mCBjQMldMTRSeLeCMZlmRIj6CcEH7b0txdiKz10EOGww8NnPlHy/i
-	 NejRSGW1Q4uLN3XWcdEqL9nSOvpfw8EZhLu+angpbSozQFpwsVDHv7nR0IsSstrNxi
-	 TpNDZahaHA4WTVyUWvqjBJ892Js15bNjQzy0O+OgyHiCtf0KHQm2yBJ57viOgbr1QQ
-	 1Bzf9/bCtidCp4tQkhzNZmRWhO6q4zUO6bguhd73tmriUGNYHKXFfwyD87yK7navfj
-	 MPi2uxg8rA4DLlBJ7yIFNcUAOf8pz0PY27nHOcqVLJlZhNJttyiTWeB82wpCz4NOYf
-	 hiQpY/IqFUACQ==
-From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Kars de Jong <jongk@linux-m68k.org>,
-	Geert Uytterhoeven <geert@kernel.org>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	linux-parisc@vger.kernel.org,
-	linux-alpha@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Subject: Re: [PATCH] scsi: 53c700: Fix hostdata[] size on 64-bit
-Date: Sun,  6 Dec 2026 00:21:04 -0500
-Message-ID: <179598199049.702944.10830123964567670567.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <0df0fae8a75e46f2f1613d398c1e137211d924a0.1795423196.git.geert@linux-m68k.org>
-References: <0df0fae8a75e46f2f1613d398c1e137211d924a0.1795423196.git.geert@linux-m68k.org>
+	s=k20260515; t=1796561669;
+	bh=bUtr7LPclqNlXybGf1owM2SVb28rEZ+quC/A8nUakPk=;
+	h=Date:From:To:Cc:Subject;
+	b=Mg/LidoY+2klexiN2Z0bKUSuH22TNYqjq8BHtcRk0ljJvm8LjDeZBQnn9GMZvWZDH
+	 wfHtMNZU0QCwi27METfhevZOsiDa9+0X8PWHD28tpEVKseuj/WzWOmQ4vW0v2Qrcch
+	 4mzD46gHLY5GffzzVrgGqMcReg0n823WKfquk189X60dsovWQWa6RGNHuIVgsuVkt9
+	 DTCGmrUN/fEy5hHKUcbroLHTpj7LdKhmXSOHNYLYhq/jiTukDKl90NdpIkU11DYUzR
+	 xG7dT68PXiNNBaxOuJYQrC3L8rBKo36/AqA9T1jeJA4tRNToec59oWb9Ct+NzqnGRy
+	 +DKev/BvM2qog==
+Date: Sun, 6 Dec 2026 13:54:24 +0100
+From: Helge Deller <deller@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, linux-parisc@vger.kernel.org,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	John David Anglin <dave.anglin@bell.net>
+Cc: Matt Turner <mattst88@gmail.com>,
+	Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
+Subject: [GIT PULL] parisc architecture fixes and updates for v7.4-rc6
+Message-ID: <axVbALKY8oOkoSw0@p100>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -64,20 +58,61 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Mon, 23 Nov 2026 09:57:35 +0100, Geert Uytterhoeven wrote:
+Hi Linus,
 
-> NCR_700_detect() allocates four bytes for a single-entry hostdata array,
-> to store the NCR_700_Host_Parameters pointer.  However, hostdata is an
-> array of unsigned longs, thus storing a pointer or unsigned long causes
-> a buffer overflow on 64-bit platforms.
+please pull a few small fixes for parisc architecture which fix issues with
+__get_user() and boot, and prevent lockdep and tracing warnings.
+All fixes are tagged for stable series.
 
-Applied to 7.5/scsi-queue, thanks!
+Thanks!
+Helge
 
-[1/1] scsi: 53c700: Fix hostdata[] size on 64-bit
-      https://git.kernel.org/mkp/scsi/c/e9fbc0607917
+----------------------------------------------------------------
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
 
--- 
-Martin K. Petersen
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.4-rc6
+
+for you to fetch changes up to 5b354368e9b4a0219a4c7585387048974e3627e1:
+
+  parisc: Don't sleep with pdc_lock held when taking down a CPU (2026-12-05 06:44:29 +0100)
+
+----------------------------------------------------------------
+parisc architecture fixes for kernel v7.4-rc6:
+
+- Fix side-effects in the __get_user() macro triggered by e.g. a
+  post-increment which broke select()/pselect6() on a 64-bit kernel.
+- Fix potential boot issue due to non-page aligned BSS section.
+- Fix various lockdep and tracing issue.
+- Fix wrong EISA ressource flags
+
+----------------------------------------------------------------
+John David Anglin (1):
+      parisc: uaccess: Avoid double evaluation of ptr in __get_user()
+
+Matt Turner (6):
+      parisc: align the boot wrapper's page-aligned BSS
+      parisc: Let RCU watch interrupts taken from idle
+      parisc: unwind: Stop at interruptions from user space
+      parisc: Use inc_irq_stat() for the FP assist and unaligned counters
+      parisc: Don't enable interrupts in ipi_interrupt()
+      parisc: Don't sleep with pdc_lock held when taking down a CPU
+
+Zhang Jiao (1):
+      parisc: fix incorrect resource flags assignment in eisa_probe()
+
+ arch/parisc/boot/compressed/vmlinux.lds.S |  3 +++
+ arch/parisc/include/asm/uaccess.h         |  5 +++--
+ arch/parisc/kernel/irq.c                  |  4 ++--
+ arch/parisc/kernel/smp.c                  | 11 ++---------
+ arch/parisc/kernel/traps.c                |  2 +-
+ arch/parisc/kernel/unaligned.c            |  2 +-
+ arch/parisc/kernel/unwind.c               | 17 +++++++++++++++++
+ drivers/parisc/eisa.c                     |  2 +-
+ 8 files changed, 30 insertions(+), 16 deletions(-)
