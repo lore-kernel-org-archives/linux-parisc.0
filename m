@@ -1,54 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796561669;
-	b=30XviRKWYc8o2Hv3+SgYF7r6yChc/+CZ1k1fme2gfQnjNzZQ/mdZZYTVKOycb4n7TM+x
-	 FUcmfjaeuF4cgU8o72S3i8WIHG55GAdowHFHpwxVWANQb0XsuXR9BB7pQgZvvfoEnxbNK
-	 V73TSgr07ds1B9ZsOxTayVZHhuoaQ7b0mV2fXCuacHv3Cblh2Upmpa7KnB/dDBoQrZ0q3
-	 9RMLmn1oy76GSPYHc4CODu4YtkHGwrSY4hJERnX9NxXDwZjGi5zGXrWdn0+1rU2Czkc8w
-	 tY+gkye6oGvhS84cTdHbj/S2OqDZfiaulUrf9ACZ4i/zBmT8X8oatPYErWF2ikjOy5w==
+	t=1796579250;
+	b=BlZh9FxtTCWXOqjXJFEXv0Kx+l13CMEy3oXtESqgIXO2x4PE00GlzKCcLRDbimJGkPrg
+	 qqICun3gW1Yr3s3RAFR2PhnDtu6iKuYvY8bl8nQyAaaQy5IOILzaFd7Wczk9kvjnNfNzV
+	 6bsFEaikA2IwSp6E8Re6ArgE+R5OvLuGl3iieTGEkiGXfHRMpUl/1IQppeuWjzrtOJBxs
+	 ltLEoo9lYvHLajZ7j8l/1TDRWKa7BDgoNTn10XCDhWpjmvx99JEYP1B+M6jcCm3CCxPJX
+	 gKjzFVUD27zLYLi82kHOj18CPE/m7+DP3PTFAAJ6pdtEy8eOzfZ7mHhZYcnCod991IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796561669;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=bUtr7LPclqNlXybGf1owM2SVb28rEZ+quC/A8nUakPk=;
-	b=EoateYBfOaZgIBuNq15LIZ989Cu7K9srRuXK2fqpIZx5EYZfg1mEdUERXoWnT+tyARMm
-	 P6dgSnb298+Xd+Bh3j9sz6ughzlvhvKMBOP+4ljXx8DZAQrvdDAgAomFrQV+uNtVOm4/w
-	 Ey/j1KH5THqBj73MYBXj7+MC/LaDTlD1uvwGXibi1B2rRmEmFFTjd5Pi9FYcUGGoQwzid
-	 38966p98l+4bQa/LdjeDeUj6F4Kz+cS/S77qRqWkyInEDq3PT1dEGnfat5c6+936SuGFS
-	 xiZuo1vkeybce2jOOC5vp2oQGgu4uWeEq0vs6AuuizbLfh7wHN+aO0drXThZQFywJ/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579250;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=itJe0o/rfTrZNvNUaBNwC7TcBlzubdCnymy0fCwijAw=;
+	b=13ILCj6DUjUdYvnOovSSfPQ9J70TRBLPOEDtEBsRk9JsbvXgXPFIX7GaEqUyWmSIkyVR
+	 bU22jt2jp3/Lo6isLMduT8LxMi7VdBjlVHFFAawiCXbcAgIANI+rqUTeYTW9zuRqrNl6y
+	 0U1Y0yZYs8AoppISwOxTti+4dKYJ0wTJ5+qa9fJE/OSfAOnRledCLgMfNEBmDer7yL3ER
+	 cDNZXMXNPJS0XlUJq33M6zwwUNRi1GiEGZl8N4pfQbxwyrSKRk06YURC5Four0TKtBZG9
+	 fTwY6+ov6KYFurXoOpN53rxY3sokqReoBUQG470bn1CpFFS7DRQaGtoksHFNL6cWh2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mg/LidoY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EzNSKF/7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C2A606A31F;
-	Sun,  6 Dec 2026 12:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8916A606A68C;
+	Sun,  6 Dec 2026 17:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mg/LidoY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1848F1F0092B;
-	Sun,  6 Dec 2026 12:54:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzNSKF/7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B9B1F00A12;
+	Sun,  6 Dec 2026 17:47:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796561669;
-	bh=bUtr7LPclqNlXybGf1owM2SVb28rEZ+quC/A8nUakPk=;
-	h=Date:From:To:Cc:Subject;
-	b=Mg/LidoY+2klexiN2Z0bKUSuH22TNYqjq8BHtcRk0ljJvm8LjDeZBQnn9GMZvWZDH
-	 wfHtMNZU0QCwi27METfhevZOsiDa9+0X8PWHD28tpEVKseuj/WzWOmQ4vW0v2Qrcch
-	 4mzD46gHLY5GffzzVrgGqMcReg0n823WKfquk189X60dsovWQWa6RGNHuIVgsuVkt9
-	 DTCGmrUN/fEy5hHKUcbroLHTpj7LdKhmXSOHNYLYhq/jiTukDKl90NdpIkU11DYUzR
-	 xG7dT68PXiNNBaxOuJYQrC3L8rBKo36/AqA9T1jeJA4tRNToec59oWb9Ct+NzqnGRy
-	 +DKev/BvM2qog==
-Date: Sun, 6 Dec 2026 13:54:24 +0100
-From: Helge Deller <deller@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, linux-parisc@vger.kernel.org,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	John David Anglin <dave.anglin@bell.net>
-Cc: Matt Turner <mattst88@gmail.com>,
-	Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
-Subject: [GIT PULL] parisc architecture fixes and updates for v7.4-rc6
-Message-ID: <axVbALKY8oOkoSw0@p100>
+	s=k20260515; t=1796579250;
+	bh=itJe0o/rfTrZNvNUaBNwC7TcBlzubdCnymy0fCwijAw=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=EzNSKF/7t9YRmPrfKg5kwRDOhiA9H3EOgoqWQmiDX1TbOFzDfmD0JOoNzlBjbBQp3
+	 vzqiXyi4ukprkG8M0wcsS9ovXKZcPCZmoDyJFDg1GrDgbpgh0Nj70U/oeuLQ+B/RO8
+	 KY40FSugKd5z9loFJkhUaeez21uyioMaAkdPbqUToe8wXVW1/ZbL+4/jm469+FWPVb
+	 CwGv0qH+bC4tOcOp/74m3mV+s3S0DVqWWSFKScyPhyItytxMbpoAeJSMILKrC2CzOv
+	 BS3Ky9iq2wVYebncDpgcDEk3MYVZv9Z/GYRF1I6nog1rc69MCt+2ZLy/kea+KKkpCq
+	 oDzcaHhKzw4Bg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59ABB3808236;
+	Sun,  6 Dec 2026 17:47:30 +0000 (UTC)
+Subject: Re: [GIT PULL] parisc architecture fixes and updates for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axVbALKY8oOkoSw0@p100>
+References: <axVbALKY8oOkoSw0@p100>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <axVbALKY8oOkoSw0@p100>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.4-rc6
+X-PR-Tracked-Commit-Id: 5b354368e9b4a0219a4c7585387048974e3627e1
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 3056a4a23e22dba4a8522e14e0ad649a620cd7d0
+Message-Id: <179657924891.2698207.16909078154904765405.pr-tracker-bot@kernel.org>
+Date: Sun, 06 Dec 2026 17:47:28 +0000
+To: Helge Deller <deller@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-parisc@vger.kernel.org, James Bottomley <James.Bottomley@hansenpartnership.com>, John David Anglin <dave.anglin@bell.net>, Matt Turner <mattst88@gmail.com>, Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -57,62 +67,16 @@ List-Subscribe: <mailto:linux-parisc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-Hi Linus,
+The pull request you sent on Sun, 6 Dec 2026 13:54:24 +0100:
 
-please pull a few small fixes for parisc architecture which fix issues with
-__get_user() and boot, and prevent lockdep and tracing warnings.
-All fixes are tagged for stable series.
+> git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.4-rc6
 
-Thanks!
-Helge
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/3056a4a23e22dba4a8522e14e0ad649a620cd7d0
 
-----------------------------------------------------------------
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+Thank you!
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.4-rc6
-
-for you to fetch changes up to 5b354368e9b4a0219a4c7585387048974e3627e1:
-
-  parisc: Don't sleep with pdc_lock held when taking down a CPU (2026-12-05 06:44:29 +0100)
-
-----------------------------------------------------------------
-parisc architecture fixes for kernel v7.4-rc6:
-
-- Fix side-effects in the __get_user() macro triggered by e.g. a
-  post-increment which broke select()/pselect6() on a 64-bit kernel.
-- Fix potential boot issue due to non-page aligned BSS section.
-- Fix various lockdep and tracing issue.
-- Fix wrong EISA ressource flags
-
-----------------------------------------------------------------
-John David Anglin (1):
-      parisc: uaccess: Avoid double evaluation of ptr in __get_user()
-
-Matt Turner (6):
-      parisc: align the boot wrapper's page-aligned BSS
-      parisc: Let RCU watch interrupts taken from idle
-      parisc: unwind: Stop at interruptions from user space
-      parisc: Use inc_irq_stat() for the FP assist and unaligned counters
-      parisc: Don't enable interrupts in ipi_interrupt()
-      parisc: Don't sleep with pdc_lock held when taking down a CPU
-
-Zhang Jiao (1):
-      parisc: fix incorrect resource flags assignment in eisa_probe()
-
- arch/parisc/boot/compressed/vmlinux.lds.S |  3 +++
- arch/parisc/include/asm/uaccess.h         |  5 +++--
- arch/parisc/kernel/irq.c                  |  4 ++--
- arch/parisc/kernel/smp.c                  | 11 ++---------
- arch/parisc/kernel/traps.c                |  2 +-
- arch/parisc/kernel/unaligned.c            |  2 +-
- arch/parisc/kernel/unwind.c               | 17 +++++++++++++++++
- drivers/parisc/eisa.c                     |  2 +-
- 8 files changed, 30 insertions(+), 16 deletions(-)
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
