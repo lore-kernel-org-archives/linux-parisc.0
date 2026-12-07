@@ -1,115 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612493;
-	b=aW4AoXQOTn/kowvmqgXa/V5Jpfsi63P1PaNbW3HKkkOttNevP2pg5D8YVgLCnfuPUbOn
-	 RqZgjaJCdnlEiBX/Vlxy2Augpby+B1a2spF6cLXfznxN5GdC8q/nLy0nA+g3D8Qa2wIuy
-	 s0MRe0i2S49aDKmiIKRYYdjnczsrnjyGIuYgtA98uZnUgFVP0CPkjskP/X4D5d6oPK5Hl
-	 xDcJRbcx8v+tRgWn1tERRigd1isYeKkcXNr24pw6Q2ZmJ9CjSsq9RaVcV1pE1TK24dNlT
-	 XkjTB3uLdmazx5zMk+vIZyHZv6n9Vz81RVvdEJzFm3jCMpXIFvvhsdOH91Q7w+tLg8w==
+	t=1796619833;
+	b=zePU53JAxswWvrYdUfu4a+n+Qwff6S5tKozT5B9MkuGKIoK+QcKFqyZy4HLjyEF3Cmja
+	 yY+Pdwq5O1LKA7jPiBMEBMVtePynAUJ0tL0lUMtnv6lo+vQHU5KpSPqBmskBn0jk4auMT
+	 xwR4/fViyNr6AMuEE8lGIVxHePXauim1ONPJvgXYWpumnDjMVsKvui1zihrMKf0rkbRkf
+	 jvk563eyNlr4E3erERencPdvusbZox+WY2vpNqmsXc3ykMbG5WqFPD/izRspxYn8YFn/8
+	 tIhIzV2CUWHyCO2z1fI03Jf4DzAau4EtChpGhh+JaX4ucrOLdvTt6SK3QxgnJpzABfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
-	b=1zEn4UwozsejrXw/IuRZp0441IT8XnUJnoo7I3VVdZSgK44oc/8pT0MPClCiMMsNiEVY
-	 Qbx1OPKIgp8OjS/UWvYTWUOBbtJXs6YGlWxtiG2RIVMMaKFdfe3OpYyyz6kaTJCprLSN6
-	 6gBuXbur4X8GE6gXlLusZ5s17Cmg05RevQpIlUvIPHPet9ny2yiSyqr+NbL6mmoFgCbum
-	 7jhZYKbpgl5yNGBztZLeKEOcWTTIccXtD70Lo2yGsIy2g0a2/wPckKwtntbN32LBcdYN7
-	 rdFrqtQWrOb5yuXun5GpIHfNNKpRviwJay/mSwc3zM3T+x1EF/tswy26KCMfNRTgOYA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+	b=wr3NeqWraJ1e6qFZuJNdcbB82Eex4pA/PCd5bhkLoLMMujCphuy5AAZ3axLlcu+OuRCv
+	 xV5ncHeBJKd4lB2/HWxBYkcEInpPCvUurEuuNGVmnKVzVgOyWA9VKqxs+KS0vuozPCWqC
+	 DWVJx3idQWntwxPciBK3r9d2HGodKJriZDLWOlTyRGmn5LtJtHFjRICRv7hD0CbCW3S9X
+	 4dlJ0EHV2pKnNzPppeZw7tCmrLKyFd4z8Bcn1jeZfsLw+ov9zWh7AiK5EjqT4Z/nHsPcl
+	 XYNl2mlGlscM4xV4106JkH7a0Y4PujmlV/fUsF/rq08bBZnp541ecfkSVXIHQ8HLGTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UuJlI6eE;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9370606A330
-	for <linux-parisc@vger.kernel.org>; Mon,  7 Dec 2026 03:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9370606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7664606A339
+	for <linux-parisc@vger.kernel.org>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7664606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UuJlI6eE
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso4350288eec.1
-        for <linux-parisc@vger.kernel.org>; Sun, 06 Dec 2026 19:01:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1356564a91.1
+        for <linux-parisc@vger.kernel.org>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796612492; x=1797217292; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
-        b=UuJlI6eE1UbFERyvhAL/VZzuzqfm2Ei2461t5izRpGnDdmrkkc4o2qM/evaHOeYgkH
-         C/NFuCKVfKaJ1qCuYkpgaGS11ZqBaOa7NkMGxgP0XwkvPZ12bgTp+yWiaI/KcEOFLJvT
-         qsG/uIdv2lVtRbybc/zqY5smeAImizJgixfKk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612492; x=1797217292;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
-        b=MijZxE5a9WYpbn+mI3DBq9Nm+A5t4LsK/Vr2oQq0T+0pfYGHgO91NwjUp6JqepkAeZ
-         d7UySdP6Qdi6hQtue7H4o6QfkoTA2BEFc8qwS2in3nvsF4xP3hr6CunSBSXtEMfU9q3M
-         eOHcsjRbRhdChdEMnCy2ddRHFtI49d+DdsKDsR94oHNi8ko0J+3hvTPSlPOKC3/Yeg/C
-         QNvab6qnTQKK/9IBtH78mX3DFRtvxvDhURe1Yc/RInZyBdfYrMlWfS8xmSbQlzAvjnTG
-         UOXc/8zv5J9R9BQixscMXaE6iUlsqX+gu6N/VvGMDtTKAr8yhgAdXfCJ5bWB7KZh4Gzu
-         pn5A==
-X-Forwarded-Encrypted: i=1; AL+hErF5dpbS2+9bRgNlUAZFc2NyPVNuhmTP8n9HTDiGUNshBieCrTwEOA41/TyY12Vcbw1rfQiZcstOoF7b92U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHyNeEEfuEMFqavGDV5n4tj4bu7KC/Kci7JfZPmWLS9gIvBf9B
-	ck3hcAYHKrStpDCQqz7BYIdNC7sMFSC/JpmoGrv5XltRi3asehe6P9WYgCJg1p5W1g==
-X-Gm-Gg: AZFdTZcQgVDXn/yaCoAm7vRsKMQF2rLpjOBVn9AsBKElAnT0OEO5ro2INzx66L9ZD+p
-	U/an/HHl6sdRA8H/zhm49l/g1DMR6paUPoFE5WUd71ygC2EDOJpt/nG9ilhBWFSI7xru2QCEBKO
-	vZiChzsTtAEJykSAIbTt6Y9ZI9dE+Z0NrBTH7RuFADD1Mb7ktPpwMVyFOvvD/QPZVs1TkPirCDG
-	a/ZvuF/ZK5GuneEstyOO3owqdbjHtrdo+n/j6FXeb5ZcBuOrMSO+Yky8YZyBK8IxjCrdjgJrSEC
-	nHltB2tlQjEcX7FDi/13/vRfLg+a8L2AL7wtjfFj7tq+D2Fi/KSAUR+vjRlBn8GTfX2+JkT5VxH
-	n117oiupOOFtuagSmQu4ug4NAt5QBZdzT5Mg7JY0vxJpgczCiXTOwqHhtTUd4Aff3SOg8j7Mr3x
-	RtMM1UjOx+S6ShuJUZlhxMFxAmQ93A6yHsWmdJQteQSawI+s7Sn8tiMcdS+qDhXB57R2PRWwFR2
-	+NuKlHChyNq/t+VRfoAycSsdbzTpeqNSsF97KXSNpob4LCE8IwakVc14IYBVNj/IvjiINZ7B+4s
-	0FEI3hWwyVOCjZS6y83Ie2NQHn11zRsGDxTTaQTTcgipydHZxLqGx0xxwrm9DP5LuinNOgQFpJS
-	YpdvghvIjkQx2vQ==
-X-Received: by 2002:a05:7301:4309:b0:387:4952:474c with SMTP id 5a478bee46e88-38752142299mr9435113eec.21.1796612491748;
-        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm42751552eec.21.2026.12.06.19.01.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
-Date: Mon, 7 Dec 2026 12:01:22 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
-	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
-	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
- search speedup
-Message-ID: <axYg7RGyOhgTTheN@google.com>
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
- <axYgcgKnVdGxkv2M@google.com>
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=sPn4n4YyDWuggzXDEhf8Tw5k832cKCxZH8e3d3zQoho9uTxlOAShcOWP1jGIMM99lQ
+         WAzEQ4RTSqyFQk5ZNXHf/eRmgjlfuKAY3OhasZ7ylO93wsLLItPbf4LlEGOv2f29eaUo
+         HQULTY6tSVQ6Eetp77B9DWwH7n8oAZINgADEwc0QX1QuHUEmErLkNj/AfuXx97rt3S5z
+         T594o2XilVvdgTuTRZ4hCEVVvBPcTxoqP8QuJ/M0mTBnGCMGtz8sVTY13OBmmlKN7+wB
+         iWwMk0uGeMrJzpyMd1UnABpUMKUfa2m2y9gltujtygcoAWNNtWuEexBUPiMa1wXGexh3
+         u3hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=awQWY1nFKShBGAfBvPxJSuqqxn8ss+Mmr+4NSn/UI57Tzg+9RRZ4LKJ3+hBm369qAb
+         bO5J9R6ZzdeTUvHjkHwx2gohlMJ+2ORaoUX+E/JeyDJh8Fp4Ob4rQ+E8qeZg2uIWHNgR
+         2C4slG0p61PsjRIuMz8wzu3xLD6o6QgvDQxn056Up6TNdKBc/+XD71DsEtJ9TfQ8w3f9
+         vdcT60qPNyR/jCURewzhMy6fmw4dVPBS+/LwmEwDBcM7XG6D6lusj8MCHBnVOXW5iHUh
+         TrfO3tiiAvlTpruf++zQVHzBf5KkzYE98Ako+17msM0zjV2Kbc4KZfp5AtxChIZMvHBM
+         kK/w==
+X-Forwarded-Encrypted: i=1; AL+hErHgdV80gBRrGFmJucfZAMg+H14/5e9RHgc5hMYbPTX/UI01CP5XcXEKOIDjmrb7XvP317Itaji3b8HaeJs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdHsY585wQZE1DCw/JDI8PBWWAur+KROs1mdHWTld3s3mBA029
+	396Vy68wVb5iUe8FroeCmOxKJVf/JOIGCXSIEFOsHKKra9EeV9rlQntm
+X-Gm-Gg: AZFdTZcnhu7sTw+BM2XuomgaEGIH8IDSunj8ZSq5UKIeQGahfLR6XBKVmXzJvlVVvAB
+	Bc3g3AGtXYCnqOBRwsDxyYu1eXoK4PDKMYu8wFSLkjqqAJbB5UXWekWlso1CY/mFwBKDGiAAKsF
+	GD1B88ukp/q1OK1lSRl/9XyB3Y8OAMfNEUiEpP81roi1BIR/aBCeWHGWksM3f4tasTR0F0XTZXq
+	gaKIGA/PxsLSiy7nSX07odDb0FZHadPg5gwO1ZtC2/H57kr/03yjbh95Lr6j7RGpzxrQzhriEm9
+	g/X8lDjc/rKlOQTFO+va0MkwNPghIZbxx4lxvfBtVBf4fxOZgkFmQWIIHXViafIRsm+ufxCQPBt
+	0iYJS6S21X9hCRihSM8VnWQ0oy5FNoFfHXrnwM6Vke4KEa8jQRaJTtd7xg6vKNxXKg91ZtukrqM
+	+33XxEULo8oW3IiNBNlfvg6+akHev9iGISDJ7XYBivprUiQAmb1mHQADc83c28aqNYZv+8UIQ6X
+	iUPYV8kigVGcvtjnd/ina8CtVkyG82iRenM2aUTPM7Bs91DB290ezAZzaEOmFa7bAMF1iOc3eZJ
+	zIUD4cc41YpEqFwrL9M84obzNqWKbed8y2TR9O9AmV88EWNDfLXgmsamUmhjYRefaQCgMa5kE6G
+	2/2WyYne+f+h+7hPjkSM9XrZLpzUgJ/iySXoCdwwScHQVsChuF74pSCOS0a6yJRcgIncwhIy+Dh
+	g54Ll3Z5vtRVkTjflZgn5vqqqdp1qGam0=
+X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
+        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
+Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Date: Sun, 6 Dec 2026 21:03:46 -0800
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -119,33 +94,123 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axYgcgKnVdGxkv2M@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "David S. Miller" <davem@davemloft.net>,
+ Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Ryota Sakamoto <sakamo.ryota@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
+ Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ Catalin Iacob <iacobcatalin@gmail.com>,
+ Stephen Hemminger <stephen@networkplumber.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jes Sorensen <jes@trained-monkey.org>,
+ Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Carlos Bilbao <carlos.bilbao@kernel.org>,
+ David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
+ Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
+ Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+ Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
+ <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
+ Linux Verification Center <lvc-project@linuxtesting.org>
+References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On (26/12/07 11:58), Sergey Senozhatsky wrote:
-> On (26/12/02 18:33), Michal Wilczynski wrote:
-> > lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
-> > LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
-> > than x86_64 has general-purpose registers, and tests for an external
-> > dictionary on every candidate, even when none is loaded. On the 4K
-> > pages zram compresses, v1.11.1's lz4hc is slower than the fork it
-> > replaces.
-> > 
-> > Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
-> > up the hash chain search without a dictionary": input without a
-> > dictionary gets its own copy of the search, without the external
-> > dictionary branch, which checks the maximum match length on pointers
-> > it already holds. Output is unchanged.
-> > 
-> > The pull request is not merged yet. If upstream changes it, this patch
-> > follows; once a release has it, the next re-sync replaces this patch.
-> > Note the change in lz4_deps.h's description of upstream/.
-> > 
-> > Link: https://github.com/lz4/lz4/pull/2216
+On 10/27/26 23:33, Qingfang Deng wrote:
+> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
+> as unsigned long. On 64-bit systems, consumed code bits survive the
+> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
+> test reproduces a fatal bad-code error on the first compressed packet.
 > 
-> Worth noting that this and next PRs are not merged upstream yet,
-> as far as I can tell.  Do we want to wait until they are merged?
+> pppd normally requests Deflate in preference to BSD-Compress when both
+> methods can be negotiated. If BSD-Compress is selected and encounters
+> this fatal error, pppd disables compression and logs:
+> 
+>    Lost compression sync: disabling compression
+> 
+> The link remains up and traffic can continue uncompressed.
+> 
+> The core compression routine has remained unchanged since Linux 2.1.67
+> (1997), and the decompression routine since its introduction in Linux
+> 1.3.33 (1995). Later changes have updated module integration and
+> lifetime handling, kernel APIs, allocation hardening, metadata and code
+> organization, without correcting the decoder's accumulator width.
+> 
+> A related problem was reported in 2024, when review suggested using
+> unsigned int. The decoder still uses unsigned long. The PPP protocol
+> drivers and compressors are orphaned.
+> 
+> Retire the optional and unmaintained BSD-Compress codec and remove its
+> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
+> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
+> definitions and generic compressor interface. Deflate and MPPE support
+> are unchanged.
+> 
+> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
+> pppd already probes kernel support and disables BSD-Compress negotiation
+> when the probe fails.
+> 
+> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
+> 
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi, Qingfang,
 
-Ah, #2217 was closed in favor of #2230.  It probably makes sense
-to not take any un-merged PRs (now and in the future).
+Thanks for this cleanup. I wonder if this is a record for the longest 
+broken feature that went unnoticed by users...
+
+There is a remaining reference to BSD-Compress in documentation:
+Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
+compression), as appropriate.  After this
+
+If you fix that (just replace it with "Deflate compression or MPPE 
+encryption"):
+Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+
+Ethan
