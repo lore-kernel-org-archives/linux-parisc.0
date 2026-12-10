@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936694;
-	b=3aDHjHYzaFqy9HwndIVqnoCoDaHiQkX7b6El1AbRusEX/WvQtMWC0yUVx4UiVyELQvtA
-	 o0zsEjLxeZ03eFHrl5qsf7WQ0h8MtqQTyJMUS89LoJbwsEoqBBAC8uGjswtBcgCMzfyFM
-	 De/U5M+lf0+Ia3QR6WR2q5o4fySaB65pe0UQ53jE4hXxAT9BEkOpNqmPEc7a2mWop6aY5
-	 7LTlNt+jvsk7KP/lSYi9/Ufi7EeO2RNe7VzqBIYZrlfzCm/EpBMDOQgPERR6qinBsSVJq
-	 eSNHcCr//yETU6/rTt5zfRIQQze2dnDx7Ec016YI0ZZrTJqm/H4t4M2OQ0z13OuijIg==
+	t=1796936699;
+	b=b/Nxh0iGlCPSuKn99b9d8E/C+XPNXXIUH9BNpDlFsRNlox9+Ts44ErjKVZSIkZULQBPC
+	 u0blcH5CD+btzPdWognqUUBgNri0GSwI3BmK63UMsdsCCgOqkaHUzfP2O2HFGoHVhBJt2
+	 2PK6Ti5m07npOC092tCnkc5Jj3fN8EuOlDp2HO/Ce2SIObUNvcoKAMJcybHzeDzrTCvRq
+	 BPKOtl+uLJjK2CvD8AB4+RPi/udZwmx7xwT+4pO9C24s9JWs7vyK91qi3IVYOi7pUpzXo
+	 h69ihVWRTHkWff8zwEkV2sgBMaJQ99B+wjcT+co/VafsugNCUrsDmvezMysGytLsFPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936699;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=GFN/MfD7ugEUvaVKJkAurn+gkfkmSbn5HgAfdDor2Fg=;
-	b=JTdXT4yZKhKID0uPywT5JpfoTiXz7HzrpKzGpTzzPv7oLRs5HiVs8Ej6elXoKJDJAGH1
-	 61TjdJKBztaD+hOA56oSrCktjs7tirpFz3Axbdt8AXz66s8MgIwL2N422e7YlEVZAIBhP
-	 p1MC1I2oY2Hh5DI3+judoAiGYRbnKb2pfG8/bq9u1XTkLqvE/skGy/RkYg7j2+oUqJbCV
-	 21RazdT3hwMQbRM63PRHOf9HtvTDMNXMkCHTnyoAYxpiWRS63O3MSXHPh1vglRy77g0TB
-	 7OoDHb5URnq2+ljbE1cC8GvNWIohqtKzXCJWQe7UpILg+jIXPlYMrwEvBn5p5Qk/zDg==
+	bh=0urAKAqEmnoyZGYmS8mBEhJYH9C3a563ly060hH5pwc=;
+	b=wLjSjooq6th7IPtf46JSbkzmUXLwCQfGqb51ujFSxNjciywqZUGH3kdjo1oiX1lkshjW
+	 YzbAgYuQTPDZDXQHLmr+d9dA9iZEyptqlIxcF+k2dhXH+NwET6/aeTj0ugL8cDb2l62+s
+	 kVRbXRhmUPt2kPimD0VszgQjMKsBN+NHcyNhIJmD2MX2j8qA/DZS9OGUyjab5TnSg4nFM
+	 nldO4xhzKlDre/D/s/5EVK143y2Faf6/i7lMSZVtl41x0bSfCk2eCJD5hHk/ZdQtZIxir
+	 SBj4Gt39kmWvuEnCxneDD7x3PVGvaH1qhynwhijbnbZbo63DOk8fPU1NSEnIa78twxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZlQhwz7F;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RQkkf8SC;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4DB606A6BA;
-	Thu, 10 Dec 2026 21:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4DB606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7E1606A327;
+	Thu, 10 Dec 2026 21:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7E1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZlQhwz7F
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210443euoutp0207910105094b11a06a56682abbc9f944~wAGSa6FR42426224262euoutp02T;
-	Thu, 10 Dec 2026 21:04:43 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210443euoutp0207910105094b11a06a56682abbc9f944~wAGSa6FR42426224262euoutp02T
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RQkkf8SC
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210452euoutp020c77b0a2a383c9f6d1ebfe27d2213b48~wAGaugPGD2417824178euoutp02T;
+	Thu, 10 Dec 2026 21:04:52 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210452euoutp020c77b0a2a383c9f6d1ebfe27d2213b48~wAGaugPGD2417824178euoutp02T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936683;
-	bh=GFN/MfD7ugEUvaVKJkAurn+gkfkmSbn5HgAfdDor2Fg=;
+	s=mail20170921; t=1796936692;
+	bh=0urAKAqEmnoyZGYmS8mBEhJYH9C3a563ly060hH5pwc=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=ZlQhwz7F3xe5z9his010vkrmXe9L1OGqouV/UED0ZPcmHCzNo+oHu1GOJQhW4n9cq
-	 4STMbAP5nE2wPLSrfSX17jGTd+8dWXrG6BZJ0jwlu3O6YsCIiQ3Yo/hi+dR/ksptvd
-	 UBV0ozilfjF2/UAz8qUHsjpKFxpaewGtpEmFxbiI=
+	b=RQkkf8SC0aT35DuqKWCWxQg16f6oxg0MYcrFyARaImza0sFYhiolyIQ2OruHODJIR
+	 WzhLA7spAuE/v5Hu9y/ukl+teOL2B4XQtdkQ7S5JaCkgB/sB3CgraKKkwvOtIQlqnf
+	 AWojYSpWzB0smHN0XTDgVxiwk2TfdDQJrXarQr8k=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89~wAGR5J-8i1766417664eucas1p2Y;
-	Thu, 10 Dec 2026 21:04:42 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273~wAGaAstfw1822218222eucas1p1R;
+	Thu, 10 Dec 2026 21:04:51 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210440eusmtip2575370593014714fedd70178afe5bd19~wAGQAV3Yl2762327623eusmtip2T;
-	Thu, 10 Dec 2026 21:04:40 +0000 (GMT)
+	20261210210449eusmtip29619f94ffe831c8275c8dd789e40afdf~wAGYCMu4p0680006800eusmtip2F;
+	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:28 +0100
-Subject: [PATCH v4 04/18] zram: lz4/lz4hc: size the streams by the library's
- constants
+Date: Thu, 10 Dec 2026 22:04:32 +0100
+Subject: [PATCH v4 08/18] lib/lz4: take upstream's rename of the local
+ variable current
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-4-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-8-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -99,116 +99,144 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3921;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8013;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=W/H0dgmEXAYFKMrH3017zJg9FzanPKM+5aB/7D4MKSk=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9//9UtEOd3nkfmG00VWhp06ol7l3Xfj7h94ts1v0
-	9LaHQGNHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAikqUMf8UvTwsu/WfVcch5
-	lQG/9Oll+50u3tmt8782aMM/6X1NUw4w/LO8mvBB97HfBMa3Anql4W+iG8uCNY2/OqwR6I+2fSq
-	7hRcA
+	bh=8Y3LHNqOB/MHstJak+wLy5fkiKqTT3UsgDQ99V2RNw0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98vOT0h1kGlzz1hJtPkgDgeqQ31pQvbPohOeH597
+	oVHkbySHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAi89YxMjzlaur0fddTtaTM
+	6VOk8FHnghbn1S9OqVWey/ipcvwaByvDP4OFb+d9cevs+cXC5O8w7dKU3gKNBPt5t63tLIMWOj4
+	x4wMA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
+X-CMS-MailID: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
+X-RootMTR: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89
+X-CMS-RootMailID: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210442eucas1p200c32273b6c2bf24876a45f1b7179a89@eucas1p2.samsung.com>
+	<CGME20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273@eucas1p1.samsung.com>
 
-<linux/lz4.h> gives the size of a compression stream as
-LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
-lz4hc_create() allocate by them. The dictionary streams and the per-page
-memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
+lz4.c uses "current" as a local variable name, and the kernel defines
+current as a macro. Wherever <asm/current.h> is in scope before lz4.c,
+as it can be when the pre-boot decompressor pulls in
+lib/decompress_unlz4.c, the declarations no longer compile.
 
-Use the constants throughout. The vendored library that replaces the
-fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
-incomplete types, as upstream does, so sizeof() stops compiling; the
-library asserts the constants against upstream's layout at build time
-instead.
+Take upstream commit 6f4ce6b867f6 ("lz4: rename local variable current
+to curIndex"), lz4 PR #2112 by Juhyung Park, on upstream's dev branch
+after v1.11.1, applied to upstream/lz4.c unmodified, so the build
+environment needs no workaround for it. Nothing builds upstream/ yet.
+The next re-sync to a release that has the change replaces this patch.
 
-lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
-the vendored library, levels 10 and up need a workspace after the state.
-The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
-alone, since the workspace holds nothing between calls.
-
+Link: https://github.com/lz4/lz4/pull/2112
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
- drivers/block/zram/backend_lz4.c   |  6 ++----
- drivers/block/zram/backend_lz4hc.c | 13 +++++++------
- 2 files changed, 9 insertions(+), 10 deletions(-)
+ lib/lz4/upstream/lz4.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/block/zram/backend_lz4.c b/drivers/block/zram/backend_lz4.c
-index bad648c158da5011c1fb1af450139d3ed599294b..11c8a9c3b6f66c80241b1b99c5c1056bf97b8a51 100644
---- a/drivers/block/zram/backend_lz4.c
-+++ b/drivers/block/zram/backend_lz4.c
-@@ -35,7 +35,7 @@ static int lz4_setup_params(struct zcomp_params *params)
- 	if (!params->dict || !params->dict_sz)
- 		return 0;
+diff --git a/lib/lz4/upstream/lz4.c b/lib/lz4/upstream/lz4.c
+index 2ab4a114f14143f901899c4bcd8aa18ee9ee866a..53d0c777d940b9e75e19d8c70ad9fadff3aa1c95 100644
+--- a/lib/lz4/upstream/lz4.c
++++ b/lib/lz4/upstream/lz4.c
+@@ -1123,9 +1123,9 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+             int searchMatchNb = acceleration << LZ4_skipTrigger;
+             do {
+                 U32 const h = forwardH;
+-                U32 const current = (U32)(forwardIp - base);
++                U32 const curIndex = (U32)(forwardIp - base);
+                 U32 matchIndex = LZ4_getIndexOnHash(h, cctx->hashTable, tableType);
+-                assert(matchIndex <= current);
++                assert(matchIndex <= curIndex);
+                 assert(forwardIp - base < (ptrdiff_t)(2 GB - 1));
+                 ip = forwardIp;
+                 forwardIp += step;
+@@ -1155,28 +1155,28 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                     match = base + matchIndex;
+                 }
+                 forwardH = LZ4_hashPosition(forwardIp, tableType);
+-                LZ4_putIndexOnHash(current, h, cctx->hashTable, tableType);
++                LZ4_putIndexOnHash(curIndex, h, cctx->hashTable, tableType);
  
--	dict_stream = vzalloc(sizeof(*dict_stream));
-+	dict_stream = vzalloc(LZ4_MEM_COMPRESS);
- 	if (!dict_stream)
- 		return -ENOMEM;
+-                DEBUGLOG(7, "candidate at pos=%u  (offset=%u \n", matchIndex, current - matchIndex);
++                DEBUGLOG(7, "candidate at pos=%u  (offset=%u \n", matchIndex, curIndex - matchIndex);
+                 if ((dictIssue == dictSmall) && (matchIndex < prefixIdxLimit)) { continue; }    /* match outside of valid area */
+-                assert(matchIndex < current);
++                assert(matchIndex < curIndex);
+                 /* noDict : the candidate is within input, so it is compared before checking its distance :
+                  * this order is faster (better branch prediction) */
+                 assert((dictDirective != noDict) || (match >= (const BYTE*)source));
+                 if ( (dictDirective != noDict)
+                   && ((tableType != byU16) || (LZ4_DISTANCE_MAX < LZ4_DISTANCE_ABSOLUTE_MAX))
+-                  && (matchIndex+LZ4_DISTANCE_MAX < current)) {
++                  && (matchIndex+LZ4_DISTANCE_MAX < curIndex)) {
+                     continue;
+                 } /* too far */
  
-@@ -57,8 +57,6 @@ static void lz4_destroy(struct zcomp_ctx *ctx)
+                 if (LZ4_read32(match) == LZ4_read32(ip)) {
+                     if ( (dictDirective == noDict)
+                       && ((tableType != byU16) || (LZ4_DISTANCE_MAX < LZ4_DISTANCE_ABSOLUTE_MAX))
+-                      && (matchIndex+LZ4_DISTANCE_MAX < current)) {
++                      && (matchIndex+LZ4_DISTANCE_MAX < curIndex)) {
+                         continue;
+                     } /* too far */
+-                    assert((current - matchIndex) <= LZ4_DISTANCE_MAX);  /* match now expected within distance */
+-                    if (maybe_extMem) offset = current - matchIndex;
++                    assert((curIndex - matchIndex) <= LZ4_DISTANCE_MAX);  /* match now expected within distance */
++                    if (maybe_extMem) offset = curIndex - matchIndex;
+                     if (dictDirective == usingExtDict)   /* lowLimit : only needed once a match is found */
+                         lowLimit = (matchIndex < startIndex) ? dictionary : (const BYTE*)source;
+                     break;   /* match found */
+@@ -1344,11 +1344,11 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+         } else {   /* byU32, byU16 */
  
- static int lz4_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
- {
--	BUILD_BUG_ON(sizeof(LZ4_stream_t) != LZ4_MEM_COMPRESS);
--
- 	ctx->context = vmalloc(LZ4_MEM_COMPRESS);
- 	if (!ctx->context)
- 		return -ENOMEM;
-@@ -76,7 +74,7 @@ static int lz4_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
- 					ctx->context);
- 	} else {
- 		/* Cstrm needs to be reset */
--		memcpy(ctx->context, params->drv_data, sizeof(LZ4_stream_t));
-+		memcpy(ctx->context, params->drv_data, LZ4_MEM_COMPRESS);
- 		ret = LZ4_compress_fast_continue(ctx->context, req->src,
- 						 req->dst, req->src_len,
- 						 req->dst_len, params->level);
-diff --git a/drivers/block/zram/backend_lz4hc.c b/drivers/block/zram/backend_lz4hc.c
-index 5825c8ba78dac0faa42a8adfa5dabe6362d7240e..0d86bc4091c1fa167168d14f61fec253165d009c 100644
---- a/drivers/block/zram/backend_lz4hc.c
-+++ b/drivers/block/zram/backend_lz4hc.c
-@@ -41,7 +41,7 @@ static int lz4hc_setup_params(struct zcomp_params *params)
- 	if (!params->dict || !params->dict_sz)
- 		return 0;
- 
--	dict_stream = vzalloc(sizeof(*dict_stream));
-+	dict_stream = vzalloc(lz4hc_mem_compress(params->level));
- 	if (!dict_stream)
- 		return -ENOMEM;
- 
-@@ -64,9 +64,7 @@ static void lz4hc_destroy(struct zcomp_ctx *ctx)
- 
- static int lz4hc_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
- {
--	BUILD_BUG_ON(sizeof(LZ4_streamHC_t) != LZ4HC_MEM_COMPRESS);
--
--	ctx->context = vmalloc(LZ4HC_MEM_COMPRESS);
-+	ctx->context = vmalloc(lz4hc_mem_compress(params->level));
- 	if (!ctx->context)
- 		return -ENOMEM;
- 	return 0;
-@@ -82,8 +80,11 @@ static int lz4hc_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
- 				      req->dst_len, params->level,
- 				      ctx->context);
- 	} else {
--		/* Cstrm needs to be reset */
--		memcpy(ctx->context, params->drv_data, sizeof(LZ4_streamHC_t));
-+		/*
-+		 * Cstrm needs to be reset.  Copy the state only: a
-+		 * workspace after it holds nothing between calls.
-+		 */
-+		memcpy(ctx->context, params->drv_data, LZ4HC_MEM_COMPRESS);
- 		ret = LZ4_compress_HC_continue(ctx->context, req->src, req->dst,
- 					       req->src_len, req->dst_len);
- 	}
+             U32 const h = LZ4_hashPosition(ip, tableType);
+-            U32 const current = (U32)(ip-base);
++            U32 const curIndex = (U32)(ip-base);
+             U32 const hPrev = LZ4_hashPosition(ip-1, tableType);
+             U32 prevIndex = LZ4_getIndexOnHash(hPrev, cctx->hashTable, tableType);
+             U32 matchIndex;
+-            LZ4_putIndexOnHash(current-1, hPrev, cctx->hashTable, tableType);
++            LZ4_putIndexOnHash(curIndex-1, hPrev, cctx->hashTable, tableType);
+             if ((dictDirective == usingDictCtx) && (prevIndex < startIndex)) {
+                 /* no occurrence in the current context : try the dictionary */
+                 prevIndex = LZ4_getIndexOnHash(hPrev, dictCtx->hashTable, byU32) + dictDelta;
+@@ -1359,7 +1359,7 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                 U32 const ctxIndex = ((usedTable && (prevIndex < startIndex)) ? startIndex : prevIndex) + 1;
+                 int const inDict = (dictDirective == usingExtDict || dictDirective == usingDictCtx) && (ctxIndex < startIndex);
+                 if ( ((dictIssue==dictSmall) ? (ctxIndex >= prefixIdxLimit) : 1)
+-                  && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (ctxIndex+LZ4_DISTANCE_MAX >= current))
++                  && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (ctxIndex+LZ4_DISTANCE_MAX >= curIndex))
+                   && (!inDict || (ctxIndex + 8 <= startIndex))   /* the 8 compared bytes are within the dictionary */
+                   && LZ4_match8(inDict ? dictBase + (ctxIndex - dictDelta) : base + ctxIndex, ip) ) {
+                     matchIndex = ctxIndex;
+@@ -1369,7 +1369,7 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                         matchIndex = LZ4_getIndexOnHash(h, dictCtx->hashTable, byU32) + dictDelta;
+                 }
+             }
+-            assert(matchIndex < current);
++            assert(matchIndex < curIndex);
+             if (dictDirective == usingExtDict) {   /* select without branch */
+                 ptrdiff_t const relIdx = (ptrdiff_t)matchIndex - (ptrdiff_t)startIndex;   /* < 0 : within dictionary */
+                 match = ((relIdx < 0) ? dictEnd : (const BYTE*)source) + relIdx;
+@@ -1381,14 +1381,14 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                 if (dictDirective == usingDictCtx)
+                     lowLimit = (const BYTE*)source;   /* required for match length counter */
+             }
+-            LZ4_putIndexOnHash(current, h, cctx->hashTable, tableType);
+-            assert(matchIndex < current);
++            LZ4_putIndexOnHash(curIndex, h, cctx->hashTable, tableType);
++            assert(matchIndex < curIndex);
+             if ( ((dictIssue==dictSmall) ? (matchIndex >= prefixIdxLimit) : 1)
+-              && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (matchIndex+LZ4_DISTANCE_MAX >= current))
++              && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (matchIndex+LZ4_DISTANCE_MAX >= curIndex))
+               && (LZ4_read32(match) == LZ4_read32(ip)) ) {
+                 token=op++;
+                 *token=0;
+-                if (maybe_extMem) offset = current - matchIndex;
++                if (maybe_extMem) offset = curIndex - matchIndex;
+                 if (dictDirective == usingExtDict)
+                     lowLimit = (matchIndex < startIndex) ? dictionary : (const BYTE*)source;   /* required for match length counter */
+                 DEBUGLOG(6, "seq.start:%i, literals=%u, match.start:%i",
 
 -- 
 2.34.1
