@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930938;
-	b=zz2OuPfYKqAzD054Rr3t16fWgA2vaECo5FIN8WHOdjrCqcTWvl6s7W25H51L0FIMK8hm
-	 O0lKtyXno8yjFrvE9ymR+c9dVmi7T35DolDGYfC6ae6BXwjcl18ktdaslESVkuokv8prn
-	 YWlJXuXotfazvcqQ09bj/MQiWKAh+hgkmOO36UtHMeMx4E9hRxcgJ5gbuqPYaWCxF1op/
-	 oNa6Q45PZPffcSEUENxLdhwalvjdw0FxP6hB5C2Y/i9VEC3GlGdv4xMJHfHZpTCc/XJUj
-	 IsXjBHztbenrSHFWLCXrOibs+561Vc1KB7D4no1UARUZuecP50YMS6yiiJdtwv/QY5w==
+	t=1796936687;
+	b=mJHcOAtAM7ZKsm4VN72E0c9XsmeipDZucyaN+tWaQmnVvq465EgjGzDKhPmDpt3e+YZb
+	 9nb7NOx6mmqWBwQLCxZcASFv973IH12MDMXZGEj1jaq1Giuf7oWxxrl93x/+2ycIPtHsh
+	 NYndqN029Trd1i5YJCe4l/Mr+egNjoygxqA5//dNVK2NbvB02FJXg71ACh9AnnACL7smK
+	 benKnx37g5FL7+muXIn+e02rWFCiF5je6132STCvGcNiDeR9l8UFpcC+tr9eQycOlgNws
+	 pGzONbqK/nyTVMsuNifxTeJv7hcpqFZ7hGCvggioKd27rZ67WNqRqVZIrm75FiTmEGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930938;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-	b=ryrAuW+OCOg2GlrQHQymTP8iIny4/ZpZnjY9R6lIn7dxKZZC7ma+YT4G1IVCotdVWLDl
-	 7QoHKKHoR5XmZ3gvBZL6+xQGopnmF6wsm0rLp9IHeZoONS6XhIk7YU/M2HWKA2yfjJXrJ
-	 ZCIEUzZDn7CeawYlUEYRrTpKAIKORvyCL5WDnEqQ2dd7+PJmOyct4s4xLIqY5521tQpWY
-	 Qk2gMprJEJZKRTqL6d7zB+GU1HvproVyS7oN8yVvia56whPpySL/5GMBQERZJPKDxybz5
-	 IVhkeB5zk3Ky3m93ZmWIndO1iBLrUi3I6hoGuYK+nB0KasC1HjFFaDSrRaZ03h64Z8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936687;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	b=vdI3ZgX3XfQ+e1bnpBWYXORWDcICW8KRppxxcyoq8KFxDUjaEuTvFTd1SLcqDg6/b4vI
+	 EzKGxybGdpV9SJen+SIsTR2z4xoj4OZoU52l5nW2UhuI4tQ3qM7i4Lz6XgS0L7MboZORy
+	 GmNnPcEJ3tXsaIaXfPbvkuNNSlf3paxabKNrCR2Ru9i8aEh8j998yAnra2vvI3IFDO/5B
+	 huG09+kKRxxUfEGyIU2qgqae0sJS8tfkMlesArMSMFqOrfmwQF/y73WZWaOCqSR2xHkqT
+	 xtZn9PVjSJhWqouPiIF+DARxY71c/Eay+6806lsz9pYwlVfXbBpC2iS1l1sDQm43o3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkDk3541;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qjNa30dy;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D2260A3836
-	for <linux-parisc@vger.kernel.org>; Thu, 10 Dec 2026 19:28:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D2260A3836
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AA0606A339;
+	Thu, 10 Dec 2026 21:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6AA0606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkDk3541
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71c03f0e077so110234eaf.0
-        for <linux-parisc@vger.kernel.org>; Thu, 10 Dec 2026 11:28:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930936; x=1797535736; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-        b=RkDk3541k5IwovkUJ0tCnBtHVch+Qx9f5Ev+sZK7pgBb1exu7Yqqtc5KeRN14JxS03
-         vSQC46oFeXGN0V5zchnzSozNJCpH7FM4La5urn6FUSM3qT4t2C0kArQuvfDsWM+8wttV
-         u0nEyi+XDq+9jW/pq77fZ4qYwPsPAUffzUOb/4kF7f/PSWUXCZZBRDNjxSPbmfMRzqrq
-         z6Fovkv3csitGCPa7XWRy1RVU9kq4tAVw/uI+h9HXym7+zrIxXS3UWW19V+APPmb0Qbq
-         SQKekg4lIjMDR3TWiYYag8Sxkf5B2VymiZxWMNslGIbK49Ssrn01wc96rEkySSYp7kPh
-         pPQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930936; x=1797535736;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-        b=Msqkc0sKI3fUHbUXUChHP1lMT3Jh3V6/h/R4H+i+NqDA1m913X5h/zXFNYqANkLsJz
-         EFyV/jZAO1q2jGZVKzG2h2yoD65dDkEnwsygsq+KlLYg5SnzytVOsCT/zXo1Sfwsr8ku
-         i7DN1bCUPUdx38lc8Ti20qcAPxM3jriYQFgruQeJIoBnj+ZEg0xDqWbs7UDtN+xlQQ28
-         qDHfntukOLSfbQUDLcCe8YRI7yMRvmc7jWLKebGqTsJokICkuaTUpVx0yHtvjQSn1FKU
-         WdXv8i+4AXnafyjkmSccFLTNDI1tr99b3JaemnG6PefDGckbbhzrg7wElKL++sEz6WsJ
-         vPjA==
-X-Forwarded-Encrypted: i=1; AL+hErGKVcz0kzE73CGCLIwKXAmQawIQhE7jCh/U1/R56QMfM2YdUQH89qZg2sRhbFsglv7dieCc/zN9gNQ9X5k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DA3pRrOzS17hhhoIBr+JUp9iAmrkVgx2xOx2CbGrDWWmeGfyQ
-	1697cCWQHJaJSTlKKjw27WZTKc7T4X71kODRJGTQlsx1zTrbNCuwtkq7
-X-Gm-Gg: AZFdTZf8jy4AvjReJEgdJyofFERHMh4Yhovhdduqwc3T3C9P715Fw9Yg7Bf9DzpFRcq
-	FozQY2YxJCp+7afx/r8aqAxS3wNSPXsZvQAR0SoeQKNMGhjuZJFYG0tYOdVRAXkYmZL+quRPe9I
-	JiQEHahwYfrzBr+MsulOiuFE80FrjdtNlarokxbs+qswJpqMIhgwFfwoNAlX8tye1XfsE35KM4F
-	Tf3K9HQyth3cMxmgmzLDSeKgiKPZ9j6+tFGmY40sDdbAgLpKi+Qtn9ytWuTaEm8/dz1g5DkI7Xc
-	XNkAtkjMq86AqcrpgoAINOESCpzXwTpfhWj4ZIYd2rsOm12MU3oRwMbj63guhKPSXA0Ik/rS2Cj
-	MHMi2hyXCRVtGiXjBltF2wMp7t8pBQKHAMTe6tDaLddXrmk3exTjRSsygm4u8Py0UVxyaZyOJtl
-	M8XTnafaiQA+/ewKaavIGI6plD0OJUq26O1SXmbL+pkvEk9CfGErQikOicQrpp4mLkbPCRq30Mr
-	9VXNHR2WZq41S8F6Olt6ML2Ser5qY30I3F0p82Nc8G0SvS27lpmcPQCN/kXJYrUyne7ysJeTdBC
-	jqwVlrijZqiLcgWGZWmFsWxPPvaXI5peLB48QqDqOlevtStKFPVPMQP3yMKAJ+LkHqqeEtEy2/5
-	06h1xeR++zxtGJONlKm8k4C+GnvWC9Sue+N4xUm+ATEGHv9FHw9BYEiYqCO7iPIXllNebG1lWuY
-	n7gJwsRxWK2plMXSgUG94JdcKBabcV7nUv+Fvwn5U+tbePIGzFmAB2qBiQEeJDf3jeVTugxHDzy
-	DxY
-X-Received: by 2002:a05:6820:169e:b0:71b:79df:90c with SMTP id 006d021491bc7-71c29ba2341mr5896847eaf.79.1796930936142;
-        Thu, 10 Dec 2026 11:28:56 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:55 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 12:28:38 -0700
-Subject: [PATCH v2 8/8] serial: core: submit framed messages with io_uring
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qjNa30dy
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K;
+	Thu, 10 Dec 2026 21:04:37 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796936677;
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=qjNa30dy8OQUnt9Y2nB/cJt9FQshUhoqifE8n+XLS26oo9cav3+/eMgYjphOvcaMi
+	 ohqNUIDvljHdyFdv62JsdJYmc1NnXdY4rGxuJeNdOmJLlu2EjczuNvNaSrX3IpZumi
+	 gwJkYqM/ADYV4QCSIkkwA04e8nbSZxiwE4NWbuEc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943~wAGMBUU2O3131531315eucas1p1v;
+	Thu, 10 Dec 2026 21:04:36 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210434eusmtip2f2d91440a3a8591cc8da63b6ac670bcb~wAGKIa-Wf2245122451eusmtip2i;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Thu, 10 Dec 2026 22:04:25 +0100
+Subject: [PATCH v4 01/18] lib/decompress_unlz4: use LZ4_decompress_safe()
+ before boot
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -94,206 +66,114 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-8-60c1edb6974d@gmail.com>
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Richard Henderson <richard.henderson@linaro.org>, 
- Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- "David S. Miller" <davem@davemloft.net>, 
- Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>, 
- Max Filippov <jcmvbkbc@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-api@vger.kernel.org, io-uring@vger.kernel.org, 
- linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-sh@vger.kernel.org, sparclinux@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Message-Id: <20261210-lz4-vendor-upstream-v4-1-3e06db958eee@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
+	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
+	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
+	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
+	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
+	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
+	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
+	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1908;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=S2UWHcSgaAX71pb2+4hjD0+sLmUM/o2lpjf0h09YJPM=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+XCt2+ZgNzudwWM/lPj97e/x4xdy+f14z1RaUr+
+	yUnVryt7ihlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQAT8Q5mZHgsfvV5W/SO7cs/
+	dAvds/jlfoLD5Mh34d0t3Db35rjVuxkwMiy9I2Gorsz4VCfz1NIth3gyOvc95pt2y2nN2SCHhR+
+	7pfkA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+	<CGME20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943@eucas1p1.samsung.com>
 
-Accept TIOCSERWRITEMSG as an io_uring command on writable serial TTYs.
-Use the same copying, preflight, transmitter ownership and progress
-reporting as the ioctl. Check the file access mode and TTY error state
-before deferring the command. Use unbound workers for TTY commands that
-wait for the transmitter or an idle interval.
+The pre-boot decompressor is the only in-tree user of
+LZ4_decompress_fast(), which upstream has deprecated since v1.9. It
+never checks the input against the chunk length in the header.
 
-A worker is not the submitting process for TTY job control. Reject async
-transmission when TOSTOP is set, under the termios lock and before
-accessing hardware. The synchronous ioctl remains available in that mode.
+Decode with LZ4_decompress_safe() instead, bounded by the chunk length
+and by the output expected of the chunk. Count every chunk against the
+size the image ends with: fail a chunk that decodes to any other size
+or comes after that size is reached, and an image that ends before it.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+x86 decompresses in place; the margin arch/x86/boot/header.S reserves,
+(output >> 8) + 128K, is well above the safe decoder's overshoot.
+
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/tty/serial/serial_core.c | 54 +++++++++++++++++++++++++++++++++++-----
- drivers/tty/tty_io.c             |  2 ++
- include/uapi/linux/serial.h      |  7 ++++++
- 3 files changed, 57 insertions(+), 6 deletions(-)
+ lib/decompress_unlz4.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 30ba0f6c6b78..3b856d43a400 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -17,6 +17,9 @@
- #include <linux/ctype.h>
- #include <linux/gpio/consumer.h>
- #include <linux/hrtimer.h>
-+#ifdef CONFIG_IO_URING
-+#include <linux/io_uring/cmd.h>
-+#endif
- #include <linux/kernel.h>
- #include <linux/of.h>
- #include <linux/pm_runtime.h>
-@@ -1090,6 +1093,7 @@ struct uart_framed_message {
- 	struct serial_ioc_transfer *transfers;
- 	u8 *tx_buf;
- 	size_t total_bytes;
-+	bool async;
- };
+diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
+index 86e9aaec04f6d3b7c49e5ad113a172779884149a..fa8d0615dd290b1a93ceb1f4325f38400e5c9adc 100644
+--- a/lib/decompress_unlz4.c
++++ b/lib/decompress_unlz4.c
+@@ -155,14 +155,16 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+ 			}
+ 		}
+ #ifdef PREBOOT
+-		if (out_len >= uncomp_chunksize) {
++		if (out_len >= uncomp_chunksize)
+ 			dest_len = uncomp_chunksize;
+-			out_len -= dest_len;
+-		} else
++		else
+ 			dest_len = out_len;
++		out_len -= dest_len;
  
- static void uart_framed_message_free(struct uart_framed_message *message)
-@@ -1348,6 +1352,9 @@ static int uart_framed_preflight(struct tty_struct *tty,
- 	if (!tty_port_initialized(&uport->state->port) || !uport->port_dev ||
- 	    uport->suspended || uport->flags & UPF_DEAD)
- 		return -EIO;
-+	/* A worker cannot perform job control on behalf of the submitter. */
-+	if (message->async && L_TOSTOP(tty))
-+		return -EOPNOTSUPP;
- 	if (uart_console_registered(uport) ||
- 	    uport->iso7816.flags & SER_ISO7816_ENABLED)
- 		return -EOPNOTSUPP;
-@@ -1643,14 +1650,17 @@ static int uart_framed_write(struct tty_struct *tty,
- }
+-		ret = LZ4_decompress_fast(inp, outp, dest_len);
+-		chunksize = ret;
++		ret = LZ4_decompress_safe(inp, outp, chunksize, dest_len);
++		/* A chunk once the image's stated size is reached is corrupt. */
++		if (!dest_len || ret != (int)dest_len)
++			ret = -1;
+ #else
+ 		dest_len = uncomp_chunksize;
  
- static int uart_write_framed_message(struct tty_struct *tty,
--				     struct serial_ioc_message __user *user)
-+				     struct serial_ioc_message __user *user,
-+				     bool async)
- {
--	struct uart_framed_message message = {};
-+	struct uart_framed_message message = { .async = async };
- 	int ret;
+@@ -197,6 +199,12 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
  
--	ret = L_TOSTOP(tty) ? tty_check_change(tty) : 0;
--	if (ret)
--		return ret;
-+	if (!async && L_TOSTOP(tty)) {
-+		ret = tty_check_change(tty);
-+		if (ret)
-+			return ret;
+ exit_3:
+ 	ret = 0;
++#ifdef PREBOOT
++	if (out_len) {
++		error("data shorter than its stated size");
++		ret = -1;
 +	}
- 	ret = uart_framed_copy_header(user, &message.header);
- 	if (ret)
- 		return ret;
-@@ -1665,6 +1675,35 @@ static int uart_write_framed_message(struct tty_struct *tty,
- 	return ret;
- }
- 
-+#ifdef CONFIG_IO_URING
-+static int uart_uring_cmd(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+			  unsigned int issue_flags)
-+{
-+	const struct io_uring_sqe *sqe = cmd->sqe;
-+	int ret;
-+
-+	if (cmd->cmd_op != TIOCSERWRITEMSG)
-+		return -EOPNOTSUPP;
-+	if (!(cmd->file->f_mode & FMODE_WRITE))
-+		return -EBADF;
-+	if (tty_io_error(tty))
-+		return -EIO;
-+	if (READ_ONCE(sqe->ioprio) || READ_ONCE(sqe->__pad1) ||
-+	    READ_ONCE(sqe->len) || READ_ONCE(sqe->uring_cmd_flags) ||
-+	    READ_ONCE(sqe->buf_index) || READ_ONCE(sqe->file_index) ||
-+	    READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]))
-+		return -EINVAL;
-+
-+	if (issue_flags & IO_URING_F_NONBLOCK)
-+		return -EAGAIN;
-+
-+	ret = uart_write_framed_message(tty,
-+					u64_to_user_ptr(READ_ONCE(sqe->addr)),
-+					true);
-+	return ret == -ERESTARTSYS ? -EINTR : ret;
-+}
 +#endif
-+
- /**
-  * uart_get_lsr_info - get line status register info
-  * @tty: tty associated with the UART
-@@ -2209,7 +2248,7 @@ uart_ioctl(struct tty_struct *tty, unsigned int cmd, unsigned long arg)
- 	if (cmd == TIOCGSERMSGCAPS)
- 		return uart_get_framed_caps(tty, uarg);
- 	if (cmd == TIOCSERWRITEMSG)
--		return uart_write_framed_message(tty, uarg);
-+		return uart_write_framed_message(tty, uarg, false);
- 
- 	/* This should only be used when the hardware is present. */
- 	if (cmd == TIOCMIWAIT)
-@@ -3363,6 +3402,9 @@ static const struct tty_operations uart_ops = {
- 	.chars_in_buffer= uart_chars_in_buffer,
- 	.flush_buffer	= uart_flush_buffer,
- 	.ioctl		= uart_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= uart_uring_cmd,
-+#endif
- 	.throttle	= uart_throttle,
- 	.unthrottle	= uart_unthrottle,
- 	.send_xchar	= uart_send_xchar,
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index cdd7e7134bbc..11cc06da8139 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -491,6 +491,7 @@ static const struct file_operations tty_fops = {
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
- #ifdef CONFIG_IO_URING
-+	.fop_flags	= FOP_URING_CMD_UNBOUND,
- 	.uring_cmd	= tty_uring_cmd,
- #endif
- 	.open		= tty_open,
-@@ -508,6 +509,7 @@ static const struct file_operations console_fops = {
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
- #ifdef CONFIG_IO_URING
-+	.fop_flags	= FOP_URING_CMD_UNBOUND,
- 	.uring_cmd	= tty_uring_cmd,
- #endif
- 	.open		= tty_open,
-diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
-index 309a91ea73c7..44865dd25d9a 100644
---- a/include/uapi/linux/serial.h
-+++ b/include/uapi/linux/serial.h
-@@ -194,6 +194,13 @@ struct serial_iso7816 {
-  * interface guarantee that the frame can be queued to hardware without an
-  * additional idle gap between its characters.  Timing values are in
-  * nanoseconds.
-+ *
-+ * A message can also be submitted as an IORING_OP_URING_CMD with cmd_op
-+ * TIOCSERWRITEMSG and addr pointing to its struct serial_ioc_message.
-+ * Use the ioctl when TOSTOP is set; async submission returns EOPNOTSUPP.
-+ * Keep the header, transfers and payloads valid until completion. Set
-+ * completed_transfers and completed_bytes to zero before each submission;
-+ * an error before the kernel accepts the header leaves them unchanged.
-  */
- /* serial_ioc_message_caps.flags */
- #define SERIAL_MSG_CAP_RS485	_BITUL(0)
+ exit_2:
+ 	if (!input)
+ 		large_free(inp_start);
 
 -- 
-2.53.0
+2.34.1
 
