@@ -1,62 +1,153 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936719;
-	b=DPlYaBQizfXb9nZnNFxnxJd+j+dplDIG7eM5XhoEe0LOXkmrYC4NprHWiWViCp06QPcN
-	 r4J89Y8H2EK1gU6godMSYo1M5nKeIonuHYbIkmikzbTqUhAPnmgufj/d49oWuLcU/wGZM
-	 +EgbbZ7kkfrdAcRM7CSQJrKTjjqnHKSzP7vvu6pgHACwLpxitYG7uGW6HEBjIVY6Uc/wY
-	 pi5QYAttK8PF5jROuDDABA8na5+VlnCpYFeIXu+oVC2ju5DsAM19JyEvpfpmtQdO5U6Hs
-	 d5TzLFjPtVT5y99SpuvAAodSdeYQyQKjC0jb5oSISzI7y8fC1zhco2LBr5BmBzDpcXQ==
+	t=1796961746;
+	b=VehB7zz1/6ZY2wI0mp/tDUtJvheWfRVNjW08Ai20Fp17lS13sjL2QCOi8RgQSYPWIFzI
+	 A+h6cloDdY5ULfKaLQFQLPZP/7xTKB1h5BFJlb1IRIjjH7zfgrHwDIx5uE74DK5nr4ylh
+	 SPQ1YGFDFyKzvDhsstzF4nRboCdrx+Zwrl+fg0u3WOAL4VTvx83YPcnsatHBrIpPjSu81
+	 STbM9WSTlp3lgo+9vYnzD4cVOrZch0fR3Adaa5oEH6wJ9a5k8igq3mvyMEpNQp1/1gzB7
+	 lGbtpqOrHh4vsnapJ1ELm0GiBjNOaH2eCJbvBWTuIZ8DGrOPTno3DQl9NJc6/5v/DIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936719;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=/smhe2MAzeCF1wslZNcUnx3YY9LuG5wKKaAzPYfcJkw=;
-	b=3p/hUaElVlQRf52TfOyXAeBlKgnav0LFJOlgBm4fP/4o/bhhERDqaZgocJv2lB1lBYRu
-	 IFxwyRJSZl23i+i+WDiM35FHgbW6aNNf0YIpTpD22b8pvreKjri42m5+NY/H9a0uLx1T+
-	 5PYw5vSRYYL1YnGKxembsapj16LnFkSyYbuNLqMDb9erXtcBCodCWWKukfyXZd4arogGZ
-	 jvO/gdgkwnfsfHjLIRLN9jggTGrEkXHEz53EfFP1TDpihmZU+Km6WDwddy8HqeldVauvV
-	 U4vEfBj00dOkpsuG6poU/EwU7ZMjbk08IJFgsP8Om1UfAxuyyQbwitlvycwCAB9X4bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961746;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Cv67eoyZkB1H9RVBJPhT+KWezG8sgXrsF/fEJmBWYAE=;
+	b=dvts3WrX4XVJHECLJnpN9/11YweX505Z8WcW4iapz3XNEnQ8sCZWOdrsT6meE5gD1Ftg
+	 3ZDAGHoneX3hO/4JsRvCPDmPkFQPpqWIfHTfp+FkymMeskPp3CibFwCbzcKbx2Oj0eaFV
+	 Iwc3v5A2X4Sc/lnlez/fxLdlhPn4TuTc3ea9rb//Z5Mj+SzGtSB+jhcdqoVXAkh//uASW
+	 iF5XH2FNnI+xVb3Cygat5zMaXX09dCSOkeP3BnfQiZQm4DjLCGyYNWJ5fUg17pdfyLtRi
+	 0KxldZwFyFVDLfT3BVAJpVG9dMw/7mfWlUq3AIyb1OlYdlwoJ7vY+zzcMH8hDj/JhXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uoyL9684;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EdF3trt7;
+	arc=none smtp.remote-ip=91.218.175.201
+Received: from mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B453606A6B5;
-	Thu, 10 Dec 2026 21:05:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B453606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DB2606A32D
+	for <linux-parisc@vger.kernel.org>; Fri, 11 Dec 2026 04:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DB2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uoyL9684
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210511euoutp0135248ea79ad2ddd56ab652f6729e1c2d~wAGsRd3Uh0172601726euoutp01W;
-	Thu, 10 Dec 2026 21:05:11 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210511euoutp0135248ea79ad2ddd56ab652f6729e1c2d~wAGsRd3Uh0172601726euoutp01W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936711;
-	bh=/smhe2MAzeCF1wslZNcUnx3YY9LuG5wKKaAzPYfcJkw=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=uoyL9684PCk01RgJJGdzi47jd+RW0ExzZmitXqcAj64FsK976oHMi0Yt5apnRpS9o
-	 /1o1eAaBvQpRAGBR5XvcGylNrYz/6PgHtK6C5dN8pikIxF+mOtRU1QqNAeyyZOO4ND
-	 fBickhvOWM+UQ70SsgtdGUUURmgFN9i/mdTBbM5c=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210510eucas1p25945e903b1d580c908abc0f28163053b~wAGrkXgko0320003200eucas1p2i;
-	Thu, 10 Dec 2026 21:05:10 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210508eusmtip2de27cc485bd63053e02b5c332a27cc37~wAGpqod5_2762327623eusmtip2Z;
-	Thu, 10 Dec 2026 21:05:08 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:41 +0100
-Subject: [PATCH v4 17/18] lib/lz4: add KUnit tests for compression and
- decompression
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EdF3trt7
+X-Envelope-To: linux-parisc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=q1cj9lthpAB9DVp4j5qpU1J1K4wgNeOom78z+ZrHQD0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796961742; v=1; x=1797566542;
+ b=EdF3trt7fPgF0CVQnmz5+ph7vDmWrXePJrZTYZ/wLAWqWxo7NiG9cTvcE2RjC5WKZHiJ9H6B
+ +6z6BRxtIcMU1kBs5FHU1KmCIt24Fj/E6SsNzxcKbLjy+FdRmhCW73+SBsfNolHJCiBnFAPNup9
+ HZbNFx5jsbYGt2w1HiXhfJs8=
+X-Envelope-To: linux-parisc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 36ca6eadc056a509;
+	Fri, 11 Dec 2026 04:02:19 +0000
+X-Mizu-Trace-ID: 36ca6eadc056a509
+X-Migadu-Flow: FLOW_OUT
+From: Qingfang Deng <qingfang.deng@linux.dev>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Andreas Larsson <andreas@gaisler.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Linus Walleij <linusw@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Birger Koblitz <mail@birger-koblitz.de>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ryota Sakamoto <sakamo.ryota@gmail.com>,
+	Kir Chou <note351@hotmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Paolo Pisati <p.pisati@gmail.com>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Catalin Iacob <iacobcatalin@gmail.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Jan Kara <jack@suse.cz>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jes Sorensen <jes@trained-monkey.org>,
+	Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Julian Braha <julianbraha@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-m68k@lists.linux-m68k.org,
+	linux-mips@vger.kernel.org,
+	linux-parisc@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-s390@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-ppp@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+	Jaco Kroon <jaco@uls.co.za>,
+	James Carlson <carlsonj@workingcode.com>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	Guillaume Nault <gnault@redhat.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Roman Smirnov <r.smirnov@omp.ru>,
+	Sergey Shtylyov <s.shtylyov@omp.ru>,
+	Linux Verification Center <lvc-project@linuxtesting.org>
+Subject: [PATCH net-next v2] ppp: retire BSD-Compress
+Date: Fri, 11 Dec 2026 12:01:01 +0800
+Message-ID: <20261211040148.10675-1-qingfang.deng@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -66,1087 +157,1886 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-17-3e06db958eee@samsung.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
-	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
-	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
-	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
-	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
-	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
-	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
-	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
-	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
-	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=33724;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=VlNQt/V2r4xuWtGw+MyR5vwpuI3XUCxatX4gsbjitWE=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLCz9IUg/fI1t9NMuk0MLfXHWh2+fO5Plrtq/3NU3r5
-	Y4T1C/sKGVhEONgkBVTZDm7MdpI8h/D0/Ljj3/BzGFlAhnCwMUpABPZOY2RYW7dpmn6y9X3rHY7
-	179kw6+ZN3+Vrq3ZfdHxt4d3ppXi4neMDO0JK9fof3WVauleUfT18szz27+fWFjVxfrpQPW9DfK
-	CLRwA
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210510eucas1p25945e903b1d580c908abc0f28163053b
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210510eucas1p25945e903b1d580c908abc0f28163053b
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210210510eucas1p25945e903b1d580c908abc0f28163053b
-References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210510eucas1p25945e903b1d580c908abc0f28163053b@eucas1p2.samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: "S. Biplab Raut" <Biplab.Raut@amd.com>
+On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
+compressed packet with DECOMP_FATALERROR. pppd logs
+"Lost compression sync: disabling compression" and the link continues
+uncompressed.
 
-lib/lz4 has no in-tree tests, and this series replaces both the
-compressor and the decompressor.  Add KUnit suites for the behaviour
-callers rely on.
+The decoder extracts each LZW code with accm >> (32 - n_bits), then
+shifts accm left by n_bits to discard it. On 64-bit kernels the
+unsigned long accumulator retains the consumed bits above bit 31 and
+the next extraction reads them back. With a fresh dictionary, the 9-bit
+literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
+valid range.
 
-lz4_decompress:
- - round-trips through LZ4_decompress_safe() and
-   LZ4_decompress_safe_partial() with exact, oversized and partial
-   capacities;
- - truncated and corrupted blocks never write past the destination,
-   through either entry point.  The input sits at the end of its
-   allocation, so KASAN also reports over-reads;
- - an offset-0 match decodes the same whatever the buffer held before;
- - literal and match lengths longer than the output are rejected.  On
-   32-bit, lengths whose extension bytes sum to SIZE_MAX are rejected
-   rather than wrapped;
- - in-place decoding within LZ4_DECOMPRESS_INPLACE_MARGIN() leaves the
-   output intact.  A fixed block corrupts with the old +32 margin under
-   a decoder making 32-byte wild copies, and a port of upstream's
-   worst-case test covers the 64-byte copies its decoder makes since
-   v1.11.0.
+bsd_compress() stores and compares the full BSD_KEY() value in f.fcode,
+an unsigned long with the prefix and suffix in its low 24 bits. On
+big-endian 64-bit kernels the four-byte f.hs member of the same union
+overlays the zero upper half of f.fcode. When bsd_decompress() expands
+a dictionary code, it reads zero for both fields.
 
-lz4_compress:
- - LZ4_compress_default() fits LZ4_COMPRESSBOUND(), and with a smaller
-   buffer fails rather than overflowing;
- - LZ4_compress_fast() across documented acceleration boundaries;
- - LZ4_compress_destSize() output decodes to exactly the consumed
-   prefix;
- - the dictionary paths of zram's lz4 and lz4hc backends;
- - LZ4_compress_HC() across supported levels, including those that
-   use the optimal parser, with full and limited output.
+The core decoder has been unchanged since Linux 1.3.33 and the encoder
+since Linux 2.1.67. A 2024 review of a related sign-extension problem
+suggested making accm an unsigned int.
 
-Work memory is allocated at exactly LZ4_MEM_COMPRESS,
-lz4hc_mem_compress(level) and LZ4_MEM_DECOMPRESS bytes, so KASAN
-reports an implementation that outgrows them.
+Retire the unmaintained codec on all architectures and remove its build,
+configuration and documentation references. Keep the UAPI option
+definitions and compressor registration interface for out-of-tree modules.
 
-Without this series, the 32-bit length case fails on i386 ("long match
-accepted: ret=31"): the old decoder wraps the match length to 18 bytes
-and accepts the block.
+pppd prefers Deflate when both methods are available. With the
+BSD-Compress module absent, PPPIOCSCOMPRESS returns -EINVAL for that
+method and pppd omits it from negotiation.
 
-Signed-off-by: S. Biplab Raut <Biplab.Raut@amd.com>
-[Michal: size the HC level test's work memory with lz4hc_mem_compress(),
- since levels 10-12 are no longer clamped to 9, and update the
- description to match]
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+OpenAI Codex assisted with the commit message, cleanup, and reproduction.
+
+Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
 ---
- lib/Kconfig               |  15 +
- lib/lz4/.kunitconfig      |   5 +
- lib/lz4/Makefile          |   1 +
- lib/lz4/tests/Makefile    |   2 +
- lib/lz4/tests/lz4_kunit.c | 912 ++++++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 935 insertions(+)
+v2:
+ - Repost as non-RFC
+ - Remove the list of compressors from ppp_generic.rst, as requested by Ethan
+ - Reword commit message, and include the compressor's bug
 
-diff --git a/lib/Kconfig b/lib/Kconfig
-index afd96a3555f32955f4a53f1152d7a67c97248af2..06f73ab1681f7107dd6d59be77889e6797c1254a 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -199,6 +199,21 @@ config LZ4HC_COMPRESS
- config LZ4_DECOMPRESS
- 	tristate
- 
-+config LZ4_KUNIT_TEST
-+	tristate "KUnit tests for the LZ4 compression library" if !KUNIT_ALL_TESTS
-+	depends on KUNIT && LZ4_COMPRESS && LZ4_DECOMPRESS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  KUnit tests for lib/lz4: block round-trips, malformed and over-long
-+	  input, in-place decompression within LZ4_DECOMPRESS_INPLACE_MARGIN(),
-+	  the dictionary paths zram uses and, when LZ4HC_COMPRESS is enabled,
-+	  the HC compressor.
-+
-+	  For more information on KUnit and unit tests in general,
-+	  please refer to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
-+
- config ZSTD_COMMON
- 	select XXHASH
- 	tristate
-diff --git a/lib/lz4/.kunitconfig b/lib/lz4/.kunitconfig
-new file mode 100644
-index 0000000000000000000000000000000000000000..34f775556620b170b2985221f874dea7cb449a0d
---- /dev/null
-+++ b/lib/lz4/.kunitconfig
-@@ -0,0 +1,5 @@
-+CONFIG_KUNIT=y
-+CONFIG_CRYPTO=y
-+CONFIG_CRYPTO_LZ4=y
-+CONFIG_CRYPTO_LZ4HC=y
-+CONFIG_LZ4_KUNIT_TEST=y
-diff --git a/lib/lz4/Makefile b/lib/lz4/Makefile
-index 5cbbe10beedce1199dee68992d542a1e52f89f8e..89bdb729672e1c3b14a09a3d981defde12b40f37 100644
---- a/lib/lz4/Makefile
-+++ b/lib/lz4/Makefile
-@@ -10,6 +10,7 @@ ccflags-y += -I $(src)/freestanding
- obj-$(CONFIG_LZ4_COMPRESS)	+= lz4_compress.o
- obj-$(CONFIG_LZ4HC_COMPRESS)	+= lz4hc_compress.o
- obj-$(CONFIG_LZ4_DECOMPRESS)	+= lz4_decompress.o
-+obj-$(CONFIG_LZ4_KUNIT_TEST)	+= tests/
- 
- # lz4hc.c pulls in lz4.c's common definitions, which include two decoder
- # tables nothing here uses when LZ4_FAST_DEC_LOOP is off.
-diff --git a/lib/lz4/tests/Makefile b/lib/lz4/tests/Makefile
-new file mode 100644
-index 0000000000000000000000000000000000000000..cd5186b523721c3ebb3f5caf8c3277de76b0db46
---- /dev/null
-+++ b/lib/lz4/tests/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_LZ4_KUNIT_TEST) += lz4_kunit.o
-diff --git a/lib/lz4/tests/lz4_kunit.c b/lib/lz4/tests/lz4_kunit.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..627c7b33497df26026de933b83da90bd84355b9b
---- /dev/null
-+++ b/lib/lz4/tests/lz4_kunit.c
-@@ -0,0 +1,912 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * KUnit tests for the LZ4 compression library.
-+ *
-+ * Copyright (C) 2026 Advanced Micro Devices, Inc.
-+ */
-+#include <kunit/test.h>
-+#include <linux/array_size.h>
-+#include <linux/limits.h>
-+#include <linux/lz4.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#define LZ4_KUNIT_MAX_SIZE	8192
-+#define LZ4_KUNIT_GUARD		64
-+#define LZ4_KUNIT_POISON	0xab
-+#define LZ4_KUNIT_PAGE		4096
-+#define LZ4_KUNIT_DICT_SIZE	8192
-+#define LZ4_KUNIT_INPLACE_MIN	300
-+#define LZ4_KUNIT_INPLACE_MAX	4096
-+#define LZ4_KUNIT_INPLACE_OFFSET	65
-+
-+/* Work per randomized case.  The seeds are fixed, so every run is the same. */
-+#define LZ4_KUNIT_ROUNDTRIP_ITERS	4000
-+#define LZ4_KUNIT_MALFORMED_ITERS	4000
-+#define LZ4_KUNIT_CORRUPT_BYTES		3
-+#define LZ4_KUNIT_INPLACE_ITERS		30000
-+#define LZ4_KUNIT_COMPRESS_ITERS	1500
-+#define LZ4_KUNIT_ACCEL_ITERS		200
-+#define LZ4_KUNIT_DICT_ITERS		500
-+#define LZ4_KUNIT_HC_LEVEL_ITERS	60
-+#define LZ4_KUNIT_HC_DICT_ITERS		100
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(lz4_kunit_kvfree, kvfree, const void *);
-+
-+/* zeroed, and freed when the case ends even if an assertion aborts it */
-+static void *lz4_kunit_alloc(struct kunit *test, size_t size)
-+{
-+	void *p = kvzalloc(size, GFP_KERNEL);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, lz4_kunit_kvfree, p));
-+	return p;
-+}
-+
-+/* deterministic xorshift32, so every run sees the same streams */
-+static u32 prng(u32 *s)
-+{
-+	u32 x = *s;
-+
-+	x ^= x << 13;
-+	x ^= x >> 17;
-+	x ^= x << 5;
-+	return (*s = x);
-+}
-+
-+/*
-+ * Structured data that makes the compressor emit every token shape: short
-+ * and long literal runs, short and long matches, and offsets below 8, 8..15
-+ * and beyond.  @lit_pct is the percentage of literal runs.
-+ */
-+static void gen(u8 *buf, int size, u32 *s, int lit_pct)
-+{
-+	int pos = 0;
-+
-+	while (pos < size) {
-+		int mtype = prng(s) % 100;
-+		int i;
-+
-+		if (pos == 0 || mtype < lit_pct) {
-+			int lit = 1 + prng(s) % 40;
-+
-+			if ((prng(s) & 7) == 0)
-+				lit += prng(s) % 300;
-+			lit = min(lit, size - pos);
-+			for (i = 0; i < lit; i++)
-+				buf[pos + i] = prng(s);
-+			pos += lit;
-+		} else {
-+			int off, len;
-+
-+			switch (prng(s) & 3) {
-+			case 0:
-+				off = 1 + prng(s) % 7;
-+				break;
-+			case 1:
-+				off = 8 + prng(s) % 8;
-+				break;
-+			default:
-+				off = 1 + prng(s) % min(pos, 65535);
-+				break;
-+			}
-+			off = min(off, pos);
-+			len = 4 + prng(s) % 40;
-+			if ((prng(s) & 7) == 0)
-+				len += prng(s) % 400;
-+			len = min(len, size - pos);
-+			for (i = 0; i < len; i++)
-+				buf[pos + i] = buf[pos - off + i];
-+			pos += len;
-+		}
-+	}
-+}
-+
-+enum { FILL_RANDOM, FILL_MIXED, FILL_ZERO, FILL_SHAPES };
-+
-+static void fill(u8 *buf, int size, u32 *s, int shape)
-+{
-+	int i;
-+
-+	switch (shape) {
-+	case FILL_RANDOM:
-+		for (i = 0; i < size; i++)
-+			buf[i] = prng(s);
-+		break;
-+	case FILL_MIXED:
-+		gen(buf, size, s, 10 + prng(s) % 85);
-+		break;
-+	default:
-+		memset(buf, 0, size);
-+		break;
-+	}
-+}
-+
-+static void fill_fixed_noise(u8 *buf, int size)
-+{
-+	u32 s = 0x5eed1234;
-+	int i;
-+
-+	for (i = 0; i < size; i++)
-+		buf[i] = prng(&s);
-+}
-+
-+static void poison(u8 *p, int cap)
-+{
-+	memset(p + cap, LZ4_KUNIT_POISON, LZ4_KUNIT_GUARD);
-+}
-+
-+static bool guard_ok(const u8 *p, int cap)
-+{
-+	return !memchr_inv(p + cap, LZ4_KUNIT_POISON, LZ4_KUNIT_GUARD);
-+}
-+
-+/*
-+ * Copy @n bytes to the very end of the @cap-byte allocation @buf, so that
-+ * KASAN reports any read past the end of the compressed input.
-+ */
-+static const u8 *at_tail(u8 *buf, int cap, const u8 *src, int n)
-+{
-+	memcpy(buf + cap - n, src, n);
-+	return buf + cap - n;
-+}
-+
-+static int lz4_comp(const u8 *src, u8 *dst, int n, int cap, void *wrk)
-+{
-+	return LZ4_compress_default((const char *)src, (char *)dst, n, cap,
-+				    wrk);
-+}
-+
-+static int lz4_dec(const u8 *src, u8 *dst, int csize, int cap)
-+{
-+	return LZ4_decompress_safe((const char *)src, (char *)dst, csize, cap);
-+}
-+
-+static int lz4_dec_partial(const u8 *src, u8 *dst, int csize, int target,
-+			   int cap)
-+{
-+	return LZ4_decompress_safe_partial((const char *)src, (char *)dst,
-+					   csize, target, cap);
-+}
-+
-+static bool decodes_to(const u8 *c, int csize, const u8 *ref, int size,
-+		       u8 *dst)
-+{
-+	return lz4_dec(c, dst, csize, size) == size && !memcmp(dst, ref, size);
-+}
-+
-+/* ---- decompression ---------------------------------------------------- */
-+
-+static void lz4_decompress_test_roundtrip(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *in = lz4_kunit_alloc(test, cbound);
-+	u8 *dst = lz4_kunit_alloc(test, max + 64 + LZ4_KUNIT_GUARD);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0x1234567;
-+	int fails = 0, it;
-+
-+	for (it = 0; it < LZ4_KUNIT_ROUNDTRIP_ITERS; it++) {
-+		int size = 1 + prng(&s) % max;
-+		int csize, r, k;
-+		const u8 *c;
-+
-+		gen(src, size, &s, 10 + prng(&s) % 85);
-+		csize = lz4_comp(src, comp, size, cbound, wrk);
-+		if (csize <= 0) {
-+			fails++;
-+			continue;
-+		}
-+		c = at_tail(in, cbound, comp, csize);
-+
-+		poison(dst, size);
-+		r = lz4_dec(c, dst, csize, size);
-+		if (r != size || memcmp(dst, src, size) || !guard_ok(dst, size))
-+			fails++;
-+
-+		poison(dst, size + 37);
-+		r = lz4_dec(c, dst, csize, size + 37);
-+		if (r != size || memcmp(dst, src, size) ||
-+		    !guard_ok(dst, size + 37))
-+			fails++;
-+
-+		k = 1 + prng(&s) % size;
-+		poison(dst, k);
-+		r = lz4_dec_partial(c, dst, csize, k, k);
-+		if (r != k || memcmp(dst, src, k) || !guard_ok(dst, k))
-+			fails++;
-+
-+		poison(dst, size);
-+		r = lz4_dec_partial(c, dst, csize, k, size);
-+		if (r < k || r > size || memcmp(dst, src, r) ||
-+		    !guard_ok(dst, size))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "round-trip failures: %d", fails);
-+}
-+
-+static void lz4_decompress_test_malformed(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *in = lz4_kunit_alloc(test, cbound);
-+	u8 *dst = lz4_kunit_alloc(test, max + LZ4_KUNIT_GUARD);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0x0badc0de;
-+	int bad = 0, it;
-+
-+	for (it = 0; it < LZ4_KUNIT_MALFORMED_ITERS; it++) {
-+		int size = 16 + prng(&s) % (max - 16);
-+		int csize, clen, k, i, r;
-+		const u8 *c;
-+
-+		gen(src, size, &s, 10 + prng(&s) % 85);
-+		csize = lz4_comp(src, comp, size, cbound, wrk);
-+		if (csize <= 0)
-+			continue;
-+
-+		clen = 1 + prng(&s) % csize;
-+		for (i = 0; i < LZ4_KUNIT_CORRUPT_BYTES; i++)
-+			comp[prng(&s) % clen] = prng(&s);
-+		c = at_tail(in, cbound, comp, clen);
-+
-+		/* any result is acceptable except writing past the capacity */
-+		poison(dst, size);
-+		r = lz4_dec(c, dst, clen, size);
-+		if (r > size || !guard_ok(dst, size))
-+			bad++;
-+
-+		k = 1 + prng(&s) % size;
-+		poison(dst, size);
-+		r = lz4_dec_partial(c, dst, clen, k, size);
-+		if (r > size || !guard_ok(dst, size))
-+			bad++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, bad, 0, "malformed input overran dst: %d", bad);
-+}
-+
-+/*
-+ * Offset 0 makes match == op.  Decode the same stream into buffers
-+ * pre-filled with 0x00 and 0xff: if the decoder accepts it, the output must
-+ * not depend on stale buffer contents.  Literal runs that are multiples of
-+ * 32 end the fast loop's wild copy exactly at op.
-+ */
-+static int build_offset0_block(u8 *comp, int l1, int total)
-+{
-+	int lf = total - (l1 + 4);
-+	int p = 0, i, rem;
-+
-+	comp[p++] = 0xf0;			/* extended literals, ML 0 */
-+	for (rem = l1 - 15; rem >= 255; rem -= 255)
-+		comp[p++] = 0xff;
-+	comp[p++] = rem;
-+	for (i = 0; i < l1; i++)
-+		comp[p++] = 0x41 + (i & 31);
-+	comp[p++] = 0x00;			/* offset 0 */
-+	comp[p++] = 0x00;
-+	comp[p++] = 0xf0;			/* last literals */
-+	for (rem = lf - 15; rem >= 255; rem -= 255)
-+		comp[p++] = 0xff;
-+	comp[p++] = rem;
-+	for (i = 0; i < lf; i++)
-+		comp[p++] = 0x61 + (i & 31);
-+	return p;
-+}
-+
-+static void lz4_decompress_test_offset0(struct kunit *test)
-+{
-+	static const int l1s[] = { 32, 64, 96 };
-+	const int total = 400;
-+	u8 *comp = lz4_kunit_alloc(test, 512);
-+	u8 *d0 = lz4_kunit_alloc(test, total + LZ4_KUNIT_GUARD);
-+	u8 *df = lz4_kunit_alloc(test, total + LZ4_KUNIT_GUARD);
-+	unsigned int k;
-+	int bad = 0;
-+
-+	for (k = 0; k < ARRAY_SIZE(l1s); k++) {
-+		int csize = build_offset0_block(comp, l1s[k], total);
-+		int r0, rf;
-+
-+		memset(d0, 0x00, total);
-+		memset(df, 0xff, total);
-+		poison(d0, total);
-+		poison(df, total);
-+		r0 = lz4_dec(comp, d0, csize, total);
-+		rf = lz4_dec(comp, df, csize, total);
-+		if (r0 != rf || (r0 > 0 && memcmp(d0, df, r0)) ||
-+		    !guard_ok(d0, total) || !guard_ok(df, total))
-+			bad++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, bad, 0, "offset-0 stale read: %d", bad);
-+}
-+
-+/*
-+ * A literal run of 15 + 255 * @ext bytes.  On 32-bit, @ext == SIZE_MAX / 255
-+ * makes that 15 + SIZE_MAX, which wraps to 14: a decoder that wraps sees the
-+ * 14 trailing bytes as the whole run and accepts the block.
-+ */
-+static int build_long_literals(u8 *p, size_t ext)
-+{
-+	int n = 0;
-+
-+	p[n++] = 0xf0;
-+	memset(p + n, 0xff, ext);
-+	n += ext;
-+	p[n++] = 0x00;
-+	memset(p + n, 'L', 14);
-+	return n + 14;
-+}
-+
-+/* 8 literals, then a match of 4 + 15 + 255 * @ext bytes at offset 1 */
-+static int build_long_match(u8 *p, size_t ext)
-+{
-+	int n = 0;
-+
-+	p[n++] = 0x8f;
-+	memset(p + n, 'M', 8);
-+	n += 8;
-+	p[n++] = 0x01;
-+	p[n++] = 0x00;
-+	memset(p + n, 0xff, ext);
-+	n += ext;
-+	p[n++] = 0x00;
-+	p[n++] = 0x50;				/* last 5 literals */
-+	memset(p + n, 'L', 5);
-+	return n + 5;
-+}
-+
-+static void expect_rejected(struct kunit *test, const u8 *c, int csize,
-+			    const char *what)
-+{
-+	const int cap = 4096;
-+	u8 *dst = lz4_kunit_alloc(test, cap + LZ4_KUNIT_GUARD);
-+	int r;
-+
-+	poison(dst, cap);
-+	r = lz4_dec(c, dst, csize, cap);
-+	KUNIT_EXPECT_LT_MSG(test, r, 0, "%s accepted: ret=%d", what, r);
-+	KUNIT_EXPECT_TRUE_MSG(test, guard_ok(dst, cap), "%s overran dst", what);
-+
-+	/* partial decoding may stop early, but must stay within capacity */
-+	poison(dst, cap);
-+	r = lz4_dec_partial(c, dst, csize, cap, cap);
-+	KUNIT_EXPECT_LE_MSG(test, r, cap, "%s partial: ret=%d", what, r);
-+	KUNIT_EXPECT_TRUE_MSG(test, guard_ok(dst, cap),
-+			      "%s partial overran dst", what);
-+}
-+
-+/* @buf holds ext + 18 bytes; both streams end exactly at its end */
-+static void expect_long_lengths_rejected(struct kunit *test, u8 *buf,
-+					 size_t ext)
-+{
-+	expect_rejected(test, buf + 2, build_long_literals(buf + 2, ext),
-+			"long literal run");
-+	expect_rejected(test, buf, build_long_match(buf, ext), "long match");
-+}
-+
-+static void lz4_decompress_test_overlong(struct kunit *test)
-+{
-+	const size_t ext = 20000;		/* ~5 MB against 4 KB */
-+
-+	expect_long_lengths_rejected(test, lz4_kunit_alloc(test, ext + 18), ext);
-+}
-+
-+static void lz4_decompress_test_length_wrap(struct kunit *test)
-+{
-+	const size_t ext = SIZE_MAX / 255;	/* 255 * ext == SIZE_MAX */
-+
-+	if (IS_ENABLED(CONFIG_64BIT))
-+		kunit_skip(test, "needs a 32-bit size_t");
-+
-+	expect_long_lengths_rejected(test, lz4_kunit_alloc(test, ext + 18), ext);
-+}
-+
-+/*
-+ * In-place decoding: a buffer of
-+ *   decompressedSize + LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)
-+ * bytes with the compressed data at its tail.  The margin must cover the
-+ * decoder's widest wild copy, or the writer clobbers input it has not read.
-+ *
-+ * inplace_vec[] decodes to 384 bytes and corrupts in place with the
-+ * historical (compressedSize >> 8) + 32 margin under a decoder whose fast
-+ * loop copies 32 bytes at a time.
-+ */
-+static const u8 inplace_vec[] = {
-+	0xff, 0x3a, 0xd0, 0x4f, 0xfc, 0xf8, 0x51, 0x87, 0x29, 0x7a, 0x58, 0x6e,
-+	0x7d, 0x89, 0x2c, 0x16, 0x6d, 0x17, 0xb7, 0x27, 0x7e, 0x08, 0x4b, 0xdb,
-+	0xaf, 0x7f, 0x7a, 0x19, 0xdb, 0xf1, 0x8a, 0xcb, 0xc9, 0x21, 0x83, 0xc5,
-+	0x26, 0xd9, 0x37, 0x5c, 0x2d, 0xf3, 0x39, 0x59, 0xb9, 0x9e, 0x8b, 0x9a,
-+	0xb7, 0x05, 0xd4, 0x4f, 0x8d, 0x36, 0x72, 0xab, 0x6d, 0x31, 0x94, 0x64,
-+	0x8e, 0x39, 0x3b, 0x68, 0x51, 0xa9, 0x7c, 0x58, 0xb1, 0x03, 0x57, 0x0f,
-+	0x4b, 0x27, 0xcf, 0x18, 0x00, 0x0e, 0xf0, 0xff, 0x08, 0x15, 0x20, 0x99,
-+	0x5c, 0x28, 0xe4, 0xb0, 0x4b, 0xc3, 0x89, 0x6a, 0x02, 0xc2, 0x91, 0xdc,
-+	0xfd, 0xe2, 0x36, 0x4c, 0x45, 0x97, 0x46, 0xf0, 0x20, 0xe2, 0x6b, 0xee,
-+	0x9d, 0xbf, 0x44, 0x38, 0x74, 0xe3, 0x36, 0xc8, 0x8e, 0xc5, 0x5f, 0x84,
-+	0xcb, 0x1a, 0x4a, 0x6e, 0x72, 0x66, 0x57, 0x77, 0x73, 0xdf, 0x37, 0xbd,
-+	0xa0, 0x3b, 0xd9, 0x26, 0x76, 0xc4, 0x5c, 0x94, 0xa0, 0x8f, 0x0b, 0x81,
-+	0xdf, 0xe1, 0xe6, 0x5a, 0x5e, 0xf0, 0x9d, 0xa9, 0x9f, 0xe6, 0x07, 0xf3,
-+	0x8d, 0x64, 0xfd, 0x62, 0x17, 0x74, 0x2b, 0xdb, 0x72, 0xea, 0x72, 0x1b,
-+	0x53, 0x75, 0x25, 0xab, 0xda, 0xe1, 0xe4, 0x96, 0x27, 0x20, 0xc3, 0xcc,
-+	0x68, 0x3d, 0x59, 0x30, 0xbf, 0xb6, 0x0f, 0xcb, 0x56, 0x0a, 0x31, 0xbe,
-+	0x18, 0xf8, 0x24, 0x14, 0xe4, 0x6e, 0x96, 0x22, 0xd0, 0x06, 0xdf, 0x91,
-+	0x85, 0xa2, 0x8e, 0x1b, 0x05, 0x95, 0x7d, 0x1e, 0x51, 0x8a, 0x81, 0xc7,
-+	0xad, 0x39, 0xf6, 0xb9, 0xf5, 0xe4, 0x38, 0x8e, 0x30, 0x22, 0x76, 0x4f,
-+	0xa2, 0x1a, 0xcf, 0xa0, 0xea, 0x6c, 0x4e, 0x0d, 0x7d, 0xa3, 0xac, 0x69,
-+	0xa8, 0x54, 0xe3, 0xbb, 0x89, 0x41, 0x27, 0x7e, 0x29, 0xba, 0x19, 0xa8,
-+	0x40, 0xce, 0x29, 0x5c, 0x92, 0xba, 0x47, 0x51, 0x9c, 0x5a, 0x4f, 0xaf,
-+	0xce, 0xa7, 0x9d, 0x1a, 0xfd, 0xcd, 0xb7, 0x44, 0x2a, 0x62, 0x3d, 0x54,
-+	0x9b, 0x19, 0xbc, 0x24, 0x4a, 0xc0, 0x6a, 0x5d, 0xac, 0xb1, 0x4f, 0x08,
-+	0x00, 0xb1, 0x95, 0x04, 0xae, 0x40, 0xed, 0xfc, 0x69, 0xd5, 0x6e, 0x13,
-+	0xa9, 0xb7, 0x3d, 0x67, 0xdf, 0xb6, 0x60, 0x8a, 0x3c, 0x62, 0xcb, 0x50,
-+	0x13, 0x96, 0x85, 0x62, 0x80, 0xb1, 0xe7, 0x14, 0x60, 0xe4, 0xc9, 0x78,
-+	0xe1, 0x43, 0x4f, 0xdf, 0x39, 0xa0, 0x1e, 0x28, 0x8a, 0xaa, 0x41, 0x94,
-+	0x86, 0x4b, 0xdf, 0xba, 0xf3, 0x69, 0x8d, 0xa8, 0x36, 0xfa, 0xd9, 0xaa,
-+	0x8e, 0xe3, 0xc5, 0xde, 0xee, 0x45, 0x10, 0x4f, 0xb0, 0x53, 0xdc,
-+};
-+
-+#define INPLACE_VEC_OUT 384
-+
-+static bool inplace_ok(const u8 *comp, int csize, const u8 *ref, int size,
-+		       u8 *buf, int bufcap)
-+{
-+	int n = size + LZ4_DECOMPRESS_INPLACE_MARGIN(csize);
-+	int r;
-+
-+	if (bufcap < LZ4_KUNIT_GUARD ||
-+	    n > bufcap - LZ4_KUNIT_GUARD)
-+		return false;
-+
-+	memset(buf, 0, n);
-+	poison(buf, n);
-+	memcpy(buf + n - csize, comp, csize);
-+	r = lz4_dec(buf + n - csize, buf, csize, size);
-+	return r == size && !memcmp(buf, ref, size) && guard_ok(buf, n);
-+}
-+
-+static void lz4_decompress_test_inplace(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	const int bufcap = max + 256;
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *ref = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *buf = lz4_kunit_alloc(test, bufcap);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0x51ab1e00;
-+	int fails = 0, it;
-+
-+	KUNIT_ASSERT_EQ(test, INPLACE_VEC_OUT,
-+			lz4_dec(inplace_vec, ref, sizeof(inplace_vec),
-+				INPLACE_VEC_OUT));
-+	KUNIT_EXPECT_TRUE_MSG(test,
-+			      inplace_ok(inplace_vec, sizeof(inplace_vec), ref,
-+					 INPLACE_VEC_OUT, buf, bufcap),
-+			      "vector corrupts in place at margin %d",
-+			      LZ4_DECOMPRESS_INPLACE_MARGIN((int)sizeof(inplace_vec)));
-+
-+	for (it = 0; it < LZ4_KUNIT_INPLACE_ITERS; it++) {
-+		int size = 64 + prng(&s) % (max - 64);
-+		int csize;
-+
-+		gen(src, size, &s, 10 + prng(&s) % 85);
-+		csize = lz4_comp(src, comp, size, cbound, wrk);
-+		if (csize <= 0 || !decodes_to(comp, csize, src, size, ref))
-+			continue;
-+		if (!inplace_ok(comp, csize, ref, size, buf, bufcap))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0,
-+			    "in-place corruption at LZ4_DECOMPRESS_INPLACE_MARGIN: %d",
-+			    fails);
-+}
-+
-+/*
-+ * This mirrors upstream's decompress_safe_inPlace_worstCase test, added with
-+ * the +65 margin fix for the 64-byte wild copies of its v1.11.0 decoder.  A
-+ * 65-byte match at offset 65 makes such a copy visible when the in-place
-+ * margin is too small.
-+ */
-+static void lz4_decompress_test_inplace_worst_case(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_INPLACE_MAX;
-+	const int cbound = LZ4_COMPRESSBOUND(max);
-+	const int bufcap = max +
-+		LZ4_DECOMPRESS_INPLACE_MARGIN(cbound) + LZ4_KUNIT_GUARD;
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *ref = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *buf = lz4_kunit_alloc(test, bufcap);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	int fails = 0, size;
-+
-+	for (size = LZ4_KUNIT_INPLACE_MIN; size <= max; size++) {
-+		int csize, r;
-+
-+		fill_fixed_noise(src, size);
-+		memcpy(src + LZ4_KUNIT_INPLACE_OFFSET, src,
-+		       LZ4_KUNIT_INPLACE_OFFSET);
-+		csize = lz4_comp(src, comp, size, cbound, wrk);
-+		if (csize <= 0 || csize >= size) {
-+			fails++;
-+			continue;
-+		}
-+
-+		r = lz4_dec(comp, ref, csize, size);
-+		if (r != size || memcmp(ref, src, size)) {
-+			fails++;
-+			continue;
-+		}
-+
-+		if (!inplace_ok(comp, csize, ref, size, buf, bufcap))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0,
-+			    "in-place worst-case failures: %d", fails);
-+}
-+
-+/* ---- compression ------------------------------------------------------ */
-+
-+static void lz4_compress_test_bound(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound + LZ4_KUNIT_GUARD);
-+	u8 *dst = lz4_kunit_alloc(test, max);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0xb0b0cafe;
-+	int fails = 0, it, r;
-+
-+	r = lz4_comp(src, comp, 0, cbound, wrk);
-+	KUNIT_ASSERT_GT(test, r, 0);
-+	KUNIT_EXPECT_EQ(test, lz4_dec(comp, dst, r, 0), 0);
-+
-+	for (it = 0; it < LZ4_KUNIT_COMPRESS_ITERS; it++) {
-+		int size = 1 + prng(&s) % max;
-+		int bound = LZ4_COMPRESSBOUND(size);
-+
-+		fill(src, size, &s, it % FILL_SHAPES);
-+		poison(comp, bound);
-+		r = lz4_comp(src, comp, size, bound, wrk);
-+		if (r <= 0 || r > bound || !guard_ok(comp, bound) ||
-+		    !decodes_to(comp, r, src, size, dst))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "LZ4_COMPRESSBOUND failures: %d",
-+			    fails);
-+}
-+
-+static void lz4_compress_test_limited(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *out = lz4_kunit_alloc(test, cbound + LZ4_KUNIT_GUARD);
-+	u8 *dst = lz4_kunit_alloc(test, max);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0x11d1ed00;
-+	int fails = 0, it;
-+
-+	for (it = 0; it < LZ4_KUNIT_COMPRESS_ITERS; it++) {
-+		int size = 16 + prng(&s) % (max - 16);
-+		int full, cap, r;
-+
-+		fill(src, size, &s, it % FILL_SHAPES);
-+		full = lz4_comp(src, comp, size, cbound, wrk);
-+		if (full <= 0) {
-+			fails++;
-+			continue;
-+		}
-+		switch (it & 3) {
-+		case 0:
-+			cap = prng(&s) % 16;
-+			break;
-+		case 1:
-+			cap = full / 2;
-+			break;
-+		case 2:
-+			cap = full - 1;
-+			break;
-+		default:
-+			cap = full;
-+			break;
-+		}
-+
-+		/* too small a buffer may fail (0), but never overflow */
-+		poison(out, cap);
-+		r = lz4_comp(src, out, size, cap, wrk);
-+		if (r < 0 || r > cap || !guard_ok(out, cap) ||
-+		    (r > 0 && !decodes_to(out, r, src, size, dst)))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "limited-output failures: %d", fails);
-+}
-+
-+static void lz4_compress_test_accel(struct kunit *test)
-+{
-+	/* 65537 is the upstream acceleration clamp used by zram. */
-+	static const int accel[] = { 1, 2, 8, 65537 };
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound + LZ4_KUNIT_GUARD);
-+	u8 *dst = lz4_kunit_alloc(test, max);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0xacce1000;
-+	unsigned int i;
-+	int fails = 0, it;
-+
-+	for (i = 0; i < ARRAY_SIZE(accel); i++) {
-+		for (it = 0; it < LZ4_KUNIT_ACCEL_ITERS; it++) {
-+			int size = 1 + prng(&s) % max;
-+			int bound = LZ4_COMPRESSBOUND(size);
-+			int r;
-+
-+			fill(src, size, &s, it % FILL_SHAPES);
-+			poison(comp, bound);
-+			r = LZ4_compress_fast((const char *)src, (char *)comp,
-+					      size, bound, accel[i], wrk);
-+			if (r <= 0 || r > bound || !guard_ok(comp, bound) ||
-+			    !decodes_to(comp, r, src, size, dst))
-+				fails++;
-+		}
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "LZ4_compress_fast failures: %d",
-+			    fails);
-+}
-+
-+static void lz4_compress_test_destsize(struct kunit *test)
-+{
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src = lz4_kunit_alloc(test, max);
-+	u8 *comp = lz4_kunit_alloc(test, cbound + LZ4_KUNIT_GUARD);
-+	u8 *dst = lz4_kunit_alloc(test, max);
-+	void *wrk = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	u32 s = 0xde575123;
-+	int fails = 0, it;
-+
-+	for (it = 0; it < LZ4_KUNIT_COMPRESS_ITERS; it++) {
-+		int size = 1 + prng(&s) % max;
-+		int target, consumed = size, r;
-+
-+		fill(src, size, &s, it % FILL_SHAPES);
-+		if (it & 1)
-+			target = 1 + prng(&s) % 64;
-+		else
-+			target = 1 + prng(&s) % LZ4_COMPRESSBOUND(size);
-+
-+		/* the output must decode to exactly the consumed prefix */
-+		poison(comp, target);
-+		r = LZ4_compress_destSize((const char *)src, (char *)comp,
-+					  &consumed, target, wrk);
-+		if (r < 0 || r > target || !guard_ok(comp, target) ||
-+		    consumed < 0 || consumed > size ||
-+		    (r > 0 && !decodes_to(comp, r, src, consumed, dst)))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "LZ4_compress_destSize failures: %d",
-+			    fails);
-+}
-+
-+/* a page that mostly repeats dictionary content */
-+static void fill_from_dict(u8 *page, const u8 *dict, u32 *s)
-+{
-+	int pos = 0;
-+
-+	while (pos < LZ4_KUNIT_PAGE) {
-+		int len = 16 + prng(s) % 200;
-+		int off = prng(s) % (LZ4_KUNIT_DICT_SIZE - len);
-+		int i;
-+
-+		len = min(len, LZ4_KUNIT_PAGE - pos);
-+		if (prng(s) & 3)
-+			memcpy(page + pos, dict + off, len);
-+		else
-+			for (i = 0; i < len; i++)
-+				page[pos + i] = prng(s);
-+		pos += len;
-+	}
-+}
-+
-+static int decode_with_dict(LZ4_streamDecode_t *dstrm, const u8 *dict,
-+			    const u8 *c, int csize, u8 *out)
-+{
-+	if (LZ4_setStreamDecode(dstrm, (const char *)dict,
-+				LZ4_KUNIT_DICT_SIZE) != 1)
-+		return -1;
-+	return LZ4_decompress_safe_continue(dstrm, (const char *)c, (char *)out,
-+					    csize, LZ4_KUNIT_PAGE);
-+}
-+
-+/* zram's lz4 backend: copy a primed stream per page, decode with the dict */
-+static void lz4_compress_test_dict_stream(struct kunit *test)
-+{
-+	const int cbound = LZ4_COMPRESSBOUND(LZ4_KUNIT_PAGE);
-+	u8 *dict = lz4_kunit_alloc(test, LZ4_KUNIT_DICT_SIZE);
-+	u8 *page = lz4_kunit_alloc(test, LZ4_KUNIT_PAGE);
-+	u8 *comp = lz4_kunit_alloc(test, cbound);
-+	u8 *out = lz4_kunit_alloc(test, LZ4_KUNIT_PAGE);
-+	LZ4_stream_t *primed = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	LZ4_stream_t *cstrm = lz4_kunit_alloc(test, LZ4_MEM_COMPRESS);
-+	LZ4_streamDecode_t *dstrm = lz4_kunit_alloc(test, LZ4_MEM_DECOMPRESS);
-+	int fails = 0, it;
-+	u32 s = 0xd1c7d1c7;
-+
-+	gen(dict, LZ4_KUNIT_DICT_SIZE, &s, 50);
-+	KUNIT_ASSERT_EQ(test, LZ4_KUNIT_DICT_SIZE,
-+			LZ4_loadDict(primed, (const char *)dict,
-+				     LZ4_KUNIT_DICT_SIZE));
-+
-+	for (it = 0; it < LZ4_KUNIT_DICT_ITERS; it++) {
-+		int c, r;
-+
-+		fill_from_dict(page, dict, &s);
-+		memcpy(cstrm, primed, LZ4_MEM_COMPRESS);
-+		c = LZ4_compress_fast_continue(cstrm, (const char *)page,
-+					       (char *)comp, LZ4_KUNIT_PAGE,
-+					       cbound, 1);
-+		if (c <= 0) {
-+			fails++;
-+			continue;
-+		}
-+
-+		r = decode_with_dict(dstrm, dict, comp, c, out);
-+		if (r != LZ4_KUNIT_PAGE || memcmp(out, page, LZ4_KUNIT_PAGE))
-+			fails++;
-+
-+		r = LZ4_decompress_safe_usingDict((const char *)comp,
-+						  (char *)out, c,
-+						  LZ4_KUNIT_PAGE,
-+						  (const char *)dict,
-+						  LZ4_KUNIT_DICT_SIZE);
-+		if (r != LZ4_KUNIT_PAGE || memcmp(out, page, LZ4_KUNIT_PAGE))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "dictionary round-trip failures: %d",
-+			    fails);
-+}
-+
-+#if IS_REACHABLE(CONFIG_LZ4HC_COMPRESS)
-+static void lz4hc_compress_test_levels(struct kunit *test)
-+{
-+	static const int levels[] = {
-+		1, 2, 3, 4, 9, 10, 11, 12, 13, 14, 15, LZ4HC_MAX_CLEVEL
-+	};
-+	const int max = LZ4_KUNIT_MAX_SIZE, cbound = LZ4_COMPRESSBOUND(max);
-+	u8 *src, *comp, *dst;
-+	void *wrk;
-+	u32 s = 0x4c5a3448;
-+	unsigned int i;
-+	int fails = 0, it;
-+
-+	src = lz4_kunit_alloc(test, max);
-+	comp = lz4_kunit_alloc(test, cbound + LZ4_KUNIT_GUARD);
-+	dst = lz4_kunit_alloc(test, max);
-+
-+	for (i = 0; i < ARRAY_SIZE(levels); i++) {
-+		/* Levels 10+ use the optimal parser and a larger state. */
-+		wrk = lz4_kunit_alloc(test, lz4hc_mem_compress(levels[i]));
-+		for (it = 0; it < LZ4_KUNIT_HC_LEVEL_ITERS; it++) {
-+			int size = 1 + prng(&s) % max;
-+			int bound = LZ4_COMPRESSBOUND(size);
-+			int r, cap;
-+
-+			fill(src, size, &s, it % FILL_SHAPES);
-+			poison(comp, bound);
-+			r = LZ4_compress_HC((const char *)src, (char *)comp,
-+					    size, bound, levels[i], wrk);
-+			if (r <= 0 || r > bound || !guard_ok(comp, bound) ||
-+			    !decodes_to(comp, r, src, size, dst)) {
-+				fails++;
-+				continue;
-+			}
-+
-+			cap = r / 2;
-+			poison(comp, cap);
-+			r = LZ4_compress_HC((const char *)src, (char *)comp,
-+					    size, cap, levels[i], wrk);
-+			if (r < 0 || r > cap || !guard_ok(comp, cap) ||
-+			    (r > 0 && !decodes_to(comp, r, src, size, dst)))
-+				fails++;
-+		}
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0, "LZ4_compress_HC failures: %d",
-+			    fails);
-+}
-+
-+/* zram's lz4hc backend: reset once, reload the dict before every page */
-+static void lz4hc_compress_test_dict_stream(struct kunit *test)
-+{
-+	const int cbound = LZ4_COMPRESSBOUND(LZ4_KUNIT_PAGE);
-+	u8 *dict, *page, *comp, *out;
-+	LZ4_streamHC_t *cstrm;
-+	LZ4_streamDecode_t *dstrm;
-+	u32 s = 0x4cd1c700;
-+	int fails = 0, it;
-+
-+	dict = lz4_kunit_alloc(test, LZ4_KUNIT_DICT_SIZE);
-+	page = lz4_kunit_alloc(test, LZ4_KUNIT_PAGE);
-+	comp = lz4_kunit_alloc(test, cbound);
-+	out = lz4_kunit_alloc(test, LZ4_KUNIT_PAGE);
-+	cstrm = lz4_kunit_alloc(test, LZ4HC_MEM_COMPRESS);
-+	dstrm = lz4_kunit_alloc(test, LZ4_MEM_DECOMPRESS);
-+
-+	gen(dict, LZ4_KUNIT_DICT_SIZE, &s, 50);
-+	LZ4_resetStreamHC(cstrm, 9);
-+
-+	for (it = 0; it < LZ4_KUNIT_HC_DICT_ITERS; it++) {
-+		int c, r;
-+
-+		fill_from_dict(page, dict, &s);
-+		if (LZ4_loadDictHC(cstrm, (const char *)dict,
-+				   LZ4_KUNIT_DICT_SIZE) != LZ4_KUNIT_DICT_SIZE) {
-+			fails++;
-+			continue;
-+		}
-+		c = LZ4_compress_HC_continue(cstrm, (const char *)page,
-+					     (char *)comp, LZ4_KUNIT_PAGE,
-+					     cbound);
-+		r = c > 0 ? decode_with_dict(dstrm, dict, comp, c, out) : -1;
-+		if (r != LZ4_KUNIT_PAGE || memcmp(out, page, LZ4_KUNIT_PAGE))
-+			fails++;
-+	}
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fails, 0,
-+			    "HC dictionary round-trip failures: %d", fails);
-+}
-+#endif
-+
-+static struct kunit_case lz4_decompress_test_cases[] = {
-+	KUNIT_CASE(lz4_decompress_test_roundtrip),
-+	KUNIT_CASE(lz4_decompress_test_malformed),
-+	KUNIT_CASE(lz4_decompress_test_offset0),
-+	KUNIT_CASE(lz4_decompress_test_overlong),
-+	KUNIT_CASE_SLOW(lz4_decompress_test_length_wrap),
-+	KUNIT_CASE(lz4_decompress_test_inplace),
-+	KUNIT_CASE_SLOW(lz4_decompress_test_inplace_worst_case),
-+	{}
-+};
-+
-+static struct kunit_suite lz4_decompress_test_suite = {
-+	.name = "lz4_decompress",
-+	.test_cases = lz4_decompress_test_cases,
-+};
-+
-+static struct kunit_case lz4_compress_test_cases[] = {
-+	KUNIT_CASE(lz4_compress_test_bound),
-+	KUNIT_CASE(lz4_compress_test_limited),
-+	KUNIT_CASE(lz4_compress_test_accel),
-+	KUNIT_CASE(lz4_compress_test_destsize),
-+	KUNIT_CASE(lz4_compress_test_dict_stream),
-+#if IS_REACHABLE(CONFIG_LZ4HC_COMPRESS)
-+	KUNIT_CASE(lz4hc_compress_test_levels),
-+	KUNIT_CASE(lz4hc_compress_test_dict_stream),
-+#endif
-+	{}
-+};
-+
-+static struct kunit_suite lz4_compress_test_suite = {
-+	.name = "lz4_compress",
-+	.test_cases = lz4_compress_test_cases,
-+};
-+
-+kunit_test_suites(&lz4_decompress_test_suite, &lz4_compress_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for the LZ4 compression library");
-+MODULE_AUTHOR("S. Biplab Raut <Biplab.Raut@amd.com>");
-+MODULE_LICENSE("GPL");
+v1: https://lore.kernel.org/netdev/20261028063452.25812-1-qingfang.deng@linux.dev/
 
+Cc: Paul Mackerras <paulus@ozlabs.org>
+Cc: Jaco Kroon <jaco@uls.co.za>
+Cc: James Carlson <carlsonj@workingcode.com>
+Cc: Pali Rohár <pali@kernel.org>
+Cc: Guillaume Nault <gnault@redhat.com>
+Cc: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Roman Smirnov <r.smirnov@omp.ru>
+Cc: Sergey Shtylyov <s.shtylyov@omp.ru>
+Cc: Linux Verification Center <lvc-project@linuxtesting.org>
+---
+ Documentation/networking/ppp_generic.rst     |   11 +-
+ arch/arm/configs/footbridge_defconfig        |    1 -
+ arch/arm/configs/h3600_defconfig             |    1 -
+ arch/arm/configs/nhk8815_defconfig           |    1 -
+ arch/arm/configs/omap1_defconfig             |    1 -
+ arch/arm/configs/omap2plus_defconfig         |    1 -
+ arch/arm/configs/pxa_defconfig               |    1 -
+ arch/arm/configs/spitz_defconfig             |    1 -
+ arch/loongarch/configs/loongson32_defconfig  |    1 -
+ arch/loongarch/configs/loongson64_defconfig  |    1 -
+ arch/m68k/configs/amiga_defconfig            |    1 -
+ arch/m68k/configs/apollo_defconfig           |    1 -
+ arch/m68k/configs/atari_defconfig            |    1 -
+ arch/m68k/configs/bvme6000_defconfig         |    1 -
+ arch/m68k/configs/hp300_defconfig            |    1 -
+ arch/m68k/configs/mac_defconfig              |    1 -
+ arch/m68k/configs/multi_defconfig            |    1 -
+ arch/m68k/configs/mvme147_defconfig          |    1 -
+ arch/m68k/configs/mvme16x_defconfig          |    1 -
+ arch/m68k/configs/q40_defconfig              |    1 -
+ arch/m68k/configs/sun3_defconfig             |    1 -
+ arch/m68k/configs/sun3x_defconfig            |    1 -
+ arch/mips/configs/bigsur_defconfig           |    1 -
+ arch/mips/configs/fuloong2e_defconfig        |    1 -
+ arch/mips/configs/gpr_defconfig              |    1 -
+ arch/mips/configs/loongson2k_defconfig       |    1 -
+ arch/mips/configs/loongson3_defconfig        |    1 -
+ arch/mips/configs/mtx1_defconfig             |    1 -
+ arch/mips/configs/rb532_defconfig            |    1 -
+ arch/parisc/configs/generic-32bit_defconfig  |    1 -
+ arch/powerpc/configs/85xx/ge_imp3a_defconfig |    1 -
+ arch/powerpc/configs/amigaone_defconfig      |    1 -
+ arch/powerpc/configs/chrp32_defconfig        |    1 -
+ arch/powerpc/configs/g5_defconfig            |    1 -
+ arch/powerpc/configs/pmac32_defconfig        |    1 -
+ arch/powerpc/configs/ppc64_defconfig         |    1 -
+ arch/powerpc/configs/ppc64e_defconfig        |    1 -
+ arch/s390/configs/debug_defconfig            |    1 -
+ arch/s390/configs/defconfig                  |    1 -
+ arch/sh/configs/titan_defconfig              |    1 -
+ arch/sparc/configs/sparc64_defconfig         |    1 -
+ drivers/net/Makefile                         |    1 -
+ drivers/net/ppp/Kconfig                      |   18 -
+ drivers/net/ppp/Makefile                     |    1 -
+ drivers/net/ppp/bsd_comp.c                   | 1170 ------------------
+ drivers/net/ppp/ppp_generic.c                |    2 +-
+ include/linux/ppp-comp.h                     |    3 -
+ tools/testing/selftests/net/ppp/config       |    1 -
+ 48 files changed, 6 insertions(+), 1241 deletions(-)
+ delete mode 100644 drivers/net/ppp/bsd_comp.c
+
+diff --git a/Documentation/networking/ppp_generic.rst b/Documentation/networking/ppp_generic.rst
+index 5a10abce5964..66a235f7d448 100644
+--- a/Documentation/networking/ppp_generic.rst
++++ b/Documentation/networking/ppp_generic.rst
+@@ -161,11 +161,10 @@ The start_xmit function always accepts and queues the packet which it
+ is asked to transmit.
+ 
+ Transmit packets are dequeued from the PPP unit transmit queue and
+-then subjected to TCP/IP header compression and packet compression
+-(Deflate or BSD-Compress compression), as appropriate.  After this
+-point the packets can no longer be reordered, as the decompression
+-algorithms rely on receiving compressed packets in the same order that
+-they were generated.
++then subjected to TCP/IP header compression and packet compression, as
++appropriate.  After this point the packets can no longer be reordered,
++as the decompression algorithms rely on receiving compressed packets in
++the same order that they were generated.
+ 
+ If multilink is not in use, this packet is then passed to the attached
+ channel's start_xmit() function.  If the channel refuses to take
+@@ -453,4 +452,4 @@ an interface unit are:
+   fragments is disabled.  This ioctl is only available if the
+   CONFIG_PPP_MULTILINK option is selected.
+ 
+-Last modified: 7-feb-2002
++Last modified: 11-dec-2026
+diff --git a/arch/arm/configs/footbridge_defconfig b/arch/arm/configs/footbridge_defconfig
+index 7fa556fb6cf4..79f7304cb718 100644
+--- a/arch/arm/configs/footbridge_defconfig
++++ b/arch/arm/configs/footbridge_defconfig
+@@ -62,7 +62,6 @@ CONFIG_VORTEX=y
+ CONFIG_NET_PCI=y
+ CONFIG_NE2K_PCI=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ CONFIG_PPP_ASYNC=m
+diff --git a/arch/arm/configs/h3600_defconfig b/arch/arm/configs/h3600_defconfig
+index 3e8da62d959d..b27977c0f923 100644
+--- a/arch/arm/configs/h3600_defconfig
++++ b/arch/arm/configs/h3600_defconfig
+@@ -38,7 +38,6 @@ CONFIG_PATA_PCMCIA=y
+ CONFIG_NETDEVICES=y
+ CONFIG_PCMCIA_PCNET=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_ASYNC=m
+ # CONFIG_WLAN is not set
+diff --git a/arch/arm/configs/nhk8815_defconfig b/arch/arm/configs/nhk8815_defconfig
+index 7a307bd93730..66e4e5a7288f 100644
+--- a/arch/arm/configs/nhk8815_defconfig
++++ b/arch/arm/configs/nhk8815_defconfig
+@@ -65,7 +65,6 @@ CONFIG_NETCONSOLE=m
+ CONFIG_TUN=y
+ CONFIG_SMC91X=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_MPPE=m
+ CONFIG_PPPOE=m
+diff --git a/arch/arm/configs/omap1_defconfig b/arch/arm/configs/omap1_defconfig
+index fcbaaf37bc9b..c2cbdf931311 100644
+--- a/arch/arm/configs/omap1_defconfig
++++ b/arch/arm/configs/omap1_defconfig
+@@ -90,7 +90,6 @@ CONFIG_TUN=y
+ CONFIG_PHYLIB=y
+ CONFIG_SMC91X=y
+ CONFIG_PPP=y
+-CONFIG_PPP_BSDCOMP=y
+ CONFIG_PPP_DEFLATE=y
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MULTILINK=y
+diff --git a/arch/arm/configs/omap2plus_defconfig b/arch/arm/configs/omap2plus_defconfig
+index 5791953b75ff..1f344ad0aac8 100644
+--- a/arch/arm/configs/omap2plus_defconfig
++++ b/arch/arm/configs/omap2plus_defconfig
+@@ -338,7 +338,6 @@ CONFIG_DP83867_PHY=y
+ CONFIG_CAN_C_CAN=m
+ CONFIG_CAN_C_CAN_PLATFORM=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/arm/configs/pxa_defconfig b/arch/arm/configs/pxa_defconfig
+index e7a7ed2b7ef7..972a0610ef7a 100644
+--- a/arch/arm/configs/pxa_defconfig
++++ b/arch/arm/configs/pxa_defconfig
+@@ -186,7 +186,6 @@ CONFIG_MARVELL_PHY=m
+ CONFIG_AT803X_PHY=m
+ CONFIG_MDIO_BITBANG=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/arm/configs/spitz_defconfig b/arch/arm/configs/spitz_defconfig
+index c7cf089001bf..5c8d875e5d38 100644
+--- a/arch/arm/configs/spitz_defconfig
++++ b/arch/arm/configs/spitz_defconfig
+@@ -85,7 +85,6 @@ CONFIG_PATA_PCMCIA=y
+ CONFIG_NETDEVICES=y
+ CONFIG_PCMCIA_PCNET=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_ASYNC=m
+ CONFIG_USB_CATC=m
+ CONFIG_USB_KAWETH=m
+diff --git a/arch/loongarch/configs/loongson32_defconfig b/arch/loongarch/configs/loongson32_defconfig
+index a039b8e8d242..5706c7afa9ed 100644
+--- a/arch/loongarch/configs/loongson32_defconfig
++++ b/arch/loongarch/configs/loongson32_defconfig
+@@ -627,7 +627,6 @@ CONFIG_TXGBE=y
+ # CONFIG_NET_VENDOR_XILINX is not set
+ CONFIG_MOTORCOMM_PHY=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/loongarch/configs/loongson64_defconfig b/arch/loongarch/configs/loongson64_defconfig
+index b30415c03fa1..8e614c54af7c 100644
+--- a/arch/loongarch/configs/loongson64_defconfig
++++ b/arch/loongarch/configs/loongson64_defconfig
+@@ -643,7 +643,6 @@ CONFIG_TXGBE=y
+ # CONFIG_NET_VENDOR_XILINX is not set
+ CONFIG_MOTORCOMM_PHY=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_defconfig
+index e2d474e8cb8f..088dca771028 100644
+--- a/arch/m68k/configs/amiga_defconfig
++++ b/arch/m68k/configs/amiga_defconfig
+@@ -339,7 +339,6 @@ CONFIG_HYDRA=y
+ CONFIG_APNE=y
+ CONFIG_ZORRO8390=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/apollo_defconfig b/arch/m68k/configs/apollo_defconfig
+index 77669e31bb5a..0cd3a2df53af 100644
+--- a/arch/m68k/configs/apollo_defconfig
++++ b/arch/m68k/configs/apollo_defconfig
+@@ -312,7 +312,6 @@ CONFIG_NETCONSOLE_DYNAMIC=y
+ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/atari_defconfig b/arch/m68k/configs/atari_defconfig
+index 43ed1e317ae2..777a695d2f24 100644
+--- a/arch/m68k/configs/atari_defconfig
++++ b/arch/m68k/configs/atari_defconfig
+@@ -332,7 +332,6 @@ CONFIG_NE2000=y
+ CONFIG_ETHOC=y
+ CONFIG_SMC91X=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/bvme6000_defconfig b/arch/m68k/configs/bvme6000_defconfig
+index 44c1a2228d5f..37693ea9ea39 100644
+--- a/arch/m68k/configs/bvme6000_defconfig
++++ b/arch/m68k/configs/bvme6000_defconfig
+@@ -311,7 +311,6 @@ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_BVME6000_NET=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/hp300_defconfig b/arch/m68k/configs/hp300_defconfig
+index 7ab25377bfe8..419b41f4da40 100644
+--- a/arch/m68k/configs/hp300_defconfig
++++ b/arch/m68k/configs/hp300_defconfig
+@@ -312,7 +312,6 @@ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_HPLANCE=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/mac_defconfig b/arch/m68k/configs/mac_defconfig
+index 13f642884a94..78bc9ca41f1c 100644
+--- a/arch/m68k/configs/mac_defconfig
++++ b/arch/m68k/configs/mac_defconfig
+@@ -327,7 +327,6 @@ CONFIG_MAC89x0=y
+ CONFIG_MACSONIC=y
+ CONFIG_MAC8390=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/multi_defconfig b/arch/m68k/configs/multi_defconfig
+index 1bbd2aa653c0..2ca42028d09b 100644
+--- a/arch/m68k/configs/multi_defconfig
++++ b/arch/m68k/configs/multi_defconfig
+@@ -388,7 +388,6 @@ CONFIG_ETHOC=y
+ CONFIG_SMC91X=y
+ CONFIG_PLIP=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/mvme147_defconfig b/arch/m68k/configs/mvme147_defconfig
+index 3bfc36faf8d5..757bb327da5b 100644
+--- a/arch/m68k/configs/mvme147_defconfig
++++ b/arch/m68k/configs/mvme147_defconfig
+@@ -310,7 +310,6 @@ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_MVME147_NET=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/mvme16x_defconfig b/arch/m68k/configs/mvme16x_defconfig
+index 41ceed87c78a..ee6d43011b91 100644
+--- a/arch/m68k/configs/mvme16x_defconfig
++++ b/arch/m68k/configs/mvme16x_defconfig
+@@ -311,7 +311,6 @@ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_MVME16x_NET=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/q40_defconfig b/arch/m68k/configs/q40_defconfig
+index af4b5c6e4655..7556ed849882 100644
+--- a/arch/m68k/configs/q40_defconfig
++++ b/arch/m68k/configs/q40_defconfig
+@@ -318,7 +318,6 @@ CONFIG_VETH=m
+ CONFIG_NE2000=y
+ CONFIG_PLIP=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/sun3_defconfig b/arch/m68k/configs/sun3_defconfig
+index 1140951fefe7..5a0d7053483d 100644
+--- a/arch/m68k/configs/sun3_defconfig
++++ b/arch/m68k/configs/sun3_defconfig
+@@ -308,7 +308,6 @@ CONFIG_VETH=m
+ CONFIG_SUN3LANCE=y
+ CONFIG_SUN3_82586=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/m68k/configs/sun3x_defconfig b/arch/m68k/configs/sun3x_defconfig
+index bc9358e71ee0..1991aeec6cc6 100644
+--- a/arch/m68k/configs/sun3x_defconfig
++++ b/arch/m68k/configs/sun3x_defconfig
+@@ -308,7 +308,6 @@ CONFIG_TUN=m
+ CONFIG_VETH=m
+ CONFIG_SUN3LANCE=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/bigsur_defconfig b/arch/mips/configs/bigsur_defconfig
+index d2b18d5033be..e53902055ddc 100644
+--- a/arch/mips/configs/bigsur_defconfig
++++ b/arch/mips/configs/bigsur_defconfig
+@@ -106,7 +106,6 @@ CONFIG_SB1250_MAC=y
+ CONFIG_CHELSIO_T3=m
+ CONFIG_NETXEN_NIC=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/fuloong2e_defconfig b/arch/mips/configs/fuloong2e_defconfig
+index 8c80c690624c..35ef851ef803 100644
+--- a/arch/mips/configs/fuloong2e_defconfig
++++ b/arch/mips/configs/fuloong2e_defconfig
+@@ -112,7 +112,6 @@ CONFIG_LXT_PHY=m
+ CONFIG_MARVELL_PHY=m
+ CONFIG_QSEMI_PHY=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/gpr_defconfig b/arch/mips/configs/gpr_defconfig
+index 718a04dbe88d..2bbc03a87d39 100644
+--- a/arch/mips/configs/gpr_defconfig
++++ b/arch/mips/configs/gpr_defconfig
+@@ -159,7 +159,6 @@ CONFIG_QSEMI_PHY=m
+ CONFIG_SMSC_PHY=m
+ CONFIG_VITESSE_PHY=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/loongson2k_defconfig b/arch/mips/configs/loongson2k_defconfig
+index 8fd863f4f7b0..323fe69bf818 100644
+--- a/arch/mips/configs/loongson2k_defconfig
++++ b/arch/mips/configs/loongson2k_defconfig
+@@ -189,7 +189,6 @@ CONFIG_STMMAC_ETH=y
+ # CONFIG_NET_VENDOR_VIA is not set
+ # CONFIG_NET_VENDOR_WIZNET is not set
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/loongson3_defconfig b/arch/mips/configs/loongson3_defconfig
+index 12cb1a6a1360..a9b2dd7b2974 100644
+--- a/arch/mips/configs/loongson3_defconfig
++++ b/arch/mips/configs/loongson3_defconfig
+@@ -224,7 +224,6 @@ CONFIG_R8169=y
+ # CONFIG_NET_VENDOR_VIA is not set
+ # CONFIG_NET_VENDOR_WIZNET is not set
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/mtx1_defconfig b/arch/mips/configs/mtx1_defconfig
+index 095176c3dbee..b1927fb50e2c 100644
+--- a/arch/mips/configs/mtx1_defconfig
++++ b/arch/mips/configs/mtx1_defconfig
+@@ -273,7 +273,6 @@ CONFIG_QSEMI_PHY=m
+ CONFIG_SMSC_PHY=m
+ CONFIG_VITESSE_PHY=m
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/mips/configs/rb532_defconfig b/arch/mips/configs/rb532_defconfig
+index e2f7d01f4d10..eca70fc35051 100644
+--- a/arch/mips/configs/rb532_defconfig
++++ b/arch/mips/configs/rb532_defconfig
+@@ -108,7 +108,6 @@ CONFIG_IFB=m
+ CONFIG_KORINA=y
+ CONFIG_VIA_RHINE=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MULTILINK=y
+diff --git a/arch/parisc/configs/generic-32bit_defconfig b/arch/parisc/configs/generic-32bit_defconfig
+index 3550250e8b87..c6554d1e9bae 100644
+--- a/arch/parisc/configs/generic-32bit_defconfig
++++ b/arch/parisc/configs/generic-32bit_defconfig
+@@ -106,7 +106,6 @@ CONFIG_LASI_82596=y
+ # CONFIG_NET_VENDOR_TI is not set
+ # CONFIG_NET_VENDOR_VIA is not set
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ # CONFIG_WLAN is not set
+diff --git a/arch/powerpc/configs/85xx/ge_imp3a_defconfig b/arch/powerpc/configs/85xx/ge_imp3a_defconfig
+index 7beb36a41d45..47465017a5fd 100644
+--- a/arch/powerpc/configs/85xx/ge_imp3a_defconfig
++++ b/arch/powerpc/configs/85xx/ge_imp3a_defconfig
+@@ -94,7 +94,6 @@ CONFIG_FS_ENET=y
+ CONFIG_UCC_GETH=y
+ CONFIG_GIANFAR=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MULTILINK=y
+diff --git a/arch/powerpc/configs/amigaone_defconfig b/arch/powerpc/configs/amigaone_defconfig
+index 11dfd964465a..4a1aa66d54ff 100644
+--- a/arch/powerpc/configs/amigaone_defconfig
++++ b/arch/powerpc/configs/amigaone_defconfig
+@@ -59,7 +59,6 @@ CONFIG_8139CP=y
+ CONFIG_8139TOO=y
+ CONFIG_PHYLIB=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/powerpc/configs/chrp32_defconfig b/arch/powerpc/configs/chrp32_defconfig
+index 36662f293587..e9a517bfe98a 100644
+--- a/arch/powerpc/configs/chrp32_defconfig
++++ b/arch/powerpc/configs/chrp32_defconfig
+@@ -59,7 +59,6 @@ CONFIG_8139TOO=y
+ # CONFIG_8139TOO_PIO is not set
+ CONFIG_VIA_RHINE=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/powerpc/configs/g5_defconfig b/arch/powerpc/configs/g5_defconfig
+index 04afb1594890..125751409583 100644
+--- a/arch/powerpc/configs/g5_defconfig
++++ b/arch/powerpc/configs/g5_defconfig
+@@ -98,7 +98,6 @@ CONFIG_TIGON3=y
+ CONFIG_E1000=y
+ CONFIG_SUNGEM=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ CONFIG_PPP_ASYNC=m
+diff --git a/arch/powerpc/configs/pmac32_defconfig b/arch/powerpc/configs/pmac32_defconfig
+index 728c8cabfb83..bec560cc6317 100644
+--- a/arch/powerpc/configs/pmac32_defconfig
++++ b/arch/powerpc/configs/pmac32_defconfig
+@@ -157,7 +157,6 @@ CONFIG_MACE=y
+ CONFIG_BMAC=y
+ CONFIG_SUNGEM=y
+ CONFIG_PPP=y
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=y
+ CONFIG_PPP_MULTILINK=y
+ CONFIG_PPP_ASYNC=y
+diff --git a/arch/powerpc/configs/ppc64_defconfig b/arch/powerpc/configs/ppc64_defconfig
+index f40e74456cf7..02e788b3f22e 100644
+--- a/arch/powerpc/configs/ppc64_defconfig
++++ b/arch/powerpc/configs/ppc64_defconfig
+@@ -226,7 +226,6 @@ CONFIG_GELIC_WIRELESS=y
+ CONFIG_BROADCOM_PHY=m
+ CONFIG_MARVELL_PHY=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ CONFIG_PPP_ASYNC=m
+diff --git a/arch/powerpc/configs/ppc64e_defconfig b/arch/powerpc/configs/ppc64e_defconfig
+index f365b79c7802..f783d15c3548 100644
+--- a/arch/powerpc/configs/ppc64e_defconfig
++++ b/arch/powerpc/configs/ppc64e_defconfig
+@@ -104,7 +104,6 @@ CONFIG_SUNGEM=y
+ CONFIG_BROADCOM_PHY=m
+ CONFIG_MARVELL_PHY=y
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ CONFIG_PPP_ASYNC=m
+diff --git a/arch/s390/configs/debug_defconfig b/arch/s390/configs/debug_defconfig
+index d44674b63715..01815a5fad5d 100644
+--- a/arch/s390/configs/debug_defconfig
++++ b/arch/s390/configs/debug_defconfig
+@@ -609,7 +609,6 @@ CONFIG_MLX5_SF=y
+ # CONFIG_NET_VENDOR_WIZNET is not set
+ # CONFIG_NET_VENDOR_XILINX is not set
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/s390/configs/defconfig b/arch/s390/configs/defconfig
+index e00e252d4694..99875de68145 100644
+--- a/arch/s390/configs/defconfig
++++ b/arch/s390/configs/defconfig
+@@ -599,7 +599,6 @@ CONFIG_MLX5_SF=y
+ # CONFIG_NET_VENDOR_WIZNET is not set
+ # CONFIG_NET_VENDOR_XILINX is not set
+ CONFIG_PPP=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_MPPE=m
+diff --git a/arch/sh/configs/titan_defconfig b/arch/sh/configs/titan_defconfig
+index 00863ecb228e..0d603c4fbd9e 100644
+--- a/arch/sh/configs/titan_defconfig
++++ b/arch/sh/configs/titan_defconfig
+@@ -184,7 +184,6 @@ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_ASYNC=m
+ CONFIG_PPP_SYNC_TTY=m
+ CONFIG_PPP_DEFLATE=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_MPPE=m
+ CONFIG_PPPOE=m
+ CONFIG_SLIP=m
+diff --git a/arch/sparc/configs/sparc64_defconfig b/arch/sparc/configs/sparc64_defconfig
+index 34a6a31e6e14..6972b72c3ab7 100644
+--- a/arch/sparc/configs/sparc64_defconfig
++++ b/arch/sparc/configs/sparc64_defconfig
+@@ -107,7 +107,6 @@ CONFIG_PPP_FILTER=y
+ CONFIG_PPP_ASYNC=m
+ CONFIG_PPP_SYNC_TTY=m
+ CONFIG_PPP_DEFLATE=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_MPPE=m
+ CONFIG_PPPOE=m
+ CONFIG_INPUT_EVDEV=y
+diff --git a/drivers/net/Makefile b/drivers/net/Makefile
+index 88e4c485d6b2..18db7d4c9aab 100644
+--- a/drivers/net/Makefile
++++ b/drivers/net/Makefile
+@@ -57,7 +57,6 @@ obj-$(CONFIG_QCOM_IPA) += ipa/
+ obj-$(CONFIG_PLIP) += plip/
+ obj-$(CONFIG_PPP) += ppp/
+ obj-$(CONFIG_PPP_ASYNC) += ppp/
+-obj-$(CONFIG_PPP_BSDCOMP) += ppp/
+ obj-$(CONFIG_PPP_DEFLATE) += ppp/
+ obj-$(CONFIG_PPP_MPPE) += ppp/
+ obj-$(CONFIG_PPP_SYNC_TTY) += ppp/
+diff --git a/drivers/net/ppp/Kconfig b/drivers/net/ppp/Kconfig
+index 4047f13b83dc..be76d645aa78 100644
+--- a/drivers/net/ppp/Kconfig
++++ b/drivers/net/ppp/Kconfig
+@@ -34,24 +34,6 @@ config PPP
+ 
+ if PPP
+ 
+-config PPP_BSDCOMP
+-	tristate "PPP BSD-Compress compression"
+-	help
+-	  Support for the BSD-Compress compression method for PPP, which uses
+-	  the LZW compression method to compress each PPP packet before it is
+-	  sent over the wire. The machine at the other end of the PPP link
+-	  (usually your ISP) has to support the BSD-Compress compression
+-	  method as well for this to be useful. Even if they don't support it,
+-	  it is safe to say Y here.
+-
+-	  The PPP Deflate compression method ("PPP Deflate compression",
+-	  above) is preferable to BSD-Compress, because it compresses better
+-	  and is patent-free.
+-
+-	  Note that the BSD compression code will always be compiled as a
+-	  module; it is called bsd_comp and will show up in the directory
+-	  modules once you have said "make modules". If unsure, say N.
+-
+ config PPP_DEFLATE
+ 	tristate "PPP Deflate compression"
+ 	select ZLIB_INFLATE
+diff --git a/drivers/net/ppp/Makefile b/drivers/net/ppp/Makefile
+index a815e1497179..7257df727217 100644
+--- a/drivers/net/ppp/Makefile
++++ b/drivers/net/ppp/Makefile
+@@ -5,7 +5,6 @@
+ 
+ obj-$(CONFIG_PPP) += ppp_generic.o
+ obj-$(CONFIG_PPP_ASYNC) += ppp_async.o
+-obj-$(CONFIG_PPP_BSDCOMP) += bsd_comp.o
+ obj-$(CONFIG_PPP_DEFLATE) += ppp_deflate.o
+ obj-$(CONFIG_PPP_MPPE) += ppp_mppe.o
+ obj-$(CONFIG_PPP_SYNC_TTY) += ppp_synctty.o
+diff --git a/drivers/net/ppp/bsd_comp.c b/drivers/net/ppp/bsd_comp.c
+deleted file mode 100644
+index 63a6d251c746..000000000000
+--- a/drivers/net/ppp/bsd_comp.c
++++ /dev/null
+@@ -1,1170 +0,0 @@
+-/*
+- * Update: The Berkeley copyright was changed, and the change
+- * is retroactive to all "true" BSD software (ie everything
+- * from UCB as opposed to other peoples code that just carried
+- * the same license). The new copyright doesn't clash with the
+- * GPL, so the module-only restriction has been removed..
+- */
+-
+-/* Because this code is derived from the 4.3BSD compress source:
+- *
+- * Copyright (c) 1985, 1986 The Regents of the University of California.
+- * All rights reserved.
+- *
+- * This code is derived from software contributed to Berkeley by
+- * James A. Woods, derived from original work by Spencer Thomas
+- * and Joseph Orost.
+- *
+- * Redistribution and use in source and binary forms, with or without
+- * modification, are permitted provided that the following conditions
+- * are met:
+- * 1. Redistributions of source code must retain the above copyright
+- *    notice, this list of conditions and the following disclaimer.
+- * 2. Redistributions in binary form must reproduce the above copyright
+- *    notice, this list of conditions and the following disclaimer in the
+- *    documentation and/or other materials provided with the distribution.
+- * 3. All advertising materials mentioning features or use of this software
+- *    must display the following acknowledgement:
+- *	This product includes software developed by the University of
+- *	California, Berkeley and its contributors.
+- * 4. Neither the name of the University nor the names of its contributors
+- *    may be used to endorse or promote products derived from this software
+- *    without specific prior written permission.
+- *
+- * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+- * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+- * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+- * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+- * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+- * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+- * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+- * SUCH DAMAGE.
+- */
+-
+-/*
+- * This version is for use with contiguous buffers on Linux-derived systems.
+- *
+- *  ==FILEVERSION 20000226==
+- *
+- *  NOTE TO MAINTAINERS:
+- *     If you modify this file at all, please set the number above to the
+- *     date of the modification as YYMMDD (year month day).
+- *     bsd_comp.c is shipped with a PPP distribution as well as with
+- *     the kernel; if everyone increases the FILEVERSION number above,
+- *     then scripts can do the right thing when deciding whether to
+- *     install a new bsd_comp.c file. Don't change the format of that
+- *     line otherwise, so the installation script can recognize it.
+- *
+- * From: bsd_comp.c,v 1.3 1994/12/08 01:59:58 paulus Exp
+- */
+-
+-#include <linux/module.h>
+-#include <linux/init.h>
+-#include <linux/slab.h>
+-#include <linux/vmalloc.h>
+-#include <linux/string.h>
+-
+-#include <linux/ppp_defs.h>
+-
+-#undef   PACKETPTR
+-#define  PACKETPTR 1
+-#include <linux/ppp-comp.h>
+-#undef   PACKETPTR
+-
+-#include <asm/byteorder.h>
+-
+-/*
+- * PPP "BSD compress" compression
+- *  The differences between this compression and the classic BSD LZW
+- *  source are obvious from the requirement that the classic code worked
+- *  with files while this handles arbitrarily long streams that
+- *  are broken into packets.  They are:
+- *
+- *	When the code size expands, a block of junk is not emitted by
+- *	    the compressor and not expected by the decompressor.
+- *
+- *	New codes are not necessarily assigned every time an old
+- *	    code is output by the compressor.  This is because a packet
+- *	    end forces a code to be emitted, but does not imply that a
+- *	    new sequence has been seen.
+- *
+- *	The compression ratio is checked at the first end of a packet
+- *	    after the appropriate gap.	Besides simplifying and speeding
+- *	    things up, this makes it more likely that the transmitter
+- *	    and receiver will agree when the dictionary is cleared when
+- *	    compression is not going well.
+- */
+-
+-/*
+- * Macros to extract protocol version and number of bits
+- * from the third byte of the BSD Compress CCP configuration option.
+- */
+-
+-#define BSD_VERSION(x)	((x) >> 5)
+-#define BSD_NBITS(x)	((x) & 0x1F)
+-
+-#define BSD_CURRENT_VERSION	1
+-
+-/*
+- * A dictionary for doing BSD compress.
+- */
+-
+-struct bsd_dict {
+-    union {				/* hash value */
+-	unsigned long	fcode;
+-	struct {
+-#if defined(__LITTLE_ENDIAN)		/* Little endian order */
+-	    unsigned short	prefix;	/* preceding code */
+-	    unsigned char	suffix; /* last character of new code */
+-	    unsigned char	pad;
+-#elif defined(__BIG_ENDIAN)		/* Big endian order */
+-	    unsigned char	pad;
+-	    unsigned char	suffix; /* last character of new code */
+-	    unsigned short	prefix; /* preceding code */
+-#else
+-#error Endianness not defined...
+-#endif
+-	} hs;
+-    } f;
+-    unsigned short codem1;		/* output of hash table -1 */
+-    unsigned short cptr;		/* map code to hash table entry */
+-};
+-
+-struct bsd_db {
+-    int	    totlen;			/* length of this structure */
+-    unsigned int   hsize;		/* size of the hash table */
+-    unsigned char  hshift;		/* used in hash function */
+-    unsigned char  n_bits;		/* current bits/code */
+-    unsigned char  maxbits;		/* maximum bits/code */
+-    unsigned char  debug;		/* non-zero if debug desired */
+-    unsigned char  unit;		/* ppp unit number */
+-    unsigned short seqno;		/* sequence # of next packet */
+-    unsigned int   mru;			/* size of receive (decompress) bufr */
+-    unsigned int   maxmaxcode;		/* largest valid code */
+-    unsigned int   max_ent;		/* largest code in use */
+-    unsigned int   in_count;		/* uncompressed bytes, aged */
+-    unsigned int   bytes_out;		/* compressed bytes, aged */
+-    unsigned int   ratio;		/* recent compression ratio */
+-    unsigned int   checkpoint;		/* when to next check the ratio */
+-    unsigned int   clear_count;		/* times dictionary cleared */
+-    unsigned int   incomp_count;	/* incompressible packets */
+-    unsigned int   incomp_bytes;	/* incompressible bytes */
+-    unsigned int   uncomp_count;	/* uncompressed packets */
+-    unsigned int   uncomp_bytes;	/* uncompressed bytes */
+-    unsigned int   comp_count;		/* compressed packets */
+-    unsigned int   comp_bytes;		/* compressed bytes */
+-    unsigned short  *lens;		/* array of lengths of codes */
+-    struct bsd_dict *dict;		/* dictionary */
+-};
+-
+-#define BSD_OVHD	2		/* BSD compress overhead/packet */
+-#define MIN_BSD_BITS	9
+-#define BSD_INIT_BITS	MIN_BSD_BITS
+-#define MAX_BSD_BITS	15
+-
+-static void	bsd_free (void *state);
+-static void	*bsd_alloc(unsigned char *options, int opt_len, int decomp);
+-static void	*bsd_comp_alloc (unsigned char *options, int opt_len);
+-static void	*bsd_decomp_alloc (unsigned char *options, int opt_len);
+-
+-static int	bsd_init        (void *db, unsigned char *options,
+-			         int opt_len, int unit, int debug, int decomp);
+-static int	bsd_comp_init   (void *state, unsigned char *options,
+-			         int opt_len, int unit, int opthdr, int debug);
+-static int	bsd_decomp_init (void *state, unsigned char *options,
+-				 int opt_len, int unit, int opthdr, int mru,
+-				 int debug);
+-
+-static void	bsd_reset (void *state);
+-static void	bsd_comp_stats (void *state, struct compstat *stats);
+-
+-static int	bsd_compress (void *state, unsigned char *rptr,
+-			      unsigned char *obuf, int isize, int osize);
+-static void	bsd_incomp (void *state, unsigned char *ibuf, int icnt);
+-
+-static int	bsd_decompress (void *state, unsigned char *ibuf, int isize,
+-				unsigned char *obuf, int osize);
+-
+-/* These are in ppp_generic.c */
+-extern int  ppp_register_compressor   (struct compressor *cp);
+-extern void ppp_unregister_compressor (struct compressor *cp);
+-
+-/*
+- * the next two codes should not be changed lightly, as they must not
+- * lie within the contiguous general code space.
+- */
+-#define CLEAR	256			/* table clear output code */
+-#define FIRST	257			/* first free entry */
+-#define LAST	255
+-
+-#define MAXCODE(b)	((1 << (b)) - 1)
+-#define BADCODEM1	MAXCODE(MAX_BSD_BITS)
+-
+-#define BSD_HASH(prefix,suffix,hshift) ((((unsigned long)(suffix))<<(hshift)) \
+-					 ^ (unsigned long)(prefix))
+-#define BSD_KEY(prefix,suffix)		((((unsigned long)(suffix)) << 16) \
+-					 + (unsigned long)(prefix))
+-
+-#define CHECK_GAP	10000		/* Ratio check interval */
+-
+-#define RATIO_SCALE_LOG	8
+-#define RATIO_SCALE	(1<<RATIO_SCALE_LOG)
+-#define RATIO_MAX	(0x7fffffff>>RATIO_SCALE_LOG)
+-
+-/*
+- * clear the dictionary
+- */
+-
+-static void
+-bsd_clear(struct bsd_db *db)
+-{
+-    db->clear_count++;
+-    db->max_ent      = FIRST-1;
+-    db->n_bits       = BSD_INIT_BITS;
+-    db->bytes_out    = 0;
+-    db->in_count     = 0;
+-    db->ratio	     = 0;
+-    db->checkpoint   = CHECK_GAP;
+-}
+-
+-/*
+- * If the dictionary is full, then see if it is time to reset it.
+- *
+- * Compute the compression ratio using fixed-point arithmetic
+- * with 8 fractional bits.
+- *
+- * Since we have an infinite stream instead of a single file,
+- * watch only the local compression ratio.
+- *
+- * Since both peers must reset the dictionary at the same time even in
+- * the absence of CLEAR codes (while packets are incompressible), they
+- * must compute the same ratio.
+- */
+-
+-static int bsd_check (struct bsd_db *db)	/* 1=output CLEAR */
+-  {
+-    unsigned int new_ratio;
+-
+-    if (db->in_count >= db->checkpoint)
+-      {
+-	/* age the ratio by limiting the size of the counts */
+-	if (db->in_count >= RATIO_MAX || db->bytes_out >= RATIO_MAX)
+-	  {
+-	    db->in_count  -= (db->in_count  >> 2);
+-	    db->bytes_out -= (db->bytes_out >> 2);
+-	  }
+-
+-	db->checkpoint = db->in_count + CHECK_GAP;
+-
+-	if (db->max_ent >= db->maxmaxcode)
+-	  {
+-	    /* Reset the dictionary only if the ratio is worse,
+-	     * or if it looks as if it has been poisoned
+-	     * by incompressible data.
+-	     *
+-	     * This does not overflow, because
+-	     *	db->in_count <= RATIO_MAX.
+-	     */
+-
+-	    new_ratio = db->in_count << RATIO_SCALE_LOG;
+-	    if (db->bytes_out != 0)
+-	      {
+-		new_ratio /= db->bytes_out;
+-	      }
+-
+-	    if (new_ratio < db->ratio || new_ratio < 1 * RATIO_SCALE)
+-	      {
+-		bsd_clear (db);
+-		return 1;
+-	      }
+-	    db->ratio = new_ratio;
+-	  }
+-      }
+-    return 0;
+-  }
+-
+-/*
+- * Return statistics.
+- */
+-
+-static void bsd_comp_stats (void *state, struct compstat *stats)
+-  {
+-    struct bsd_db *db = (struct bsd_db *) state;
+-
+-    stats->unc_bytes    = db->uncomp_bytes;
+-    stats->unc_packets  = db->uncomp_count;
+-    stats->comp_bytes   = db->comp_bytes;
+-    stats->comp_packets = db->comp_count;
+-    stats->inc_bytes    = db->incomp_bytes;
+-    stats->inc_packets  = db->incomp_count;
+-    stats->in_count     = db->in_count;
+-    stats->bytes_out    = db->bytes_out;
+-  }
+-
+-/*
+- * Reset state, as on a CCP ResetReq.
+- */
+-
+-static void bsd_reset (void *state)
+-  {
+-    struct bsd_db *db = (struct bsd_db *) state;
+-
+-    bsd_clear(db);
+-
+-    db->seqno       = 0;
+-    db->clear_count = 0;
+-  }
+-
+-/*
+- * Release the compression structure
+- */
+-
+-static void bsd_free (void *state)
+-{
+-	struct bsd_db *db = state;
+-
+-	if (!db)
+-		return;
+-
+-/*
+- * Release the dictionary
+- */
+-	vfree(db->dict);
+-	db->dict = NULL;
+-/*
+- * Release the string buffer
+- */
+-	vfree(db->lens);
+-	db->lens = NULL;
+-/*
+- * Finally release the structure itself.
+- */
+-	kfree(db);
+-}
+-
+-/*
+- * Allocate space for a (de) compressor.
+- */
+-
+-static void *bsd_alloc (unsigned char *options, int opt_len, int decomp)
+-  {
+-    int bits;
+-    unsigned int hsize, hshift, maxmaxcode;
+-    struct bsd_db *db;
+-
+-    if (opt_len != 3 || options[0] != CI_BSD_COMPRESS || options[1] != 3
+-	|| BSD_VERSION(options[2]) != BSD_CURRENT_VERSION)
+-      {
+-	return NULL;
+-      }
+-
+-    bits = BSD_NBITS(options[2]);
+-
+-    switch (bits)
+-      {
+-    case 9:			/* needs 82152 for both directions */
+-    case 10:			/* needs 84144 */
+-    case 11:			/* needs 88240 */
+-    case 12:			/* needs 96432 */
+-	hsize = 5003;
+-	hshift = 4;
+-	break;
+-    case 13:			/* needs 176784 */
+-	hsize = 9001;
+-	hshift = 5;
+-	break;
+-    case 14:			/* needs 353744 */
+-	hsize = 18013;
+-	hshift = 6;
+-	break;
+-    case 15:			/* needs 691440 */
+-	hsize = 35023;
+-	hshift = 7;
+-	break;
+-    case 16:			/* needs 1366160--far too much, */
+-	/* hsize = 69001; */	/* and 69001 is too big for cptr */
+-	/* hshift = 8; */	/* in struct bsd_db */
+-	/* break; */
+-    default:
+-	return NULL;
+-      }
+-/*
+- * Allocate the main control structure for this instance.
+- */
+-    maxmaxcode = MAXCODE(bits);
+-    db         = kzalloc_obj(struct bsd_db);
+-    if (!db)
+-      {
+-	return NULL;
+-      }
+-
+-/*
+- * Allocate space for the dictionary. This may be more than one page in
+- * length.
+- */
+-    db->dict = vmalloc_array(hsize, sizeof(struct bsd_dict));
+-    if (!db->dict)
+-      {
+-	bsd_free (db);
+-	return NULL;
+-      }
+-
+-/*
+- * If this is the compression buffer then there is no length data.
+- */
+-    if (!decomp)
+-      {
+-	db->lens = NULL;
+-      }
+-/*
+- * For decompression, the length information is needed as well.
+- */
+-    else
+-      {
+-        db->lens = vmalloc_array(maxmaxcode + 1, sizeof(db->lens[0]));
+-	if (!db->lens)
+-	  {
+-	    bsd_free (db);
+-	    return NULL;
+-	  }
+-      }
+-/*
+- * Initialize the data information for the compression code
+- */
+-    db->totlen     = sizeof (struct bsd_db)   +
+-		    (sizeof (struct bsd_dict) * hsize);
+-
+-    db->hsize      = hsize;
+-    db->hshift     = hshift;
+-    db->maxmaxcode = maxmaxcode;
+-    db->maxbits    = bits;
+-
+-    return (void *) db;
+-  }
+-
+-static void *bsd_comp_alloc (unsigned char *options, int opt_len)
+-  {
+-    return bsd_alloc (options, opt_len, 0);
+-  }
+-
+-static void *bsd_decomp_alloc (unsigned char *options, int opt_len)
+-  {
+-    return bsd_alloc (options, opt_len, 1);
+-  }
+-
+-/*
+- * Initialize the database.
+- */
+-
+-static int bsd_init (void *state, unsigned char *options,
+-		     int opt_len, int unit, int debug, int decomp)
+-  {
+-    struct bsd_db *db = state;
+-    int indx;
+-
+-    if ((opt_len != 3) || (options[0] != CI_BSD_COMPRESS) || (options[1] != 3)
+-	|| (BSD_VERSION(options[2]) != BSD_CURRENT_VERSION)
+-	|| (BSD_NBITS(options[2]) != db->maxbits)
+-	|| (decomp && db->lens == NULL))
+-      {
+-	return 0;
+-      }
+-
+-    if (decomp)
+-      {
+-	indx = LAST;
+-	do
+-	  {
+-	    db->lens[indx] = 1;
+-	  }
+-	while (indx-- > 0);
+-      }
+-
+-    indx = db->hsize;
+-    while (indx-- != 0)
+-      {
+-	db->dict[indx].codem1 = BADCODEM1;
+-	db->dict[indx].cptr   = 0;
+-      }
+-
+-    db->unit = unit;
+-    db->mru  = 0;
+-#ifndef DEBUG
+-    if (debug)
+-#endif
+-      db->debug = 1;
+-
+-    bsd_reset(db);
+-
+-    return 1;
+-  }
+-
+-static int bsd_comp_init (void *state, unsigned char *options,
+-			  int opt_len, int unit, int opthdr, int debug)
+-  {
+-    return bsd_init (state, options, opt_len, unit, debug, 0);
+-  }
+-
+-static int bsd_decomp_init (void *state, unsigned char *options,
+-			    int opt_len, int unit, int opthdr, int mru,
+-			    int debug)
+-  {
+-    return bsd_init (state, options, opt_len, unit, debug, 1);
+-  }
+-
+-/*
+- * Obtain pointers to the various structures in the compression tables
+- */
+-
+-#define dict_ptrx(p,idx) &(p->dict[idx])
+-#define lens_ptrx(p,idx) &(p->lens[idx])
+-
+-#ifdef DEBUG
+-static unsigned short *lens_ptr(struct bsd_db *db, int idx)
+-  {
+-    if ((unsigned int) idx > (unsigned int) db->maxmaxcode)
+-      {
+-	printk ("<9>ppp: lens_ptr(%d) > max\n", idx);
+-	idx = 0;
+-      }
+-    return lens_ptrx (db, idx);
+-  }
+-
+-static struct bsd_dict *dict_ptr(struct bsd_db *db, int idx)
+-  {
+-    if ((unsigned int) idx >= (unsigned int) db->hsize)
+-      {
+-	printk ("<9>ppp: dict_ptr(%d) > max\n", idx);
+-	idx = 0;
+-      }
+-    return dict_ptrx (db, idx);
+-  }
+-
+-#else
+-#define lens_ptr(db,idx) lens_ptrx(db,idx)
+-#define dict_ptr(db,idx) dict_ptrx(db,idx)
+-#endif
+-
+-/*
+- * compress a packet
+- *
+- *	The result of this function is the size of the compressed
+- *	packet. A zero is returned if the packet was not compressed
+- *	for some reason, such as the size being larger than uncompressed.
+- *
+- *	One change from the BSD compress command is that when the
+- *	code size expands, we do not output a bunch of padding.
+- */
+-
+-static int bsd_compress (void *state, unsigned char *rptr, unsigned char *obuf,
+-			 int isize, int osize)
+-  {
+-    struct bsd_db *db;
+-    int hshift;
+-    unsigned int max_ent;
+-    unsigned int n_bits;
+-    unsigned int bitno;
+-    unsigned long accm;
+-    int ent;
+-    unsigned long fcode;
+-    struct bsd_dict *dictp;
+-    unsigned char c;
+-    int hval;
+-    int disp;
+-    int ilen;
+-    int mxcode;
+-    unsigned char *wptr;
+-    int olen;
+-
+-#define PUTBYTE(v)			\
+-  {					\
+-    ++olen;				\
+-    if (wptr)				\
+-      {					\
+-	*wptr++ = (unsigned char) (v);	\
+-	if (olen >= osize)		\
+-	  {				\
+-	    wptr = NULL;		\
+-	  }				\
+-      }					\
+-  }
+-
+-#define OUTPUT(ent)			\
+-  {					\
+-    bitno -= n_bits;			\
+-    accm |= ((ent) << bitno);		\
+-    do					\
+-      {					\
+-	PUTBYTE(accm >> 24);		\
+-	accm <<= 8;			\
+-	bitno += 8;			\
+-      }					\
+-    while (bitno <= 24);		\
+-  }
+-
+-  /*
+-   * If the protocol is not in the range we're interested in,
+-   * just return without compressing the packet.  If it is,
+-   * the protocol becomes the first byte to compress.
+-   */
+-
+-    ent = PPP_PROTOCOL(rptr);
+-    if (ent < 0x21 || ent > 0xf9)
+-      {
+-	return 0;
+-      }
+-
+-    db      = (struct bsd_db *) state;
+-    hshift  = db->hshift;
+-    max_ent = db->max_ent;
+-    n_bits  = db->n_bits;
+-    bitno   = 32;
+-    accm    = 0;
+-    mxcode  = MAXCODE (n_bits);
+-
+-    /* Initialize the output pointers */
+-    wptr  = obuf;
+-    olen  = PPP_HDRLEN + BSD_OVHD;
+-
+-    if (osize > isize)
+-      {
+-	osize = isize;
+-      }
+-
+-    /* This is the PPP header information */
+-    if (wptr)
+-      {
+-	*wptr++ = PPP_ADDRESS(rptr);
+-	*wptr++ = PPP_CONTROL(rptr);
+-	*wptr++ = 0;
+-	*wptr++ = PPP_COMP;
+-	*wptr++ = db->seqno >> 8;
+-	*wptr++ = db->seqno;
+-      }
+-
+-    /* Skip the input header */
+-    rptr  += PPP_HDRLEN;
+-    isize -= PPP_HDRLEN;
+-    ilen   = ++isize;	/* Low byte of protocol is counted as input */
+-
+-    while (--ilen > 0)
+-      {
+-	c     = *rptr++;
+-	fcode = BSD_KEY  (ent, c);
+-	hval  = BSD_HASH (ent, c, hshift);
+-	dictp = dict_ptr (db, hval);
+-
+-	/* Validate and then check the entry. */
+-	if (dictp->codem1 >= max_ent)
+-	  {
+-	    goto nomatch;
+-	  }
+-
+-	if (dictp->f.fcode == fcode)
+-	  {
+-	    ent = dictp->codem1 + 1;
+-	    continue;	/* found (prefix,suffix) */
+-	  }
+-
+-	/* continue probing until a match or invalid entry */
+-	disp = (hval == 0) ? 1 : hval;
+-
+-	do
+-	  {
+-	    hval += disp;
+-	    if (hval >= db->hsize)
+-	      {
+-		hval -= db->hsize;
+-	      }
+-	    dictp = dict_ptr (db, hval);
+-	    if (dictp->codem1 >= max_ent)
+-	      {
+-		goto nomatch;
+-	      }
+-	  }
+-	while (dictp->f.fcode != fcode);
+-
+-	ent = dictp->codem1 + 1;	/* finally found (prefix,suffix) */
+-	continue;
+-
+-nomatch:
+-	OUTPUT(ent);		/* output the prefix */
+-
+-	/* code -> hashtable */
+-	if (max_ent < db->maxmaxcode)
+-	  {
+-	    struct bsd_dict *dictp2;
+-	    struct bsd_dict *dictp3;
+-	    int    indx;
+-
+-	    /* expand code size if needed */
+-	    if (max_ent >= mxcode)
+-	      {
+-		db->n_bits = ++n_bits;
+-		mxcode     = MAXCODE (n_bits);
+-	      }
+-
+-	    /* Invalidate old hash table entry using
+-	     * this code, and then take it over.
+-	     */
+-
+-	    dictp2 = dict_ptr (db, max_ent + 1);
+-	    indx   = dictp2->cptr;
+-	    dictp3 = dict_ptr (db, indx);
+-
+-	    if (dictp3->codem1 == max_ent)
+-	      {
+-		dictp3->codem1 = BADCODEM1;
+-	      }
+-
+-	    dictp2->cptr   = hval;
+-	    dictp->codem1  = max_ent;
+-	    dictp->f.fcode = fcode;
+-	    db->max_ent    = ++max_ent;
+-
+-	    if (db->lens)
+-	      {
+-		unsigned short *len1 = lens_ptr (db, max_ent);
+-		unsigned short *len2 = lens_ptr (db, ent);
+-		*len1 = *len2 + 1;
+-	      }
+-	  }
+-	ent = c;
+-      }
+-
+-    OUTPUT(ent);		/* output the last code */
+-
+-    db->bytes_out    += olen - PPP_HDRLEN - BSD_OVHD;
+-    db->uncomp_bytes += isize;
+-    db->in_count     += isize;
+-    ++db->uncomp_count;
+-    ++db->seqno;
+-
+-    if (bitno < 32)
+-      {
+-	++db->bytes_out; /* must be set before calling bsd_check */
+-      }
+-
+-    /*
+-     * Generate the clear command if needed
+-     */
+-
+-    if (bsd_check(db))
+-      {
+-	OUTPUT (CLEAR);
+-      }
+-
+-    /*
+-     * Pad dribble bits of last code with ones.
+-     * Do not emit a completely useless byte of ones.
+-     */
+-
+-    if (bitno != 32)
+-      {
+-	PUTBYTE((accm | (0xff << (bitno-8))) >> 24);
+-      }
+-
+-    /*
+-     * Increase code size if we would have without the packet
+-     * boundary because the decompressor will do so.
+-     */
+-
+-    if (max_ent >= mxcode && max_ent < db->maxmaxcode)
+-      {
+-	db->n_bits++;
+-      }
+-
+-    /* If output length is too large then this is an incomplete frame. */
+-    if (wptr == NULL)
+-      {
+-	++db->incomp_count;
+-	db->incomp_bytes += isize;
+-	olen              = 0;
+-      }
+-    else /* Count the number of compressed frames */
+-      {
+-	++db->comp_count;
+-	db->comp_bytes += olen;
+-      }
+-
+-    /* Return the resulting output length */
+-    return olen;
+-#undef OUTPUT
+-#undef PUTBYTE
+-  }
+-
+-/*
+- * Update the "BSD Compress" dictionary on the receiver for
+- * incompressible data by pretending to compress the incoming data.
+- */
+-
+-static void bsd_incomp (void *state, unsigned char *ibuf, int icnt)
+-  {
+-    (void) bsd_compress (state, ibuf, (char *) 0, icnt, 0);
+-  }
+-
+-/*
+- * Decompress "BSD Compress".
+- *
+- * Because of patent problems, we return DECOMP_ERROR for errors
+- * found by inspecting the input data and for system problems, but
+- * DECOMP_FATALERROR for any errors which could possibly be said to
+- * be being detected "after" decompression.  For DECOMP_ERROR,
+- * we can issue a CCP reset-request; for DECOMP_FATALERROR, we may be
+- * infringing a patent of Motorola's if we do, so we take CCP down
+- * instead.
+- *
+- * Given that the frame has the correct sequence number and a good FCS,
+- * errors such as invalid codes in the input most likely indicate a
+- * bug, so we return DECOMP_FATALERROR for them in order to turn off
+- * compression, even though they are detected by inspecting the input.
+- */
+-
+-static int bsd_decompress (void *state, unsigned char *ibuf, int isize,
+-			   unsigned char *obuf, int osize)
+-  {
+-    struct bsd_db *db;
+-    unsigned int max_ent;
+-    unsigned long accm;
+-    unsigned int bitno;		/* 1st valid bit in accm */
+-    unsigned int n_bits;
+-    unsigned int tgtbitno;	/* bitno when we have a code */
+-    struct bsd_dict *dictp;
+-    int explen;
+-    int seq;
+-    unsigned int incode;
+-    unsigned int oldcode;
+-    unsigned int finchar;
+-    unsigned char *p;
+-    unsigned char *wptr;
+-    int adrs;
+-    int ctrl;
+-    int ilen;
+-    int codelen;
+-    int extra;
+-
+-    db       = (struct bsd_db *) state;
+-    max_ent  = db->max_ent;
+-    accm     = 0;
+-    bitno    = 32;		/* 1st valid bit in accm */
+-    n_bits   = db->n_bits;
+-    tgtbitno = 32 - n_bits;	/* bitno when we have a code */
+-
+-    /*
+-     * Save the address/control from the PPP header
+-     * and then get the sequence number.
+-     */
+-
+-    adrs  = PPP_ADDRESS (ibuf);
+-    ctrl  = PPP_CONTROL (ibuf);
+-
+-    seq   = (ibuf[4] << 8) + ibuf[5];
+-
+-    ibuf += (PPP_HDRLEN + 2);
+-    ilen  = isize - (PPP_HDRLEN + 2);
+-
+-    /*
+-     * Check the sequence number and give up if it differs from
+-     * the value we're expecting.
+-     */
+-
+-    if (seq != db->seqno)
+-      {
+-	if (db->debug)
+-	  {
+-	    printk("bsd_decomp%d: bad sequence # %d, expected %d\n",
+-		   db->unit, seq, db->seqno - 1);
+-	  }
+-	return DECOMP_ERROR;
+-      }
+-
+-    ++db->seqno;
+-    db->bytes_out += ilen;
+-
+-    /*
+-     * Fill in the ppp header, but not the last byte of the protocol
+-     * (that comes from the decompressed data).
+-     */
+-
+-    wptr    = obuf;
+-    *wptr++ = adrs;
+-    *wptr++ = ctrl;
+-    *wptr++ = 0;
+-
+-    oldcode = CLEAR;
+-    explen  = 3;
+-
+-    /*
+-     * Keep the checkpoint correctly so that incompressible packets
+-     * clear the dictionary at the proper times.
+-     */
+-
+-    for (;;)
+-      {
+-	if (ilen-- <= 0)
+-	  {
+-	    db->in_count += (explen - 3); /* don't count the header */
+-	    break;
+-	  }
+-
+-	/*
+-	 * Accumulate bytes until we have a complete code.
+-	 * Then get the next code, relying on the 32-bit,
+-	 * unsigned accm to mask the result.
+-	 */
+-
+-	bitno -= 8;
+-	accm  |= *ibuf++ << bitno;
+-	if (tgtbitno < bitno)
+-	  {
+-	    continue;
+-	  }
+-
+-	incode = accm >> tgtbitno;
+-	accm <<= n_bits;
+-	bitno += n_bits;
+-
+-	/*
+-	 * The dictionary must only be cleared at the end of a packet.
+-	 */
+-
+-	if (incode == CLEAR)
+-	  {
+-	    if (ilen > 0)
+-	      {
+-		if (db->debug)
+-		  {
+-		    printk("bsd_decomp%d: bad CLEAR\n", db->unit);
+-		  }
+-		return DECOMP_FATALERROR;	/* probably a bug */
+-	      }
+-
+-	    bsd_clear(db);
+-	    break;
+-	  }
+-
+-	if ((incode > max_ent + 2) || (incode > db->maxmaxcode)
+-	    || (incode > max_ent && oldcode == CLEAR))
+-	  {
+-	    if (db->debug)
+-	      {
+-		printk("bsd_decomp%d: bad code 0x%x oldcode=0x%x ",
+-		       db->unit, incode, oldcode);
+-		printk("max_ent=0x%x explen=%d seqno=%d\n",
+-		       max_ent, explen, db->seqno);
+-	      }
+-	    return DECOMP_FATALERROR;	/* probably a bug */
+-	  }
+-
+-	/* Special case for KwKwK string. */
+-	if (incode > max_ent)
+-	  {
+-	    finchar = oldcode;
+-	    extra   = 1;
+-	  }
+-	else
+-	  {
+-	    finchar = incode;
+-	    extra   = 0;
+-	  }
+-
+-	codelen = *(lens_ptr (db, finchar));
+-	explen += codelen + extra;
+-	if (explen > osize)
+-	  {
+-	    if (db->debug)
+-	      {
+-		printk("bsd_decomp%d: ran out of mru\n", db->unit);
+-#ifdef DEBUG
+-		printk("  len=%d, finchar=0x%x, codelen=%d, explen=%d\n",
+-		       ilen, finchar, codelen, explen);
+-#endif
+-	      }
+-	    return DECOMP_FATALERROR;
+-	  }
+-
+-	/*
+-	 * Decode this code and install it in the decompressed buffer.
+-	 */
+-
+-	wptr += codelen;
+-	p     = wptr;
+-	while (finchar > LAST)
+-	  {
+-	    struct bsd_dict *dictp2 = dict_ptr (db, finchar);
+-
+-	    dictp = dict_ptr (db, dictp2->cptr);
+-#ifdef DEBUG
+-	    if (--codelen <= 0 || dictp->codem1 != finchar-1)
+-	      {
+-		if (codelen <= 0)
+-		  {
+-		    printk("bsd_decomp%d: fell off end of chain ", db->unit);
+-		    printk("0x%x at 0x%x by 0x%x, max_ent=0x%x\n",
+-			   incode, finchar, dictp2->cptr, max_ent);
+-		  }
+-		else
+-		  {
+-		    if (dictp->codem1 != finchar-1)
+-		      {
+-			printk("bsd_decomp%d: bad code chain 0x%x "
+-			       "finchar=0x%x ",
+-			       db->unit, incode, finchar);
+-
+-			printk("oldcode=0x%x cptr=0x%x codem1=0x%x\n",
+-			       oldcode, dictp2->cptr, dictp->codem1);
+-		      }
+-		  }
+-		return DECOMP_FATALERROR;
+-	      }
+-#endif
+-	    *--p    = dictp->f.hs.suffix;
+-	    finchar = dictp->f.hs.prefix;
+-	  }
+-	*--p = finchar;
+-
+-#ifdef DEBUG
+-	if (--codelen != 0)
+-	  {
+-	    printk("bsd_decomp%d: short by %d after code 0x%x, max_ent=0x%x\n",
+-		   db->unit, codelen, incode, max_ent);
+-	  }
+-#endif
+-
+-	if (extra)		/* the KwKwK case again */
+-	  {
+-	    *wptr++ = finchar;
+-	  }
+-
+-	/*
+-	 * If not first code in a packet, and
+-	 * if not out of code space, then allocate a new code.
+-	 *
+-	 * Keep the hash table correct so it can be used
+-	 * with uncompressed packets.
+-	 */
+-
+-	if (oldcode != CLEAR && max_ent < db->maxmaxcode)
+-	  {
+-	    struct bsd_dict *dictp2, *dictp3;
+-	    unsigned short  *lens1,  *lens2;
+-	    unsigned long fcode;
+-	    int hval, disp, indx;
+-
+-	    fcode = BSD_KEY(oldcode,finchar);
+-	    hval  = BSD_HASH(oldcode,finchar,db->hshift);
+-	    dictp = dict_ptr (db, hval);
+-
+-	    /* look for a free hash table entry */
+-	    if (dictp->codem1 < max_ent)
+-	      {
+-		disp = (hval == 0) ? 1 : hval;
+-		do
+-		  {
+-		    hval += disp;
+-		    if (hval >= db->hsize)
+-		      {
+-			hval -= db->hsize;
+-		      }
+-		    dictp = dict_ptr (db, hval);
+-		  }
+-		while (dictp->codem1 < max_ent);
+-	      }
+-
+-	    /*
+-	     * Invalidate previous hash table entry
+-	     * assigned this code, and then take it over
+-	     */
+-
+-	    dictp2 = dict_ptr (db, max_ent + 1);
+-	    indx   = dictp2->cptr;
+-	    dictp3 = dict_ptr (db, indx);
+-
+-	    if (dictp3->codem1 == max_ent)
+-	      {
+-		dictp3->codem1 = BADCODEM1;
+-	      }
+-
+-	    dictp2->cptr   = hval;
+-	    dictp->codem1  = max_ent;
+-	    dictp->f.fcode = fcode;
+-	    db->max_ent    = ++max_ent;
+-
+-	    /* Update the length of this string. */
+-	    lens1  = lens_ptr (db, max_ent);
+-	    lens2  = lens_ptr (db, oldcode);
+-	    *lens1 = *lens2 + 1;
+-
+-	    /* Expand code size if needed. */
+-	    if (max_ent >= MAXCODE(n_bits) && max_ent < db->maxmaxcode)
+-	      {
+-		db->n_bits = ++n_bits;
+-		tgtbitno   = 32-n_bits;
+-	      }
+-	  }
+-	oldcode = incode;
+-      }
+-
+-    ++db->comp_count;
+-    ++db->uncomp_count;
+-    db->comp_bytes   += isize - BSD_OVHD - PPP_HDRLEN;
+-    db->uncomp_bytes += explen;
+-
+-    if (bsd_check(db))
+-      {
+-	if (db->debug)
+-	  {
+-	    printk("bsd_decomp%d: peer should have cleared dictionary on %d\n",
+-		   db->unit, db->seqno - 1);
+-	  }
+-      }
+-    return explen;
+-  }
+-
+-/*************************************************************
+- * Table of addresses for the BSD compression module
+- *************************************************************/
+-
+-static struct compressor ppp_bsd_compress = {
+-	.compress_proto =	CI_BSD_COMPRESS,
+-	.comp_alloc =		bsd_comp_alloc,
+-	.comp_free =		bsd_free,
+-	.comp_init =		bsd_comp_init,
+-	.comp_reset =		bsd_reset,
+-	.compress =		bsd_compress,
+-	.comp_stat =		bsd_comp_stats,
+-	.decomp_alloc =		bsd_decomp_alloc,
+-	.decomp_free =		bsd_free,
+-	.decomp_init =		bsd_decomp_init,
+-	.decomp_reset =		bsd_reset,
+-	.decompress =		bsd_decompress,
+-	.incomp =		bsd_incomp,
+-	.decomp_stat =		bsd_comp_stats,
+-	.owner =		THIS_MODULE
+-};
+-
+-/*************************************************************
+- * Module support routines
+- *************************************************************/
+-
+-static int __init bsdcomp_init(void)
+-{
+-	int answer = ppp_register_compressor(&ppp_bsd_compress);
+-	if (answer == 0)
+-		printk(KERN_INFO "PPP BSD Compression module registered\n");
+-	return answer;
+-}
+-
+-static void __exit bsdcomp_cleanup(void)
+-{
+-	ppp_unregister_compressor(&ppp_bsd_compress);
+-}
+-
+-module_init(bsdcomp_init);
+-module_exit(bsdcomp_cleanup);
+-MODULE_DESCRIPTION("PPP BSD-Compress compression module");
+-MODULE_LICENSE("Dual BSD/GPL");
+-MODULE_ALIAS("ppp-compress-" __stringify(CI_BSD_COMPRESS));
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bd5a7630f297..040f7f216037 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -2668,7 +2668,7 @@ ppp_decompress_frame(struct ppp *ppp, struct sk_buff *skb)
+ 		skb_pull(skb, 2);	/* pull off the A/C bytes */
+ 
+ 		/* Don't call __ppp_decompress_proto() here, but instead rely on
+-		 * corresponding algo (mppe/bsd/deflate) to decompress it.
++		 * corresponding algo (mppe/deflate) to decompress it.
+ 		 */
+ 	} else {
+ 		/* Uncompressed frame - pass to decompressor so it
+diff --git a/include/linux/ppp-comp.h b/include/linux/ppp-comp.h
+index fb847e47f148..e63b3fa80d86 100644
+--- a/include/linux/ppp-comp.h
++++ b/include/linux/ppp-comp.h
+@@ -17,9 +17,6 @@ struct module;
+  * various compression methods.
+  */
+ 
+-#ifndef DO_BSD_COMPRESS
+-#define DO_BSD_COMPRESS	1	/* by default, include BSD-Compress */
+-#endif
+ #ifndef DO_DEFLATE
+ #define DO_DEFLATE	1	/* by default, include Deflate */
+ #endif
+diff --git a/tools/testing/selftests/net/ppp/config b/tools/testing/selftests/net/ppp/config
+index 843545df8f03..b90b5e90d62c 100644
+--- a/tools/testing/selftests/net/ppp/config
++++ b/tools/testing/selftests/net/ppp/config
+@@ -3,7 +3,6 @@ CONFIG_L2TP=m
+ CONFIG_PACKET=y
+ CONFIG_PPP=m
+ CONFIG_PPP_ASYNC=m
+-CONFIG_PPP_BSDCOMP=m
+ CONFIG_PPP_DEFLATE=m
+ CONFIG_PPPOE=m
+ CONFIG_PPPOE_HASH_BITS_4=y
 -- 
-2.34.1
+2.53.0
 
