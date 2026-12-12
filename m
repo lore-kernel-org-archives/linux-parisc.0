@@ -1,110 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072087;
-	b=ZeWnUd2vI5yrP7CxuWmf/7t3xt8YuFvKtUkrvuyQV8Yu0KO8GkdZdbMgpJS14APjL8D7
-	 IZnqyZlDtaeSaeTvW+kniP1qjmuoT1ABAdnHzpRrbrwoFtuLoBV5JIMkw7GYpsXBjGcsA
-	 587OJ8pOAHwGMjQ5PRP5ZeaS/HjbB7n/iMYZJcUns67NGU5suOETCjMKO5UEGnvrIkzVT
-	 xJ3gc+vOXwsPWexMbzTMgUhEe54Jh+lq7JBOzB45QAzEmJasOGl6qJWurVLab0Jcwj4MY
-	 gYkarefwcJbtWaDvqWVvh8uNtKD3MqfoTVXGgaMJE8yszOE10xBBkSDBuHQ6qTB9qXg==
+	t=1797085043;
+	b=M2vmW/S2bQASRSUBqQMqJCV53idqnL4ZZCPmRF+KFyCmqZ2BRIl8RjwekIfT//Cel767
+	 mNwDgKrWjm0dO3Cu7b1uwZdlLjbQfaSbFfKTyaSDxFfW01J+uCgaMcpB3dsqHAeyJf/tQ
+	 6d9qRnrO3tKiYL8FbR3/I8SmeHTnv2SI5LNUubm2PvSsZ21kRq2I2sYm/XXBJcwaw8wdr
+	 m33IpTT23dcxgsARJixwhq3pUBeC6wvWkkvi1sTAlvAgOnqbp31obq9Rfmv6YQG01nm5N
+	 z/cTBhPr5+EyJQwcN4y4qMhuvThwftiMSzzNpQG1YRPfillFOg4pUQ0WNEUgJZpmL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072087;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-	b=rYwyO3d8Uz0a9nBu3NpdlKsGW9P6ot7H8k8DzU4u/q1/dV6mSDYC/5ZH1/DQuwRc3d9X
-	 2WimFGUNpIjE4gioijPpGfSZBozW6VMmP+jYxw0+m8HHQDeZ26+p/L+AlR0vL9nv80eUv
-	 JO5GQZKXm8DGDRCT6ZqQca3W/GPWNmp3XbvU1Yma/XmX3QJwFr81fRXVredN5F1yHgnCB
-	 rDXEXsa1CobC5Rr9W0ZjrAels86A2R7Vk7DxWB4I0cMEQQ8IvgnuqFkHeK3rBhVxSk9Mj
-	 nyq9FvWS3GPVDK5FJTmzphVmGvEjaZyaYv6+yg+tD+BbaLjD8i4OxCiAM+EA0n27RRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085043;
+	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Rspamd-Pre-Result;
+	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
+	b=M7LHbl7J9a/DiGtEBw4yJcM7TWGJLByq0QGJBR9sg1CF0UYhzh2rc7WL5qGvWXuP6m+E
+	 a4yds0gU7eWMvgqIhavui5GCsl9XoL/KsaV01kmAzRqxokIsnxxrIRDyhTVmGi0Pt2JF7
+	 ePIduVUnqudbDDWlJCVUDKUKavkc/3DFrLUl9UNMGQOS41WmjT9h609NXkRLPzPluKM+E
+	 vP1IDMll909QKFlttA3rSGOHDQK3spMtlbpXLZ48tSAd0cMNXRWZu5fY14UnutdgTja+k
+	 B6vKPLD1sjgvEe2E/xz1xCBZgWZUtKzj0EyOTVsiYjoJ0ragdr/mPY84kdrVPj2LcXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF56B606A31A;
-	Sat, 12 Dec 2026 10:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF56B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797072086; x=1828608086;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-  b=T9xyDMfApC5zgLH3RqxBc7/BVL/PzqMpM+fyLPfu9P6muVDIqXL9MN1y
-   tjzHIBZ8wgEXqoDcZZnZG4PT0FM4+h6ldQ56Hl8y1ykdmTx9DJ41dtZXv
-   sjTq7D0rPMVVGnQwqEaTcFwhXatUnsAXIfST3S4MLJePwBknGr4ZrvHbr
-   usbSgjQ/zh/+BSDdXBqnCri/WIBHuQhDs/ygG1XWIIX8oJh9POxlAZVWn
-   zHqF2V3yAGbdFxr5aNjBVacu9QS5YYe9e5aMw8VxxQI3s9n7rJPyh2Asi
-   eSggbheXuZYZBlqo3l0wCsZFRSJLu4wTfGCRdVgUd5YIV4PzWUJ0RpjmS
-   g==;
-X-CSE-ConnectionGUID: vOXh5j9cQhOmAsm1k3D0EQ==
-X-CSE-MsgGUID: eZWHmf2dRg2MGXzDFAITcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6100930"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6100930"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:24 -0800
-X-CSE-ConnectionGUID: 8Pvq2yxmRbyZiI3nrmpmag==
-X-CSE-MsgGUID: gBvwwCPOTs6rMhVmJOJOog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="18054595"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:16 -0800
-Date: Sat, 12 Dec 2026 12:41:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60371606A31A;
+	Sat, 12 Dec 2026 14:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60371606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
+	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
+	none
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
+	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NQ0uJmFXHWulRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
+Date: Sat, 12 Dec 2026 15:17:05 +0100
+Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
 To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
+Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
+ <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
+ Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
+	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
+ <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
+ <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
+ =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
+ <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
+ Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
+ <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
+ <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax0kyTI7xO0DvpnX@ashevche-desk.local>
+	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
+ <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
+ <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
+	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
+ Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
+ <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
+ <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
+ <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -113,23 +96,34 @@ List-Subscribe: <mailto:linux-parisc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
+X-Spam-Score: -4.00
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[];
+	TAGGED_RCPT(0.00)[]
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 39BBA1F793
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
 
-On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
+On Sat, 12 Dec 2026 11:02:05 +0100,
+Ethan Nelson-Moore wrote:
+> 
 > The gameport is an ISA-era analog controller/joystick port which last
 > appeared on sound cards in the early 2000s. Its analog nature causes
 > issues with accuracy and calibration which were bothersome even in its
 > heyday, and it is unlikely that many people are choosing to use it over
 > a modern controller. Furthermore, gameport to USB adapters are
 > available which do not require specialized drivers.
-
-Okay, let's be straight: we kill one more device for retro-computing.
-
+> 
 > Numerous sound drivers contain gameport support code, and the kernel
 > also contains input drivers for many gameport joysticks. There are also
 > a few standalone gameport drivers that are not coupled to a sound
@@ -140,12 +134,26 @@ Okay, let's be straight: we kill one more device for retro-computing.
 > removing all gameport drivers, documentation, and support code from the
 > kernel.
 
-I'm not fan of this series, TBH, but I'm not one who has a burden on
-maintaining this and more important to be responsible for the above mentioned
-(and not only) users to make their lives miserable.
+I'm not much against such a removal, but the motivation here sounds a
+bit doubtful.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Haven those stuff been ever so maintenance burden?
+I didn't know, at least for the sound drivers side, they were trivial
+and haven't been touched over years.
+
+Then, the only reason to drop is that those hardware are obsolete?
+But a bunch of PCI drivers are included in this series, and many of
+them are still known to be actively used by users.  That can't be
+justified blindly as obsolete.
+
+Again, I'm not against removal, but I'd like to know whether the
+action can be seen as significant benefit without regression.
+
+Last but not least, it's really late in the game for 7.5.  Such a
+change would be better done earlier.
 
 
+
+thanks,
+
+Takashi
