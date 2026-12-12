@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069902;
-	b=j4COf1QyZOKfgG/Sufx5pQl/uPXvFMOhVfUvEvlBuGhNJzs7eiyf9C5DeJag1isUG2hI
-	 5LjAKyHuw9lvTUp+IlbpWyUoqLMapmMwoQJ9aeh9MO6KGB6flXfqVenTZyrvp7GXvajya
-	 ShWrKW6TZ699U2tQMTyo34AFiaunD7RbdOAxRYFFChZvmQ+qkDtoc5krApj0FgmPBdUij
-	 2WdOfrKK4QJiRbVzjY0YmpFJV2aJI+KNdbMr1whljGhD+bM+DmhuG5dWHlU0LHQ99QAcR
-	 BqIwG/vrTawOCv56O7k3T9zmtqfQQ3GqXDYZu83QTHObEGjMyBknFyICvXqLpSh5EBw==
+	t=1797069909;
+	b=BCt0p7qmcmHpeUPqVDyoM5cXjNCTOBrPJVo3VyEjHBSjAEvuez5LkyPX+3ErKY+8nIH4
+	 vFJ+RA5RX+JwjRSxJAE6ce9afkSLP5neTLx+rxol8DuAHjNQChLH9biTgWl1hl/IVQag0
+	 WQ3qhtgMEskcyAXDk54mvSLX6os7/8K3MUsAt8U+jVbpXaolti1d88Yq4beNcYSx15Cro
+	 X61Oa5xPxdEvGzkJ15ZrwarHN4BXq4UUbMsUnLFdYEE39Jr0Dm66C2/gCZjt/Sk3KrVKk
+	 RPqsJgPdNgFwi/Xdp6AN4/5fdtvEuerGCdo6ltU3/ypUgvCjYG1l4lwZLcn6Pdkqjtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069909;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J+jxrmeNpyHlfGm9hbjRMpBTP4GfXP4e4YUQ/Bg2N70=;
-	b=YOpuVzujt029cs332z5P4LGRTxyfm/9fsCjjDOKYdLWkgCeQDqiGPw0Z88gVbxxPwRF+
-	 B3mQu1t6mevQjOUgMwiTyryX4nx4+W1mhZmYWK0ntwtrr35vrM2NUnNzrIa96Jpc1eryG
-	 8BLNXRC5rVbkuY+/6y3Y9WZiCe9fpICGnBMAG/1oT83y2Ej+aJplsfXqK6hHabO2wc263
-	 +x1e+mGPWvZtWQKKUTXP5zVUJle0rD7rFIVbbdUrwnBLhT35bZZqV7ENsuZJeerAR+EoH
-	 xV8ySOcCr/utTGK/7DZUDvHJfeMDsD9LHExT49odFfeNrVfWqKsGZVWtqfUHMPqZYBA==
+	bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
+	b=sfb40pDGY87eE7BFAFhz4L8iIflzlfuYI5AyVdIcq8cB3qAsn7Dx6o7mjsQf2nS3vQT+
+	 M5YXJ6DiWCwfAeFMnh3+KZb2AqZ4Ly5jzW2hA3B6vR0jEhbReHZnPJ/ZQtZzbHdZHaVvw
+	 GqO41RPNRaa94eLh35G01UcQNSW/06z8NkV+vKz9LniR8q0CCH47Gr6Avjgfs8pc7/Ofj
+	 076Zb+k7p6P6f8uoCx9v49bDCcJ+IhBzZiFNuJNQ3DVw4dpmR5N7/UU+gRbP4z/mGDPhq
+	 VdGS5i3UP9CYZoECzbM/GniUvqkHZqAYlUXodOYE2O1w6QFN5qk4Y+kZVWqOjAaCvlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bT/iR4rg";
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZQZFQuX;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDAE606A329
-	for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 10:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDAE606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3B5606A32C
+	for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 10:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3B5606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT/iR4rg
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so615716eec.0
-        for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 02:05:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZQZFQuX
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-1b5e3f5d364so267976c88.0
+        for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 02:05:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069902; x=1797674702; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069909; x=1797674709; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J+jxrmeNpyHlfGm9hbjRMpBTP4GfXP4e4YUQ/Bg2N70=;
-        b=bT/iR4rgJWIA+lk7n7VrqJFnyhdHDAwlFJC6BwFBcPHi7K9IeBvJKpw05M+BMGpYMW
-         oSq/I48ZXmKcbvcSCJ6tkIOeokKQeZzCozObdiWifZXxmZgaDwy9RzeSQdkqsel+lhMr
-         UyKKS9zq3/yXUR1jN1x3++Y7Ob7mu5QBptJ5PH81tYxN4ht2uE8gb67DNhsZqsT3WQvQ
-         aiJIgoorxOQd7z6Jt23v//XhKcl8pnoow0C0m/cxW7dezos8//yjtCMI/1tmeyyharCJ
-         QjWyp563p9SJDzmqkZMgSrIdJwYK96nyI5LPraWfDxFtPjomh2w6mfRtNlAfsEMBUwUO
-         +1Tg==
+        bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
+        b=xZQZFQuXuw0rkl+FbtBhNxay00cRcyKMwPKj9eqwDfDP4GLGv7bR7R7xJN5xtU86GB
+         bFLxa0b1PGu3oK9VdCPYgDcYkxnYbh1iYRT3teEJG8l5AwX8qkSdvjHCflG1C4Uye4du
+         mZJPrTmhkSbK9WrZ7SAQgdgvuag8ngJ32sQhFwZgBTy7O4AQ39wX3Q1vuQSkHOG6XMvt
+         0PiC1iibDFfsdjmp/6Aquvwy3JynRVw10hAU06C+6MTcC2G58tnK41xYWAEWUwmQRBPt
+         CY9FqvgNYetBO6aCxOswcLnwxEGIDH4cakEXsLMiKuvQPHyvGpSH1d0SiVjpIlOiI8Iq
+         iHzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069902; x=1797674702;
+        d=1e100.net; s=20260707; t=1797069909; x=1797674709;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J+jxrmeNpyHlfGm9hbjRMpBTP4GfXP4e4YUQ/Bg2N70=;
-        b=gde293h+nmkbZqfUGwFvYrlxdrRvPotu2Qsdgb+12OiEhmMsZ3DXtNmG0yVIxZF5my
-         N/FUvQZrPqJL1FOX05uPULwovbK/sRYg7m69Hy2czErDxteKCiFcsBBQ9iUf2n8nI8gj
-         E4Ow9qypfHNUQ+lgQy9wfNvK6FTAM8cyXp7ilIdd88PZfDyICSpmmWe56OVhjGuaieon
-         iFB7Tkagyk2mxkPh1VnvR1rCHQk/El+TzVAFg5xJdJfcftah6t1D+RUyFbUSdU6CRk1f
-         MWw36aed1oUKM+c/Bf0tJdWW/1YNiUMWR3frVv/73IJH7tONYspOF1w8yf2Snmcqx6m2
-         G10g==
-X-Forwarded-Encrypted: i=1; AL+hErF7r6qegUKgo8/yngjfAydJ6uXFJdUXkeR47vOEVkwdlpEnhLi4Ou+bw9Kn1V9Dve4ieLA4BmJbvscj8CI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ohH8Fyi8b8qDZik33cvMeM7W3SD/Ny53tpM5YCzj/XjakFIo0
-	gtIJ8oDulBpOis/fjzlL8+64EwetgNXuoCIXmbsglHfggF1SnCxaqSNo
-X-Gm-Gg: AZFdTZeYWMu+5Uapvbh14cJ03HC19vnFzu6k8BWuEr/7Nb+zKexctkTYupi38Tp5jQv
-	aXhEZB/mRHWTBsiSiArLe7FVprP1elzGh9PzsnaQGZkGSbGIt9goSmK8X+B9V4N5QFNSlogPq6O
-	OT8WQ6BwoBHd7ircU8lWBXY+j7ZLua6HPE3oEXfV7SzGS34zt3u0QhVDPHRVZHsU5Ac5y6oqq9m
-	qFK7lY6DIwmKuYHOjYj/l7HCx9IVngGXJXR4emglUKfGLiRHoEoj5aIEiTh1mArABstraQ7yYFI
-	Dn/EN7cHTXpydm6Zu8v7wQijRvyd0sIQwx5oqd7yKREGqtV8c2vdRDRIkxM2kgoxhYtwY732ih7
-	Tx0ki0lYWidWQ8W8BJtD9zDCNY9FT0bhGivdFDXo0LNDsHp2fXHSTUeAwB7ctaNu6ufk1l8Ms1g
-	thNu9QPfSCIe2ovukSaBjXOCrAe3KEzupxk6vitsdlP0u5mItFw0kEXbIBUPhqOpYaLDjXoaZPd
-	3Q7NMqSFLH1SW3Hwx/0ufAwrILgKreRQHwPYQufR+1t/9uHHhtIY0H4Air+MrQj6zLfarG/36Aq
-	bXnew0N5UnFdhy9ZcBF8scSRYzP/uGzK+gwVAkSfpSYn/aKWhVZnrXyr8Qd1081x1ZsXfClSGsn
-	vTznCfOHV/55uUNzV9szDbAMa/1ZA4Paa4LlRHlH6fskAzttG4w38Ohehl2ggkJCkNHQUxsRaN3
-	SWV3gJTspESTYAC1QFSHS2
-X-Received: by 2002:a05:701b:424c:20b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b62538f03fmr313242c88.36.1797069901511;
-        Sat, 12 Dec 2026 02:05:01 -0800 (PST)
+        bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
+        b=LOFmDfDfKzyfd8va59tvi7LARAtAN+iCbThNSUM5JJOmkyZlTV+Vlm7Uaw58N8YasK
+         A8VR6cMcBNk43rHA2eAyb5yBPDR5K2Ej39ftpKSG0zQvlobKQNF8BmdEmChlEReURFx0
+         A0H82aht+y3cKRvaXuDipIbuPh4QHwKmnAhdaY2ugW11un4IAwfHc5Xb8lRwrnFqnaZz
+         aiyi0Y22XawdN7im3ztphyFp4CFaWnf19vbQTDJ5/bNt9zzIXeYMTIqPRa2P6Uraeb/K
+         5NE8DJcnxG/GQaPdfBAQ9xu6RJJE/m4wYAt6uvz9Cpr1gfPcEI0rFdGKvI7ICpx43weM
+         j8Cw==
+X-Forwarded-Encrypted: i=1; AL+hErEmE5c1gDSObhDD73SerSjYr1kGv69G4c7uK6nRH9hsTxDSpXflDMMIsal1DWuORc7flMg2rjKhKXFqm9E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ATyJ0Wrw8KNSJgDQLp+yL31sxyYLgsFyT0LiQgcqqi/qj+gqY
+	vA73XBJSMIErBFsmLc8F/4SjRNRdEQ8bk0fwwYiYNrE1fxqFpRphpBg8
+X-Gm-Gg: AZFdTZcBevbje+dJ8fHlfGhgNqSWA2ZEy3UxnDAwUmx5DaJtEQBvuptfcsTxL2Czo7Y
+	7eF86SiWgEFqdzDyT6ae8LuWiBxijihCsg4EJ2zk3O6o4BK/L+g/3VMnxLJpZj1paAgQ8rxcLvU
+	R60xJvgLrDpEzT6/t0hUbrVPc0U/dDU2VIy+6i8VYVXCh6eiWYQzQygKeIhbCeNaZu/c41rlCqp
+	GwoUtCvVzFL0AbiOLIMwXEDKysMZcVK6uxpnfpeYYjZuqf7r2atK7i6IsTkKFGv5cagKN2AU4XP
+	Fzy06pCF/jnMq3MAdAkdzAhLRj+oscmeCtCq3nZy9bjJpqMoc52wnXab/RFOkWW6qLVV+cOohQ3
+	1OwGOJn7dwVPp+Tf+/90em9X1mC0otHZ/s2lOErYlWEFPEf7N7Co1vtQ3QRA59UKqDcFeztE/5b
+	Qd97qQA6NwyVSme1ASCgdG0PNJvJimA0m+oTq7EkeYgxYWMfPllun0rShrI9oo3NPHiHDAyhRa/
+	I9PeeVq9vzBjh9xjBktMagFm5ygL0OccgDTJ5lsUwCJDoWMg2IcgF+wMAKraZREcFY1wNJvWZJQ
+	/k+qQHfPNxajjBnM2RsUK9kETt+zY1BjaL8DZqeXKeQVTYl7GqcjUG1IH7M52Yv2MsYpQYHcwEU
+	PTVJuwZxYeS1fPRsEDWXT3z5XR70GSsE1STeLbg/9OhFqBWQlUkLhtTX7f4TbzOLeEPsMatlb02
+	5rNAItX9DwFNm+PmfyZS7fYdK1lCwuPjDqZdWOvEjO
+X-Received: by 2002:a05:7023:c9c7:10b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b62529ea82mr290969c88.16.1797069908648;
+        Sat, 12 Dec 2026 02:05:08 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.04.59
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:05:01 -0800 (PST)
+        Sat, 12 Dec 2026 02:05:08 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 12/30] ALSA: es1688: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:17 -0800
-Message-ID: <20261212100235.42454-13-enelsonmoore@gmail.com>
+Subject: [PATCH 13/30] ALSA: es18xx: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:18 -0800
+Message-ID: <20261212100235.42454-14-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,42 +154,31 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the es1688 sound driver. The meaning of the bit in register 0x40
-is a guess, but very likely to be correct given that it is the only bit
-set.
+it from the es18xx sound driver. The value of the joystick bit in
+register 0x40 is a guess based on the es1688 driver, but very likely to
+be correct given that it is the only bit set in that driver,
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/isa/es1688/es1688_lib.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ sound/isa/es18xx.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/sound/isa/es1688/es1688_lib.c b/sound/isa/es1688/es1688_lib.c
-index 59987dbc9ae9..a63ec0282e20 100644
---- a/sound/isa/es1688/es1688_lib.c
-+++ b/sound/isa/es1688/es1688_lib.c
-@@ -170,9 +170,9 @@ static int snd_es1688_probe(struct snd_es1688 *chip)
- 		snd_es1688_write(chip, 0xb2, 0x00);	/* disable DMA */
+diff --git a/sound/isa/es18xx.c b/sound/isa/es18xx.c
+index 3cadbf7cf238..6a891ac63ec8 100644
+--- a/sound/isa/es18xx.c
++++ b/sound/isa/es18xx.c
+@@ -1458,10 +1458,9 @@ static int snd_es18xx_initialize(struct snd_es18xx *chip,
+ 		snd_es18xx_mixer_write(chip, 0x64, 0x06);
+ 		if (mpu_port > 0 && mpu_port != SNDRV_AUTO_PORT) {
+ 			/* MPU401 share irq with audio
+-			   Joystick enabled
+ 			   FM enabled */
+ 			snd_es18xx_mixer_write(chip, 0x40,
+-					       0x43 | (mpu_port & 0xf0) >> 1);
++					       0x42 | (mpu_port & 0xf0) >> 1);
+ 		}
+ 		snd_es18xx_mixer_write(chip, 0x7f, ((irqmask + 1) << 1) | 0x01);
  	}
- 
--	/* enable joystick, but disable OPL3 */
-+	/* disable joystick and OPL3 */
- 	scoped_guard(spinlock_irqsave, &chip->mixer_lock) {
--		snd_es1688_mixer_write(chip, 0x40, 0x01);
-+		snd_es1688_mixer_write(chip, 0x40, 0x00);
- 	}
- 
- 	return 0;
-@@ -183,8 +183,8 @@ static int snd_es1688_init(struct snd_es1688 * chip, int enable)
- 	static const int irqs[16] = {-1, -1, 0, -1, -1, 1, -1, 2, -1, 0, 3, -1, -1, -1, -1, -1};
- 	int cfg, irq_bits, dma, dma_bits, tmp, tmp1;
- 
--	/* ok.. setup MPU-401 port and joystick and OPL3 */
--	cfg = 0x01;		/* enable joystick, but disable OPL3 */
-+	/* ok.. setup MPU-401 port and OPL3 */
-+	cfg = 0x00;		/* disable joystick and OPL3 */
- 	if (enable && chip->mpu_port >= 0x300 && chip->mpu_irq > 0 && chip->hardware != ES1688_HW_688) {
- 		tmp = (chip->mpu_port & 0x0f0) >> 4;
- 		if (tmp <= 3) {
 -- 
 2.43.0
 
