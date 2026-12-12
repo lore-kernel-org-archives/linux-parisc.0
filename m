@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977331;
-	b=puIJCVMgUIt5SPWa/+rOZyy/mRX7LzjU3FKoS1t4rQrnig/Wg0+qFdug8MlIHA3V8GHa
-	 iV3fJVhOwwbsZkkdpRbV0RSsdXq3Tk0D+R4Bf9mLRKsU5g4sInHKILkvMyYlS9X9pYnHW
-	 GH5QkFPNfIwV2zV6pyaEn6bMYmAWk8W5bpNvb52zKvkRzVKSgrbw5uDLXeBo09KXa4yFT
-	 t46Mg5P6zt24pvRngfbyYcHwV+HpVJVvTl7ZyW9+hiJ907RTAzRuzM2MoY87VCcD61jvi
-	 5DJVbWXeydjbSYK6COYVsoTiEhMfNy3I+H7TF9MMjhOM0ectngKdQKoViAzbO13iyqg==
+	t=1797046919;
+	b=f5lJl9u2UPprvm71A2PGPFs0A22qqW90OP5fo/5z5mHGEm/3Oqz7QV/8AbaV6nRFpCoG
+	 DJnS5k0VvspDkMm2KCCLyMJqpFAJGVfYyr7NMUFjh3xuWk50HzlCgelUkutphplicUEip
+	 OYxDRhblInp89UiJ5LrShbXXqPNfiLuV5X0icbUPbkfK0fjTidq2laa4Hu/ol0qOVmtGd
+	 CucYZkjr09eWMoh59d3P2rBxDVIqgDQR4ojvKHINk4GVbg97JsbHzlQjgrB4Wd6ah6xhk
+	 YZ6GkGVRzwSxF9/OjTEE6trHSFxVFGu8uLxK62JheAbQxUe9OIERiZyEbEyQw512lLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977331;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=;
-	b=DgoSJ80lp00ENxTrUHAcrWHfAr9fzb+OvoDicOURADnbRf+94hnu88XU9OnHAmjnzuu6
-	 Ngt5MIXMVPpEmMRtLeioyC7CPDtFVAWApAJ7VONgQoDY8ZfxjLp8rOUfepNmqYa3eLXSc
-	 v4UiIdMkMxDZOZtTmHcvw4yObg0yrzcOXuA28CSPouaNjaoNk1wW5+6sN5Eb31IZRTTlw
-	 RKGjvEl+mAbigOGhA1MLzpGVwR8q+brpPk9ExgGPGdWtH9E+dfExAdcCHIOmVyOD0TR0i
-	 MGBoLh6LcfxtSBiknGhxkQHRh9b2bfxiyWV8IbX6gtr+VXRNfUhlyzijRuCq3h+YZHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046919;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
+	b=HsblBDWBXC2OAQaTg+n4KGJ0smqzP+PNx0oOK3lKOoJz0Jpd2+3C1mvrZgYGVM8wZw15
+	 +6jpk481xE/M1aDNuHNeM61IeG6h7x/xgztk4hAjwrdJ0gCqrPN52lQxof7YHlsPJDInS
+	 B24glW/Unj03o4V7h74KMh1ULnXeGWI3zpAA7DHtX0VxX6laJyihKCjfFyutFuUZdG5et
+	 p0Zc5MjiMz9XF71dPbgMZ0QHKXhAWtxrhAK0PIZ+NGWorQOocHS4WBGbkV4MWCOif88GV
+	 p6+LVLmgGbcNF+oILBTIZpj1jeSMxCnfhxbMxbk3L2nyW4muaNlG4FKBzcU2CHxzr2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2833606A329;
-	Fri, 11 Dec 2026 08:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2833606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B2E606A31A;
+	Sat, 12 Dec 2026 03:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B2E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id F206E13803E6;
-	Fri, 11 Dec 2026 03:22:04 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 03:22:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796977324; x=
-	1796980924; bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=; b=B
-	k7ASD5Q1pbz/zWpwUl8EzAeduYB8qPYqb/OHGyY4jiBS582wiSlUjUJhF2sAY/Qm
-	6M2rAmdWmRvh+B2+V8PXYre+8OexftOlX1vSuBjwfj9Lq33oaYViptRhID+nj12M
-	vo1HccSshZh4c2le7PQe574GiG2SNlQIcTAWULD+Xt/NEnJKVcDo9gSm6m7o6v5F
-	L9uksLZyCTN1oYhMkP9BA+HQy7XZxJbc1yIwsF0IJ4/hKX2YM6XQVmFl31CjIBVJ
-	zK+XM6AGqY3cLBnAF1oyBPSF3u/BIHDS3bVGVyIc8EojUWjMK1/9kpwMf5aZ7dF9
-	Z4mX085lwcL7sDa5UuxuA==
-X-ME-Sender: <xms:mrIbawXJ8F990Il8GrsxfbxXsuh1LWaT0ReKCJGHzyIPHL42OSQUrg>
-    <xme:mrIba_boSrBqcuZgVcRwU4WnFrdhQmuZ-8X7oUUAKqyEDUhUrhv1KhEzVtwC8G3Us
-    LV5vMA5FemXxB4QOX8YAyrF80nEKidkoplXIVyCfa2XN6ZsFzy2Y01m>
-X-ME-Proxy-Cause: dmFkZTFrS5VG+TRruEgIbA2tTILTHn9EfbZ9VTpYCYFQhKGnb2z/+ra/ZqkGIgYdhBp7LH
-    vDaPsfGOhQ0pf/FYr0VJOWF4IhXbLpK9VF45N9ahij7ekYO4Yw3ckvKkvcPIW4eus5QMT8
-    VIhbcAnPN08uvkLLj5iAhHwaEXgiwDkxS6R5UgCi+NLcNVi05GHSeUnxc1Deuyl9u34a9u
-    RYQLVql7vViwNXE22y/udekFQDG3N1mqqWAuV5SwwvJvq0z3IjHm/rKEn4al8TBUhc/Jjv
-    PuKru3R8biiZoKuQqo3A3h1kquYWIjzUPXDBKtF2fUZuS34evo6fgvm0/mjmrNdyc3s+HP
-    vuhHphKITibevF+9qgCu1k5TTROeCYKtsL85eMjO7kKZ2sK3f0EiywwwatHiY+Y/19mVbS
-    Xkz+NIQN1M9yNYb3YkFlkLVh4o3lOGLAGLJmRqr28okqvQlDGUVUEqzqcV1W0hgKDBpCIk
-    +Z3oD46NQkeFNP7hdvWGbXdhhBRiA1K0XzeLJW+GF6Vn/htmvkVWbddN4D9alHhk9JpKTQ
-    d7aCXBQCL2Au8esZYi13NOsetPcKUcgjId7+zhDSVinkwA0MBahvhZ9rcaWKObFgPHbVy4
-    3cslUjlFdCqb9XLHuaoTOW+COcrllmhw/eXhIFoqI49Qpi+orM3XYZSO7vXQ
-X-ME-Proxy: <xmx:orIba66yJzY2DxxRTffWH4X1SiRTsBbJMvKhwLO4y7ees7_PfprICQ>
-    <xmx:orIba_BYvsxSwtGmRwYkP2I-IOnWAZutkvOcmVQugZqhYREw9H85nQ>
-    <xmx:orIbazyupyXM4c-NTCJG0nenaHA6jfpYjqxkM9k7jeoBHReoyDhmRA>
-    <xmx:orIbazsPCPVdeCex1Y6m3b101dYfimNNUTQyZnkz9Vavzkl_E_xZiQ>
-    <xmx:rLIbaz6sqR7Mzmn1h5ujZK3JeVa1N3BItvtI8zicW3qxKhpVURdDA8Eh>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id C8446F8009C; Fri, 11 Dec 2026 03:21:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9612e0;
+	Sat, 12 Dec 2026 11:41:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-parisc@vger.kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: tulip: fix NULL deref on early open during probe
+Date: Sat, 12 Dec 2026 11:41:41 +0800
+Message-ID: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -83,150 +59,143 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AxgH15-eQlSk
-Date: Fri, 11 Dec 2026 09:21:26 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Qingfang Deng" <qingfang.deng@linux.dev>
-Cc: "Paul Mackerras" <paulus@ozlabs.org>, "Jaco Kroon" <jaco@uls.co.za>,
- "James Carlson" <carlsonj@workingcode.com>,
- =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Guillaume Nault" <gnault@redhat.com>,
- "Julius Bairaktaris" <julius@bairaktaris.de>,
- "Roman Smirnov" <r.smirnov@omp.ru>, "Sergey Shtylyov" <s.shtylyov@omp.ru>,
- "Linux Verification Center" <lvc-project@linuxtesting.org>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
- "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Russell King" <linux@armlinux.org.uk>,
- "Aaro Koskinen" <aaro.koskinen@iki.fi>,
- "Janusz Krzysztofik" <jmkrzyszt@gmail.com>,
- "Tony Lindgren" <tony@atomide.com>, "Andreas Kemnade" <andreas@kemnade.info>,
- "Kevin Hilman" <khilman@baylibre.com>, "Roger Quadros" <rogerq@kernel.org>,
- "Huacai Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Helge Deller" <deller@gmx.de>, "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Michael Ellerman" <mpe@ellerman.id.au>,
- "Nicholas Piggin" <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- "Shrikanth Hegde" <sshegde@linux.ibm.com>,
- "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>,
- "Alexander Gordeev" <agordeev@linux.ibm.com>,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>,
- "Yoshinori Sato" <ysato@users.sourceforge.jp>,
- "Rich Felker" <dalias@libc.org>,
- "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>,
- "Andreas Larsson" <andreas@gaisler.com>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>, "Linus Walleij" <linusw@kernel.org>,
- "Arnd Bergmann" <arnd@arndb.de>,
- "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
- "Alexander Sverdlin" <alexander.sverdlin@siemens.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Nicolas Ferre" <nicolas.ferre@microchip.com>,
- "Eric Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
- "Thomas Zimmermann" <tzimmermann@suse.de>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
- "Nicolai Buchwitz" <nb@tipi-net.de>,
- "Birger Koblitz" <mail@birger-koblitz.de>,
- "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Ryota Sakamoto" <sakamo.ryota@gmail.com>, "Kir Chou" <note351@hotmail.com>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Fernando Fernandez Mancera" <fmancera@suse.de>,
- "Paolo Pisati" <p.pisati@gmail.com>,
- "Carlos Bilbao" <carlos.bilbao@kernel.org>,
- "Catalin Iacob" <iacobcatalin@gmail.com>,
- "Stephen Hemminger" <stephen@networkplumber.org>, "Jan Kara" <jack@suse.cz>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jes Sorensen" <jes@trained-monkey.org>,
- "Mingyu Wang" <25181214217@stu.xidian.edu.cn>,
- "Nikolay Aleksandrov" <razor@blackwall.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Niklas Schnelle" <schnelle@linux.ibm.com>,
- "Halil Pasic" <pasic@linux.ibm.com>, "Mete Durlu" <meted@linux.ibm.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "Julian Braha" <julianbraha@gmail.com>, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
- sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <5823b925-52ef-462c-b0ab-d5673c2e9e42@app.fastmail.com>
-In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
-References: <20261211040148.10675-1-qingfang.deng@linux.dev>
-Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26857c6ab03a1kunm9cae97731003cc
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGk4eVkxJSUkZTB0YTEwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=XH9zOuG3YF0C8StWmDasNIWNuxiF1+YckQDW52qTEiS/j46yRGEYMZb71OIav1EEvujOZg8rpiTvvBtq9mbGfum7g3A2e2VG8qG2wyXo9dsCSjLOT5KPkUKBgE+og+RSd4TacHESFIXmJIpRapWDwPEbOuA+QmL+MAR1XYttcWs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 11, 2026, at 05:01, Qingfang Deng wrote:
-> On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
-> compressed packet with DECOMP_FATALERROR. pppd logs
-> "Lost compression sync: disabling compression" and the link continues
-> uncompressed.
->
-> The decoder extracts each LZW code with accm >> (32 - n_bits), then
-> shifts accm left by n_bits to discard it. On 64-bit kernels the
-> unsigned long accumulator retains the consumed bits above bit 31 and
-> the next extraction reads them back. With a fresh dictionary, the 9-bit
-> literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
-> valid range.
->
-> bsd_compress() stores and compares the full BSD_KEY() value in f.fcode,
-> an unsigned long with the prefix and suffix in its low 24 bits. On
-> big-endian 64-bit kernels the four-byte f.hs member of the same union
-> overlays the zero upper half of f.fcode. When bsd_decompress() expands
-> a dictionary code, it reads zero for both fields.
->
-> The core decoder has been unchanged since Linux 1.3.33 and the encoder
-> since Linux 2.1.67. A 2024 review of a related sign-extension problem
-> suggested making accm an unsigned int.
->
-> Retire the unmaintained codec on all architectures and remove its build,
-> configuration and documentation references. Keep the UAPI option
-> definitions and compressor registration interface for out-of-tree modules.
->
-> pppd prefers Deflate when both methods are available. With the
-> BSD-Compress module absent, PPPIOCSCOMPRESS returns -EINVAL for that
-> method and pppd omits it from negotiation.
->
-> OpenAI Codex assisted with the commit message, cleanup, and reproduction.
->
-> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
-> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+tulip_init_one() registers the net device before it has stored itself in
+the PCI device, and before it has selected the link-change handler:
 
-Thanks for your patch!
+	i = register_netdev(dev);		/* :1693 */
+	if (i)
+		return i;
 
->  arch/m68k/configs/amiga_defconfig            |    1 -
->  arch/m68k/configs/apollo_defconfig           |    1 -
->  arch/m68k/configs/atari_defconfig            |    1 -
->  arch/m68k/configs/bvme6000_defconfig         |    1 -
->  arch/m68k/configs/hp300_defconfig            |    1 -
->  arch/m68k/configs/mac_defconfig              |    1 -
->  arch/m68k/configs/multi_defconfig            |    1 -
->  arch/m68k/configs/mvme147_defconfig          |    1 -
->  arch/m68k/configs/mvme16x_defconfig          |    1 -
->  arch/m68k/configs/q40_defconfig              |    1 -
->  arch/m68k/configs/sun3_defconfig             |    1 -
->  arch/m68k/configs/sun3x_defconfig            |    1 -
+	pci_set_drvdata(pdev, dev);		/* :1697 */
+	...
+		tp->link_change = ...;		/* :1710-1715 */
 
-Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
+register_netdev() takes RTNL, calls register_netdevice(), which adds the
+device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
+before returning (dev.c:11883).  The probe path itself holds no RTNL, so
+from the moment register_netdev() returns the device is visible to user
+space while the two lines above have not run yet.  Bringing it up needs
+CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
+device is bound.
 
-Gr{oetje,eeting}s,
+Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
+(net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
+-> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
+ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
+(tulip_core.c:514) without any state check, and tulip_up() calls
 
-                                                Geert
+	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+unconditionally.  tulip_set_wolopts() starts with
+dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
+so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
+and the following read of tp->flags (:1780) dereferences the resulting
+address.  The thread that opened the interface faults and is killed by
+the Oops:
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+ BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
+ Read of size 4 at addr 00000000000018b8 by task busybox/209
+ Call Trace:
+  <TASK>
+  tulip_set_wolopts+0x2d/0xb0 [tulip]
+  tulip_up+0x106/0x1040 [tulip]
+  tulip_open+0x489/0x4f0 [tulip]
+  __dev_open+0x231/0x460
+  __dev_change_flags+0x2e9/0x390
+  netif_change_flags+0x5e/0xc0
+  dev_change_flags+0x64/0x110
+  devinet_ioctl+0x959/0xbe0
+  __x64_sys_ioctl+0xc6/0x110
+  </TASK>
+ BUG: unable to handle page fault for address: 00000000000018ba
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
+offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
+of that int, which is what the generated testb reads.
+
+Store the driver data and pick the link-change handler before
+register_netdev() instead, so everything the open path touches is in
+place before the device becomes visible.  Both depend only on pdev, dev,
+tp->chip_id and tp->flags, all of which are set earlier in the probe.
+The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
+link-change selection is a plain assignment, and a failing
+register_netdev() still returns before the device is usable.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
+guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
+tulip module built out of tree from unmodified v7.3 sources.  The window
+is a few instructions wide there; a kretprobe held register_netdev() for
+3 s so that a second CPU could open eth0 inside it, which gave the
+report above in four complete runs out of five (the remaining run was
+cut short after the Oops).  With this patch applied the same setup gave
+no report in 2/2 runs and the interface came up.  The diff is clean
+under checkpatch --strict, and tulip_init_one() is unchanged on master
+b3b75d4f18c4, where this patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
+index a7200eb66594..8d2dc22850a5 100644
+--- a/drivers/net/ethernet/dec/tulip/tulip_core.c
++++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
+@@ -1690,12 +1690,19 @@ static int tulip_init_one(
+ #endif
+ 	dev->ethtool_ops = &ops;
+ 
++	pci_set_drvdata(pdev, dev);
++
++	if (tp->chip_id == PNIC2)
++		tp->link_change = pnic2_lnk_change;
++	else if (tp->flags & HAS_NWAY)
++		tp->link_change = t21142_lnk_change;
++	else if (tp->flags & HAS_PNICNWAY)
++		tp->link_change = pnic_lnk_change;
++
+ 	i = register_netdev(dev);
+ 	if (i)
+ 		return i;
+ 
+-	pci_set_drvdata(pdev, dev);
+-
+ 	dev_info(&dev->dev,
+ #ifdef CONFIG_TULIP_MMIO
+ 		 "%s rev %d at MMIO %#llx,%s %pM, IRQ %d\n",
+@@ -1707,13 +1714,6 @@ static int tulip_init_one(
+ 		 eeprom_missing ? " EEPROM not present," : "",
+ 		 dev->dev_addr, irq);
+ 
+-        if (tp->chip_id == PNIC2)
+-		tp->link_change = pnic2_lnk_change;
+-	else if (tp->flags & HAS_NWAY)
+-		tp->link_change = t21142_lnk_change;
+-	else if (tp->flags & HAS_PNICNWAY)
+-		tp->link_change = pnic_lnk_change;
+-
+ 	/* Reset the xcvr interface and turn on heartbeat. */
+ 	switch (chip_idx) {
+ 	case DC21140:
+-- 
+2.43.0
+
