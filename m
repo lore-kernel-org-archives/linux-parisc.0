@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069958;
-	b=gApjkX0KMUJKdy7PVSOKYW4rd/9d6r6gdn4WMSIqlXjHgctwRYBccr+XgMrk2QoPWpKg
-	 +R0Jhe4MOs5ZkUVw+uDO69jMJ717iCN5lERaB2aQ3XN3KQgoQorVxGcbtrkWzYsp2UbYR
-	 kd5dKlATXz4DSKj22KNI8JqrfgAM/16PBgwUU1DBdrPvW4y45XXBqgKW3XPezi2w29Jvs
-	 sQrcX3lz8t9OHB3NGwa0cDvGbSZDDRJPnz/HobZ8kAHvJiw05M6TrUVl0VBb2bBuOeODn
-	 0Tcg1JwrUMX7Pju3fqj0zwxLO0McJfyw8XOf0rn+KKskUglAv3Z3gdWOszNJNwF2GvA==
+	t=1797069965;
+	b=i5etytONpyZ3E5q7C3JlTOxwPNPU7d1v3xp1qHfmRla66TFWgHvWdcXcgqXfxK41bFZF
+	 TqhRXTawFU36lLBSed0qBF/W4xiuztCJVsx/1NWVc5IcFhxUrglEsh01DIrbZtgL1N+j+
+	 71gXEXtacT8FIsaoMNU/8kZMjnA7Gx+Xl6o0OlpqnoEbp8S78CghuRygUo2ZIVPEi19Tt
+	 EH0SO+3eDru/RWDht9af1Y6Buo8jF3FNq1r0nh8RUoPJ+KzFE2xDJ3c1B5DwIwIM6+YOl
+	 96bjiTAp8l0E5iSaFGzh/CUTL9cPn4x8tBYO0xiGnqj8CBRqVH0Gam7+fSDd6Lt2SLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
-	b=gjCrzpC9eD6NzSA1NouyHDBFxDhlNRoVmQE3rEiV7XCH6D3gLZ04rHOBtAF4VChke+K8
-	 MqYQbetyI+6kXPB3eBB50AuICEo24mWEURNWB3RRLCP74NoCKsVuFp49Y1G618zpamQRy
-	 m6JCzkX4OyBEbdQ65VUNbC8Udr2svDvLYwCotZFRITfLEYqBURe+HBUANYu4ekFqszXgJ
-	 Yp5Y87Foz8rPHEKuN4xto9+xKnJ/t7YHa0vibU4uH1dZjCRbWJqS4OlI1lm2nYUPh24+O
-	 0220obygB17DN03QBZ9o1bbyKaf3/ymODRKd9LZz3vRTm/L4Lcjgo3yixkAT6+VmW6A==
+	bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
+	b=TT/Umps6ZCIn3PTwxHuIvPAnp0anLrY4POLuFrpjxNJFcZcNFpiKrpljASrnxiYnWm6q
+	 YvAmRywgdPVe3Nq3x70X1bSc81CffXsr8HH5dQcmlARb3QC6t4ZIgQUII60fmacvZgi49
+	 fyrkyN9Pz6Te/GqCxE9Y9xmUNx5e6Vra0Gi902m+4BRU47pAnw0l6FcouuXrKRbLB9ZqP
+	 9s3kzW9KFaHLrmPpQq/DF5DCc69J9PNWnsRlFk0EN+Mqd/5OdITsBfh5OeISm1N5g24Yz
+	 PWDnMxyfMrOHzDaEzm/ddCmGtaO7ONhEMnMBW+BECNGUbKo8T9B3auQvYTb02GCK1qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVAH0Spp;
-	arc=none smtp.remote-ip=74.125.229.132
-Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPHy4O56;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B2C606A31A
-	for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 10:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B2C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFAA606A327
+	for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 10:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFAA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVAH0Spp
-Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b5e3f5d33eso818830c88.0
-        for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 02:05:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPHy4O56
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so615921eec.0
+        for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 02:06:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069957; x=1797674757; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069963; x=1797674763; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
-        b=bVAH0SppFhamwpwob5UTcD52zi6C9+5ZI8+w/giQdo8zH9RxeMurApquUcxbb3iXcO
-         BNtzAp33hJ/biZ6XGF6celAR/k/+2xOSvdzJqbzVrl1W6vZO68gITDhL8rpOeDo5gAYp
-         L0Q6Qj4adIHRoeqawoFyuPb5eD0SKkkg2fQTknToysUOEFtfz5pVlCT2j2d65bM/rxcY
-         jSkQfjNgkunrcaj4Df3QMygx+b8s8B34r/Mk0Jfc48fOa1dMCimXWOsabhHkQdYFszak
-         nKkuYUVZud2kWGl1YIf1S3fsO8EujoPYYmgjbBUkJZzcHdzd6JmyZUwKkM47gpMHVQUN
-         Uhcg==
+        bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
+        b=vPHy4O56QNsSnnt86jVjzrXkFxY//ZYdkxEnT4W4Kfav5J6U46DXLFcx3y6IbP+mU2
+         5nDZKtXeYpVD7kXsXNPW+VhPKIzpxxLMGh5JVm0XED6GdrsDh2JFmTGveuKwEWYJViho
+         onUbJR2/HaX444CXx89j5nKLnirQeD0kmsT/P8O146OOpTn0sTduKe/rwQ21tugbQD9R
+         a7TGPSaFuZ29tBaT8pGR9et0oG3jxqFfOwHJqW5ltpYt/ifb4a+pTI5kn+LNRhVxxnjX
+         7r5mnq90xkDayclg19ONESmqsneFqNrneisKG6tg4stKtru2iXwfaasrWrg4H0AEr8vc
+         xvbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069957; x=1797674757;
+        d=1e100.net; s=20260707; t=1797069963; x=1797674763;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
-        b=Hf90ipq5X+67+DJ/siSN07poMUcJWUcJlJpLeX511veSYw4jqa2BWnXhpasihf8dJO
-         MCc7mK9A1973SlEZnz7Occ2H8czYgdo+76S2q3rcI6DwvnzGCt0jFVJyLuoBo2ysJBKE
-         +1l8L77mKohOO5J6Uc7MMcozIluakIbPbT4WD35TAb2auYulW4q7DXK5R1/k/sXCQJTb
-         EGaEx8OEWUnJn0enx1t9ndbId/8Fb7Jo45hR+cOYJNXPGrNxejGUey1atsmog90nSpQN
-         L+0Pyld9Fn3LZAg8YmKq/ehebNtg1T4zoq8Gxi6C3/gpQfQhQiH9ZQdvq61hqgLxVfiC
-         T0Qw==
-X-Forwarded-Encrypted: i=1; AL+hErHayWKeE7iwLuFfIUwwMK2HSBZ5csHvrN5MOjYvum3LnuNYgihGhThYQ3VAc05JgSJbtPqeovIkAkWckG8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UOhXZkMT7zgL2xBhrDpLBJUsTstjL2TDmYcy7pSoG0+8dvSTG
-	duGZMWdSFspq4rZIYHZfcBGbSVQvvqymgUTQt37oCnGsILqFaPwqZywr
-X-Gm-Gg: AZFdTZdTfEDqDBAhERMN9mnW4oftGfni3R/QWOmzXC3rjwQ58NzY/JmAr256aGKDT47
-	Gr4p0LF4kqKnSCzLdU/P4Lq/It23EL9xr6eY1hYWVoMVs9dwhn73/MXR4kOEic8lmHqRV7qZMDS
-	icbWzvxZ52wb56z1m/llqHIRtNMMF24lM2nsuofp2m1cPVXFdLdptK+kAw+dactrdsgepSE4nGg
-	9XpozzAAWfHrW3/O2FG3Jl6RY4yoV89WrVVweT1KGX0EmA3quSS5JpCCbEqQEaNiCxQJ6DCBMNO
-	iYoBKFhFrfeO8FLoOZlfBFwucfrzOSgmlTZwdv3nX3f0MSzXwSqKmtH4Ny/Fg1lPgeCeuUrwxDF
-	FEgjkEwj3bAI1I/UnW33GMTM0UKOPldkhdAYmcnadN/D3HqiOA1GP3ywaE83X9fLHAjP6RQ8JdB
-	Lvd2Wz7eoQ08t56a8QsJsdlB7gmO/7AjVS+yrSjlorgbs6wFhd0O38rj97bR4phrGipkNFFNOjq
-	09v7fCvGcf5PHHRGjoSSjhR2ExtpKqotiPhtdCgiXg4AGKa93OXTyH+5jsv9C32JjOFfeR29gv9
-	63AaEEbUoJs4Bfxx2caGUpGIFgx8rMinFqdSdSA5rvtqOokcMOYru9RzAjRXzNh8ClBUgEihiWU
-	dqwWDGSeIoz6FSAY6fxxmxdmDrnp0Hh2fg6QINknkhQcVMgllBBeoxj7hWvBAfTzF9jLvzIi44G
-	I6DiT5wLXnQJH+jBLYCnSnCOMaF16NtUbiBv3oBOM9cg==
-X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr934350c88.39.1797069956947;
-        Sat, 12 Dec 2026 02:05:56 -0800 (PST)
+        bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
+        b=oZD+2e1Pp8FpGLEJBKcGQ2Ry5PJANpFTjfoaOZW9BHfGGRhYiOVs2Blvvu01JTMekJ
+         6NzsT2x2nIEMDgqHxuF0zDeAoLX5oddYd7zd72xcM3pawPjvYOdpBTRgoLgmSv6ava0e
+         vCf+UhmQHjM/lLRlW1cjdakqU969KwSrOB4tBK0dp4T8tMCcjI5y3QbclDKBXO74WxUa
+         VELBYAR7rDI3CTQuN1oSnewZGuvNYequevtFXtjhhNvlz+AU78LrWXy3Yz/wz8ndnxiO
+         ObeSU0Za3eI8zq7KUdClYSeX2jKA3W7KCqJYe1B/C3YKO2Noer8CKcaO7+K6QSdIFuUZ
+         DVUg==
+X-Forwarded-Encrypted: i=1; AL+hErHWSOrn3wSL5gHR3XuUdvUrI5VLRI6ajYGu3WlRoy8HpkUoIHrb+QmLwbtr6SUGcJwwp8o7cxjlsvsQkr4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT60R2ih9M/yEb9sGvHDkicZRcsDO6Zt1lGUfH7qlr/Mo4QpEG
+	PFweFVMqnhRAHNF6fhFUzxVzA0tqbjj6YzBd+Ni3TgKIwpHnInqyBtQg
+X-Gm-Gg: AZFdTZdKKym6DEutqqEpmKigII3rHdduJkIow9p4GidAghlFFYuiovQUsqx8VTJ2n5m
+	epwsb/OznSfq21szdhUrg6Zyi2Abaer+HEmp1yf3l6jwsbjh6nSsSoTH2+3HGusQkMCE8vewHjv
+	F6gdF//hIbHRcWJgAIC/13aZLumnB2REhDSvQDfLEjb8rlDmjMc5fe+O/5QAvF/T0YOZUYDtPcw
+	UkDYCyzGvxiNil4+Xf2hoDEBem0pGpiEU9b62tugtoJJZocVoK4+rg48f6yKM/Kkr3Xq929o6OH
+	GBy8SMNdWVxY1I/Sxgm1Su1R5pEdD6nfRok02RyuFc9j1uD6KzWyf8YM0AEBxTiglwxbD4gu8QR
+	DPNJ895dGzhwnXkekdUCAwYt88gdeaWsnbWPQS9QQ64llvyApqvFjiCDwVgtNI/rgfWk+pjreYR
+	Qs0+xzPiCXLQB1pHi/PQ6yRHxQPVZBIEqdUF67Z9HnKCLyWGL3iNwpVgK4oKD/7R9FXbVIbt90U
+	fMBYmpdWQQxAyvXzpqm8x92Sa89mSaIekW8n/enrNhAyl/WoTIQ8Tr4z6A8DFmxPt3nmfSPJaC6
+	PLfH6Cr8oLKl6v217Axm5DGoQlIwTCu9TXqq2K7Tz/48Y1xkNMPIh6QEbZRL7LaBYekoUh13XNG
+	9VEIik11qlUMsw+SMQy1ULH+i/PbPuvIJCowDvXF+eXwphn5cK9SXYc/Jsm0i41PHN687tUvIAb
+	OpdSk8Gfn5O1Yf9/gATcE=
+X-Received: by 2002:a05:7300:2d07:b0:369:5583:bf4c with SMTP id 5a478bee46e88-389fc953678mr519072eec.28.1797069963200;
+        Sat, 12 Dec 2026 02:06:03 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:05:55 -0800 (PST)
+        Sat, 12 Dec 2026 02:06:02 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 18/30] ALSA: intel8x0: remove gameport reference from documentation
-Date: Sat, 12 Dec 2026 02:02:23 -0800
-Message-ID: <20261212100235.42454-19-enelsonmoore@gmail.com>
+Subject: [PATCH 19/30] ALSA: msnd-classic: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:24 -0800
+Message-ID: <20261212100235.42454-20-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,29 +154,145 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-a reference to it from the intel8x0 sound driver's documentation.
+it from the msnd-classic sound driver. (The msnd-classic driver uses
+the same source file as msnd-pinnacle, with a macro used to
+differentiate them.)
+
+Also remove a stale reference to manual configuration of the Linux
+MPU-401 driver, which is no longer necessary.
+
+Code related to gameport configuration remains inside the shell archive
+Documentation/sound/cards/multisound.sh because removing it would
+require regenerating the archive, and that is not worth the effort for
+such old hardware.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  2 --
+ Documentation/sound/cards/multisound.sh    | 28 +++++-----------------
+ sound/isa/msnd/msnd_pinnacle.c             | 16 -------------
+ 3 files changed, 6 insertions(+), 40 deletions(-)
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index b4636e5199f4..1c075b89c208 100644
+index 1c075b89c208..44f98d1abd72 100644
 --- a/Documentation/sound/alsa-configuration.rst
 +++ b/Documentation/sound/alsa-configuration.rst
-@@ -1300,9 +1300,8 @@ Note: the latest driver supports auto-detection of chip clock.
- if you still encounter too fast playback, specify the clock
- explicitly via the module option ``ac97_clock=41194``.
+@@ -1568,8 +1568,6 @@ ide_io1
+     IDE port #1
+ ide_irq
+     IDE irq#
+-joystick_io
+-    Joystick I/O port
  
--Joystick/MIDI ports are not supported by this driver.  If your
--motherboard has these devices, use the ns558 or snd-mpu401
--modules, respectively.
-+MIDI ports are not supported by this driver.  If your
-+motherboard has one, use the snd-mpu401 module.
+ The driver requires firmware files ``turtlebeach/msndinit.bin`` and
+ ``turtlebeach/msndperm.bin`` in the proper firmware directory.
+diff --git a/Documentation/sound/cards/multisound.sh b/Documentation/sound/cards/multisound.sh
+index a915a1affcde..e6afcb16bc3d 100755
+--- a/Documentation/sound/cards/multisound.sh
++++ b/Documentation/sound/cards/multisound.sh
+@@ -76,10 +76,10 @@
+ #  The Pinnacle and Fiji cards have an extra config port, either
+ #  0x250, 0x260 or 0x270.  This port can be disabled to have the card
+ #  configured strictly through PnP, however you lose the ability to
+-#  access the IDE controller and joystick devices on this card when
+-#  using PnP.  The included pinnaclecfg program in this shell archive
+-#  can be used to configure the card in non-PnP mode, and in PnP mode
+-#  you can use isapnptools.  These are described briefly here.
++#  access the IDE controller on this card when using PnP.  The included
++#  pinnaclecfg program in this shell archive can be used to configure
++#  the card in non-PnP mode, and in PnP mode you can use isapnptools.
++#  These are described briefly here.
+ #
+ #  pinnaclecfg is not required; you can use the snd-msnd-pinnacle module
+ #  to fully configure the card as well.  However, pinnaclecfg can be
+@@ -128,7 +128,7 @@
+ #
+ #  The second way is by running the card in non-PnP mode.  This
+ #  actually has some advantages in that you can access some other
+-#  devices on the card, such as the joystick and IDE controller.  To
++#  devices on the card, such as the IDE controller.  To
+ #  configure the card, unpack this shell archive and build the
+ #  pinnaclecfg program.  Using this program, you can assign the
+ #  resource values to the card's devices, or disable the devices.  As
+@@ -197,18 +197,6 @@
+ #  insmod snd
+ #  insmod mpu401 io=0x330 irq=9
+ #
+-# * To setup the joystick port on the Pinnacle in non-PnP mode (though
+-#   you have to find the actual Linux joystick driver elsewhere), you
+-#   can use pinnaclecfg:
+-#
+-#   pinnaclecfg 0x250 joystick 0x200
+-#
+-#  -- OR you can configure this using snd-msnd-pinnacle with the following:
+-#
+-#  modprobe snd
+-#  insmod snd-msnd-lib
+-#  insmod snd-msnd-pinnacle cfg=0x250 io=0x290 irq=5 mem=0xd0000 joystick_io=0x200
+-#
+ #
+ #  snd-msnd-classic, snd-msnd-pinnacle Required Options
+ #  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@@ -267,17 +255,13 @@
+ #
+ #  When the Pinnacle is in non-PnP mode, you can use the following
+ #  options to configure particular devices.  If a full specification
+-#  for a device is not given, then the device is not configured.  Note
+-#  that you still must use a Linux driver for any of these devices
+-#  once their resources are setup (such as the Linux joystick driver,
+-#  or the MPU401 driver from OSS for the Kurzweil synth).
++#  for a device is not given, then the device is not configured.
+ #
+ #  mpu_io               I/O port of MPU (on-board Kurzweil synth)
+ #  mpu_irq              IRQ of MPU (on-board Kurzweil synth)
+ #  ide_io0		First I/O port of IDE controller
+ #  ide_io1		Second I/O port of IDE controller
+ #  ide_irq		IRQ IDE controller
+-#  joystick_io          I/O port of joystick
+ #
+ #
+ #  Obtaining and Creating Firmware Files
+diff --git a/sound/isa/msnd/msnd_pinnacle.c b/sound/isa/msnd/msnd_pinnacle.c
+index eac6e22362cc..55840ebe44a8 100644
+--- a/sound/isa/msnd/msnd_pinnacle.c
++++ b/sound/isa/msnd/msnd_pinnacle.c
+@@ -732,7 +732,6 @@ static long ide_io0[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
+ static long ide_io1[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
+ static int ide_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
  
- The power-management is supported.
+-static long joystick_io[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
+ /* If we have the digital daugherboard... */
+ static int digital[SNDRV_CARDS];
  
+@@ -774,7 +773,6 @@ module_param_hw_array(mpu_irq, int, irq, NULL, 0444);
+ module_param_hw_array(ide_io0, long, ioport, NULL, 0444);
+ module_param_hw_array(ide_io1, long, ioport, NULL, 0444);
+ module_param_hw_array(ide_irq, int, irq, NULL, 0444);
+-module_param_hw_array(joystick_io, long, ioport, NULL, 0444);
+ #endif
+ 
+ 
+@@ -953,20 +951,6 @@ static int snd_msnd_isa_probe(struct device *pdev, unsigned int idx)
+ 		if (err)
+ 			return err;
+ 	}
+-
+-	/* Joystick */
+-	if (joystick_io[idx] != SNDRV_AUTO_PORT) {
+-		dev_info(pdev, LOGNAME
+-		       ": Configuring joystick to I/O 0x%lx\n",
+-		       joystick_io[idx]);
+-		err = snd_msnd_write_cfg_logical(chip, cfg[idx], 3,
+-						 joystick_io[idx], 0,
+-						 0, 0);
+-
+-		if (err)
+-			return err;
+-	}
+-
+ #endif /* MSND_CLASSIC */
+ 
+ 	set_default_audio_parameters(chip);
 -- 
 2.43.0
 
