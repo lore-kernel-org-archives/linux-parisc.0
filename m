@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133730;
-	b=q/8Fsf6hNLJ0oK048lrZ9fnC+qp9dL0fhE+ufUJd7oCDkxQEtsQmCjmQ9xg2PBnXa2y7
-	 ZW74/He94gNvXWQ63ubjxgZNjNXbkutoXCESGCbQmkCtJcBYQBlEyAia09Hp0szILnrSr
-	 VyzuxJh7Eza+eSxHtoytnQi+z9vnjCsKYLphb0u9VffRItaJyhVbY8UbFbbl0KdEYn0xf
-	 FKSgDt24Bfogl9E5oX/EmFM+dT/lcXAnuSIFuOoF1WFeNmqFNhaepcI0ocVPBMy1lLp+T
-	 nkemix5UofpUvjC3+d4v6dgsp6qX7AM6lQpkpBgnn+8u4cLMmY/tRN0w+2Im33nTuJQ==
+	t=1797142266;
+	b=aDkmfFbOkPWMw3eE5fTc4IzyHjMPUNoOY9XPb6yHdNK7cN3YuawV1ucy7Ls8+uZHxw5+
+	 Bl8K5kbyA3Jf1VBJSC9tptKCV3c9jUYAas9ffn06CdyDuqhAKDDdjnK+xmvMYvOGEZE2/
+	 G6h/LudXt1COqJsU5nAZH/6KSs/6M8UgWV9Crko4L3K8m6NUTklVdon9x8lolKgCvI7aE
+	 +ZcpXgKLuY0i+D+wJV4Pr8vDtfsVX8ZtrDF2EsF5rByT0UT/unzUaYMX2E+rmupTRgAxP
+	 pmdTLEDSdBI7DqBbmL0vkwolte81MyUpqAJc4ASMdHmwI8jMs/zgs7gR7KnK4B98H7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133730;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
-	b=WN9rCqdiFdJAGz5GqsGC5XJV/j94TUKN9OMIgKpLRRqFvqKtn0gyP48jsG5UHCY/Y3Tx
-	 ydY6QM162yxAhikE2WHFs1QzXjrozJDeoAz123LF4BICJ6V2piVWsTBErpbWC2hzvdFd2
-	 CJR9rXSF6yPVx8rmBz3afa8vD+sZ4Khy+q1hut930u4IiKpOphVDLJh01imF/FHSE07CE
-	 wZ2f23EFbqTOCJ2N/82fJYB9MwXDmr816blPwsq/O4omdxGgPtNfBLvn2N+Z1L8+/WGrV
-	 s3PzWNIDlM+T3nTC8r1iKOhymwxfyo7OLuoUdeYQPJW+o0YOR5aVKk5nC3smjq7UhSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+	b=vJpKs3r+4ea6nXmU64i70gAvR+V/swo7CqTZhKg/fDwpiol7xNVc5yYkSu/nocfGOCl7
+	 ZAZz6PLGbTcTTc3rwWU2rju1bpmX7V6PVZERbBQYPxOhqvpDrE++2mdoGVWErRjPtWpZ5
+	 OSs5K4VYHrAoLmLN1xY96NDdyD9EQpQpVQ14MmpFxNhvmMGU0IBq06tpwNRC/He87SVl9
+	 L4LHlXkxQpQPHECclD2PQWYur4u8+S5JHaPrNdz4JKXlWkacV/7PQ/TxGn4ybTKLSLdkX
+	 85zUUCvlBONhgrEghg7aB+2rxLzSKnhxZ0XdvFlOojATNR5iCADrOxkDL0hEl2KRjNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3F9606A327;
-	Sun, 13 Dec 2026 03:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1902606A329
+	for <linux-parisc@vger.kernel.org>; Sun, 13 Dec 2026 06:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1902606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922141F00936;
-	Sun, 13 Dec 2026 03:48:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133730;
-	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z4Qivrkevppx/eUyysshJX+LUL8xa5ztL38T0wNWpG2eon+EbTwK+3Vvp8+JEsk1c
-	 sGKcs4C2NfgWmdEzZ+Zw8AhfuwvZCvoJEXTwwA/dLmmnZC+pGdQD3VaxJGRVUYqZFL
-	 7X7I3okFThxpJnUoHOFxdOigYLOBMtfqYtZiQxDQlofS12/dFsLjLJwPeq71U6rb3U
-	 FRKnm6DtmaeJSWvkKwArjBTiYCXAXMo+BXcMtbZ7c721cINXN+7PumX2BEBtryRjia
-	 AKeVTgyF1DPBXmpvPJN8gov8+z+Rbm6w9SnqhiRPlKnPR3DYoFTktJ+4ZsWVP1hKpv
-	 k0+WfMLcl/aSw==
-Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-parisc@vger.kernel.org, u.kleine-koenig@baylibre.com,
- stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 03:48:49 +0000
-Message-ID: <179713372904.3136.10889902086281049142@kernel.org>
-In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389b2887035so2428273eec.1
+        for <linux-parisc@vger.kernel.org>; Sat, 12 Dec 2026 22:11:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797142265; x=1797747065; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=xBN3mMCpGh294+0X47Mdo0xONF+boqQbWBqg1xCOmiHdMUyLT5zGgGxC8jq8BsSLYo
+         YryeOvN2/DxndcfoSdzZeOZuuZ2dNnfe0pgGqEDNA+gvKi+t6t+Pp81uFcPhCZzmzvc7
+         sb29puQx7pCISFJwXUiVitTetNh7ZumGoj0fH7eQkPsVGpd1TbVNEPZkcgx4BK4UdVaQ
+         pDO0rVTVvFhDT8sYcfOiN+0XT6eD/hRtpZ5eWDst3a1V0ilHDXRa7er3heZOA7Ld+uiR
+         2/ueiZM6fA0OiM6Fbz8npUs/Hz8evOtZHCF4VztTHqhLfBEnH9xrf188ZtBdN04RvnzE
+         JxeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797142265; x=1797747065;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=t31FmEHqGxTXCbuKv7MKbVoVg/YdIWbr4bSQnZwA1p4pxcCj9sBxh/6O3aGRTI44pl
+         rf5JcUnkRt3ptm1nkWyNRxHy7Puoh1nMgN1FasO1G0GzBjlWXHwJ3xTccVQP4ofEnFfT
+         NAbvpZ+A3JrbrtA1/HEcKfwA+BwkVwIcQr+sfJEi63QyIh6qDIePgD0naxa6Kz1Z7c1t
+         tRNcgOhqU8dDoQVWhRksBMDUdrYnU3S/cCWGTZhdAHPoHBwQsVhib5iIRptYxQv2X+qY
+         FyxEYsRhQRCGe74xez3mRM4P4PssVt3Qv1DXaGEijUcpSwdFlgeuuUCZ+rhiDXGJLn+k
+         DZEA==
+X-Forwarded-Encrypted: i=1; AL+hErHrTfXVfQ46l2YZOBlx0OKg/Yk/GmKq/BROImIqRfeSAo2pvzsQBGQJhM0OweByAGU0s8AZ7OSoBJmFmLs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgGmBTHDip0AaKJ4WrtqIIfFePP4a7zd1Xuygvm3CRQ0lv2jPm
+	jeAValT4IT2dOGQnj6rIC5XTntj89/LifbfAiMEtLxeoLsavm0lkMWqG
+X-Gm-Gg: AZFdTZeykiWFvDa+gIjOUanfd89w/aLk5AWABTPGa4LiCqChhZ4op9aJ2VQqKJh3WR9
+	PMrnhaHH1jJes5ZlKj9VxCbTGEoz9FyV0NPDNI5+v91GzEZ8O6y+4RD0d/DMBvqQBvnfWAMz8Iz
+	woKX+bedolN3ocIh0gVdXirJ0a2n1yghoCbnnmWvTvJIViAsrg412Nw3LRLYq6XlWVXBeKNNYNF
+	yUG+OThzmk4Tu5CAqH5Mee5bICZ1NtmxOd6dm4Hx+VShAhi6dZFXqcUFJkmDpcE00p78/4zWuVD
+	D5rw26Kpe+hQ2kFM0ET3tz0FW2HKe3kYEpvTvtVENofsonzBht8n2AUHX0EW198dSF/6xuDNAPh
+	0DtKHDowF5h+2oRjggO3B0ydJKhZhOSI3n/+SgPM1zX3V9+qPs1Lxz5pdjRYrGaS6zta/RQVAWg
+	FEX4ubbkaMCXnlUaHN8zMSP3L/QDaNRyMZYHoWFLroWbaFYDVOQqbvYwY/jRLPCsq1lsvUhJb9Z
+	SoZ5LxvESCB5p8DjcHOnlm0PRlEu5SZ4ugL2rjM0ebKeRgwWONY+evdijKnAhA4AKAPJpiFs6Uo
+	77zUT5PMK7938KbptmYxm6zTsY8lRtiaidDQcDjkI9PkAt751MbH3XCm2UOgOoBBq8qi/Gs=
+X-Received: by 2002:a05:7300:2215:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-389fc98155amr3236643eec.31.1797142264730;
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm14592975eec.23.2026.12.12.22.11.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Date: Sat, 12 Dec 2026 22:11:00 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
+	=?utf-8?Q?C=C3=A1ssio?= Gabriel <cassiogabrielcontato@gmail.com>, Jude Gyimah <jude.gyimah87@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
+	Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
+	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax4xZnu0cN5CBRJk@google.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -63,127 +116,50 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Ethan,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This is not about availability of converters, nobody is choosing an old
+ISA card for their modern computer. It is what is available in an old
+box that one might want to play with.
 
-- [High] The fix is incomplete.
+> 
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks.
 
---
+Unless you are removing sound drivers as well I do not see the reason to
+only remove gameport.
 
-net: tulip: fix NULL deref on early open during probe
+> There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
 
-This patch moves pci_set_drvdata() and the tp->link_change selection in
-tulip_init_one() so they run before register_netdev(). The aim is to stop
-tulip_open() -> tulip_up() -> tulip_set_wolopts() from seeing NULL drvdata
-when the interface is opened right after register_netdev() returns.
+That is likely true but we usually keep such old drivers anyways and
+remove them when either there were extremely limited number of devices
+or maintaining becomes significant burden.
 
-> diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
-> index a7200eb66594d..8d2dc22850a56 100644
-> --- a/drivers/net/ethernet/dec/tulip/tulip_core.c
-> +++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
-> @@ -1690,12 +1690,19 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
->  #endif
->  	dev->ethtool_ops = &ops;
->  
-> +	pci_set_drvdata(pdev, dev);
-> +
-> +	if (tp->chip_id == PNIC2)
-> +		tp->link_change = pnic2_lnk_change;
-> +	else if (tp->flags & HAS_NWAY)
-> +		tp->link_change = t21142_lnk_change;
-> +	else if (tp->flags & HAS_PNICNWAY)
-> +		tp->link_change = pnic_lnk_change;
-> +
->  	i = register_netdev(dev);
->  	if (i)
->  		return i;
->  
-> -	pci_set_drvdata(pdev, dev);
-> -
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-[ ... ]
+So far the maintenance was very minimal. Maybe we should tell the agents
+to avoid looking for security issues in those drivers and we can leave
+them alone for few more years.
 
-> @@ -1707,13 +1714,6 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
-
-[ ... ]
-
->  	/* Reset the xcvr interface and turn on heartbeat. */
->  	switch (chip_idx) {
->  	case DC21140:
-
-[Severity: High]
-
-The commit message says this puts "everything the open path touches" in
-place before the device becomes visible. Does that hold for the hardware
-state?
-
-After register_netdev() returns, tulip_init_one() still programs the chip
-in this switch, and then snoozes it:
-
-    /* put the chip in snooze mode until opened */
-    tulip_set_power_state (tp, 0, 1);
-
-Suppose tulip_open() -> tulip_up() runs in the same window this patch
-targets. tulip_up() wakes the chip and starts DMA:
-
-tulip_up() {
-    ...
-    /* Wake the chip from sleep/snooze mode. */
-    tulip_set_power_state (tp, 0, 0);
-    ...
-    iowrite32(tp->csr6 | TxOn, ioaddr + CSR6);
-    ...
-    tulip_start_rxtx(tp);
-    ...
-}
-
-The probe thread then runs this switch. The DC21142 case also covers the
-QEMU 1011:0019 device used for testing:
-
-    case DC21142:
-        if (tp->mii_cnt  ||  tulip_media_cap[dev->if_port] & MediaIsMII) {
-            iowrite32(csr6_mask_defstate, ioaddr + CSR6);
-            iowrite32(0x0000, ioaddr + CSR13);
-            iowrite32(0x0000, ioaddr + CSR14);
-            iowrite32(csr6_mask_hdcap, ioaddr + CSR6);
-        } else
-            t21142_start_nway(dev);
-
-The other cases also write CSR6:
-
-  - MX98713/COMPEX9881 write 0x00000000.
-  - MX98715/MX98725 write 0x01a80000.
-  - LC82C168 rewrites CSR6/CSR12 and resets tp->nway/tp->nwayset.
-
-None of these CSR6 values has the Tx/Rx start bits set. Wouldn't that stop
-Tx/Rx DMA on an interface that is already up?
-
-t21142_start_nway() also rewrites tp->csr6, dev->if_port, tp->nway,
-tp->mediasense, tp->nwayset and tp->lpar without holding tp->lock. Could
-that race with the media timer and the link-change interrupt path, which
-tulip_up() has already started?
-
-The final tulip_set_power_state(tp, 0, 1) then sets CFDD_Snooze in config
-space on HAS_ACPI chips, DC21142/43 among them. That undoes the wake done in
-tulip_up().
-
-The interface would then be IFF_UP, with its queue started and its timer
-armed, while the chip is stopped or snoozed. That would lead to Tx watchdog
-timeouts and no Rx.
-
-Would it be better to move register_netdev() to the end of tulip_init_one(),
-after the xcvr reset switch and the tulip_set_power_state(tp, 0, 1) call?
-That would also cover the drvdata and link_change ordering, so the
-individual lines would not need to be reordered.
+Thanks.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212034142.2876402-1-yuanfuxie%40stu.pku.edu.cn
+Dmitry
