@@ -1,93 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085043;
-	b=M2vmW/S2bQASRSUBqQMqJCV53idqnL4ZZCPmRF+KFyCmqZ2BRIl8RjwekIfT//Cel767
-	 mNwDgKrWjm0dO3Cu7b1uwZdlLjbQfaSbFfKTyaSDxFfW01J+uCgaMcpB3dsqHAeyJf/tQ
-	 6d9qRnrO3tKiYL8FbR3/I8SmeHTnv2SI5LNUubm2PvSsZ21kRq2I2sYm/XXBJcwaw8wdr
-	 m33IpTT23dcxgsARJixwhq3pUBeC6wvWkkvi1sTAlvAgOnqbp31obq9Rfmv6YQG01nm5N
-	 z/cTBhPr5+EyJQwcN4y4qMhuvThwftiMSzzNpQG1YRPfillFOg4pUQ0WNEUgJZpmL4w==
+	t=1797133730;
+	b=q/8Fsf6hNLJ0oK048lrZ9fnC+qp9dL0fhE+ufUJd7oCDkxQEtsQmCjmQ9xg2PBnXa2y7
+	 ZW74/He94gNvXWQ63ubjxgZNjNXbkutoXCESGCbQmkCtJcBYQBlEyAia09Hp0szILnrSr
+	 VyzuxJh7Eza+eSxHtoytnQi+z9vnjCsKYLphb0u9VffRItaJyhVbY8UbFbbl0KdEYn0xf
+	 FKSgDt24Bfogl9E5oX/EmFM+dT/lcXAnuSIFuOoF1WFeNmqFNhaepcI0ocVPBMy1lLp+T
+	 nkemix5UofpUvjC3+d4v6dgsp6qX7AM6lQpkpBgnn+8u4cLMmY/tRN0w+2Im33nTuJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085043;
-	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Rspamd-Pre-Result;
-	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
-	b=M7LHbl7J9a/DiGtEBw4yJcM7TWGJLByq0QGJBR9sg1CF0UYhzh2rc7WL5qGvWXuP6m+E
-	 a4yds0gU7eWMvgqIhavui5GCsl9XoL/KsaV01kmAzRqxokIsnxxrIRDyhTVmGi0Pt2JF7
-	 ePIduVUnqudbDDWlJCVUDKUKavkc/3DFrLUl9UNMGQOS41WmjT9h609NXkRLPzPluKM+E
-	 vP1IDMll909QKFlttA3rSGOHDQK3spMtlbpXLZ48tSAd0cMNXRWZu5fY14UnutdgTja+k
-	 B6vKPLD1sjgvEe2E/xz1xCBZgWZUtKzj0EyOTVsiYjoJ0ragdr/mPY84kdrVPj2LcXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133730;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
+	b=WN9rCqdiFdJAGz5GqsGC5XJV/j94TUKN9OMIgKpLRRqFvqKtn0gyP48jsG5UHCY/Y3Tx
+	 ydY6QM162yxAhikE2WHFs1QzXjrozJDeoAz123LF4BICJ6V2piVWsTBErpbWC2hzvdFd2
+	 CJR9rXSF6yPVx8rmBz3afa8vD+sZ4Khy+q1hut930u4IiKpOphVDLJh01imF/FHSE07CE
+	 wZ2f23EFbqTOCJ2N/82fJYB9MwXDmr816blPwsq/O4omdxGgPtNfBLvn2N+Z1L8+/WGrV
+	 s3PzWNIDlM+T3nTC8r1iKOhymwxfyo7OLuoUdeYQPJW+o0YOR5aVKk5nC3smjq7UhSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60371606A31A;
-	Sat, 12 Dec 2026 14:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60371606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
-	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
-	none
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
-	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id NQ0uJmFXHWulRQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
-Date: Sat, 12 Dec 2026 15:17:05 +0100
-Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
- <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
- Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
-	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
- <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
- <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
- =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
- <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
- <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
- Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
- <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
- <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
- <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
- <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
-	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
- Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
- <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
- <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
- <linusw@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3F9606A327;
+	Sun, 13 Dec 2026 03:48:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922141F00936;
+	Sun, 13 Dec 2026 03:48:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797133730;
+	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z4Qivrkevppx/eUyysshJX+LUL8xa5ztL38T0wNWpG2eon+EbTwK+3Vvp8+JEsk1c
+	 sGKcs4C2NfgWmdEzZ+Zw8AhfuwvZCvoJEXTwwA/dLmmnZC+pGdQD3VaxJGRVUYqZFL
+	 7X7I3okFThxpJnUoHOFxdOigYLOBMtfqYtZiQxDQlofS12/dFsLjLJwPeq71U6rb3U
+	 FRKnm6DtmaeJSWvkKwArjBTiYCXAXMo+BXcMtbZ7c721cINXN+7PumX2BEBtryRjia
+	 AKeVTgyF1DPBXmpvPJN8gov8+z+Rbm6w9SnqhiRPlKnPR3DYoFTktJ+4ZsWVP1hKpv
+	 k0+WfMLcl/aSw==
+Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-parisc@vger.kernel.org, u.kleine-koenig@baylibre.com,
+ stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 03:48:49 +0000
+Message-ID: <179713372904.3136.10889902086281049142@kernel.org>
+In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -96,64 +62,128 @@ List-Subscribe: <mailto:linux-parisc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
-X-Spam-Score: -4.00
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[];
-	TAGGED_RCPT(0.00)[]
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 39BBA1F793
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
+MIME-Version: 1.0
 
-On Sat, 12 Dec 2026 11:02:05 +0100,
-Ethan Nelson-Moore wrote:
-> 
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
-> 
-> Numerous sound drivers contain gameport support code, and the kernel
-> also contains input drivers for many gameport joysticks. There are also
-> a few standalone gameport drivers that are not coupled to a sound
-> driver. This adds up to almost 10,000 lines of code that likely sees
-> almost no use in the real world.
-> 
-> Reduce future maintenance workload and eliminate this dead weight by
-> removing all gameport drivers, documentation, and support code from the
-> kernel.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I'm not much against such a removal, but the motivation here sounds a
-bit doubtful.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Haven those stuff been ever so maintenance burden?
-I didn't know, at least for the sound drivers side, they were trivial
-and haven't been touched over years.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Then, the only reason to drop is that those hardware are obsolete?
-But a bunch of PCI drivers are included in this series, and many of
-them are still known to be actively used by users.  That can't be
-justified blindly as obsolete.
+- [High] The fix is incomplete.
 
-Again, I'm not against removal, but I'd like to know whether the
-action can be seen as significant benefit without regression.
+--
 
-Last but not least, it's really late in the game for 7.5.  Such a
-change would be better done earlier.
+net: tulip: fix NULL deref on early open during probe
 
+This patch moves pci_set_drvdata() and the tp->link_change selection in
+tulip_init_one() so they run before register_netdev(). The aim is to stop
+tulip_open() -> tulip_up() -> tulip_set_wolopts() from seeing NULL drvdata
+when the interface is opened right after register_netdev() returns.
 
+> diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
+> index a7200eb66594d..8d2dc22850a56 100644
+> --- a/drivers/net/ethernet/dec/tulip/tulip_core.c
+> +++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
+> @@ -1690,12 +1690,19 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  #endif
+>  	dev->ethtool_ops = &ops;
+>  
+> +	pci_set_drvdata(pdev, dev);
+> +
+> +	if (tp->chip_id == PNIC2)
+> +		tp->link_change = pnic2_lnk_change;
+> +	else if (tp->flags & HAS_NWAY)
+> +		tp->link_change = t21142_lnk_change;
+> +	else if (tp->flags & HAS_PNICNWAY)
+> +		tp->link_change = pnic_lnk_change;
+> +
+>  	i = register_netdev(dev);
+>  	if (i)
+>  		return i;
+>  
+> -	pci_set_drvdata(pdev, dev);
+> -
 
-thanks,
+[ ... ]
 
-Takashi
+> @@ -1707,13 +1714,6 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+
+[ ... ]
+
+>  	/* Reset the xcvr interface and turn on heartbeat. */
+>  	switch (chip_idx) {
+>  	case DC21140:
+
+[Severity: High]
+
+The commit message says this puts "everything the open path touches" in
+place before the device becomes visible. Does that hold for the hardware
+state?
+
+After register_netdev() returns, tulip_init_one() still programs the chip
+in this switch, and then snoozes it:
+
+    /* put the chip in snooze mode until opened */
+    tulip_set_power_state (tp, 0, 1);
+
+Suppose tulip_open() -> tulip_up() runs in the same window this patch
+targets. tulip_up() wakes the chip and starts DMA:
+
+tulip_up() {
+    ...
+    /* Wake the chip from sleep/snooze mode. */
+    tulip_set_power_state (tp, 0, 0);
+    ...
+    iowrite32(tp->csr6 | TxOn, ioaddr + CSR6);
+    ...
+    tulip_start_rxtx(tp);
+    ...
+}
+
+The probe thread then runs this switch. The DC21142 case also covers the
+QEMU 1011:0019 device used for testing:
+
+    case DC21142:
+        if (tp->mii_cnt  ||  tulip_media_cap[dev->if_port] & MediaIsMII) {
+            iowrite32(csr6_mask_defstate, ioaddr + CSR6);
+            iowrite32(0x0000, ioaddr + CSR13);
+            iowrite32(0x0000, ioaddr + CSR14);
+            iowrite32(csr6_mask_hdcap, ioaddr + CSR6);
+        } else
+            t21142_start_nway(dev);
+
+The other cases also write CSR6:
+
+  - MX98713/COMPEX9881 write 0x00000000.
+  - MX98715/MX98725 write 0x01a80000.
+  - LC82C168 rewrites CSR6/CSR12 and resets tp->nway/tp->nwayset.
+
+None of these CSR6 values has the Tx/Rx start bits set. Wouldn't that stop
+Tx/Rx DMA on an interface that is already up?
+
+t21142_start_nway() also rewrites tp->csr6, dev->if_port, tp->nway,
+tp->mediasense, tp->nwayset and tp->lpar without holding tp->lock. Could
+that race with the media timer and the link-change interrupt path, which
+tulip_up() has already started?
+
+The final tulip_set_power_state(tp, 0, 1) then sets CFDD_Snooze in config
+space on HAS_ACPI chips, DC21142/43 among them. That undoes the wake done in
+tulip_up().
+
+The interface would then be IFF_UP, with its queue started and its timer
+armed, while the chip is stopped or snoozed. That would lead to Tx watchdog
+timeouts and no Rx.
+
+Would it be better to move register_netdev() to the end of tulip_init_one(),
+after the xcvr reset switch and the tulip_set_power_state(tp, 0, 1) call?
+That would also cover the drvdata and link_change ordering, so the
+individual lines would not need to be reordered.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212034142.2876402-1-yuanfuxie%40stu.pku.edu.cn
