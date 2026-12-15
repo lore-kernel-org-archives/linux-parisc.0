@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295258;
-	b=qSQ3O46VzJrYkavdP43CSZ7PvRTYyhd9WI/Uy/fdfbqZS50NJTGsHktCYgnKxwthdbON
-	 ouj+XwZT8mlDHFnAqSTbajaZpmBKn7hV0xnKbaX+Z3w5eexUMjw3p2w/iqnztx3PJiNX5
-	 paN2NFp7iACX9BY2v6eeYAzkXb6FtDTqUOxMOwINQKSRUVrFWj3eXhcRc6zAg3EIcSWi9
-	 P5S30Q3hsPxKsjP5BvEjVu3YmZGqXJH710lB9rpKIlm9xP5T+Tcm9oGQuGrJr3ai+MDrT
-	 H2YjhV18RdWHZBz019SNKhN/4q6menu9F6g83Ee8RD/9oeHOfAS10P77/37ywNA8W8A==
+	t=1797295896;
+	b=5DGIVrJ2UX7WHX0TTgR5ORV+Wbt1D3q9Oo/Fh0O53Dpf2x7diISucUaEfvPRNbr4my+S
+	 SQyQOV33E0vqaHqea+CPypuQWQEiBCHm91rdMhvdMx4BsCQZATXB+mEO8l//1ezS2fEkL
+	 9vpb2LG+lP8jcggHUsuSuZGY1pZCQfAb9JGy9fLnVaQ6hhMRO6W5JNCUhZimyPuKmaSMz
+	 A9hGKO6yNgIHW36oXS6je771LdrM4vlB62t5izG/GWHbTN+sX7LyA/uL4LpPNX61jHlqT
+	 VDWaOXFDlzJ8jgNBqh2pcWLhYnkUe9Rd7bmg4JcLwvxfVJeAWOckbMzHj0hnw1jnjvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295896;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
-	b=NjdUoTGSzrPPsTMSuRgaTp/wtByO6GJiejH6LquWqRqByVR9w0e4iO1C1zrPiU4mSSJV
-	 hlW95qaa6MVpv3bzUHByI1dVMFTk9q1ePPTnM8XqfTb/xyGxXCdtDgQ0q9rmqjVYqD1Lx
-	 X06AsPHMx4r0mTfHcJZza2G/PLPagH/UvCpWZ0xOkJ1yjoc06gcL3mkjGRHGhK7HW2G6Y
-	 j30Fb7YWhCulEn0SQ6YsPkOL8QSYPuzUbe7qjBN2R/ABju1lh4KZj38M9aQ0Cu2gBq0sd
-	 mavhl8tIt5bLCZEXuWVM5+N8SNQJCANw9KCEVqITDYl2FwZzFLHrlMBxVUuksZyfgdw==
+	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
+	b=xGVehZxFD+Z+SL2OkWsfgiFT8PRWGNPH89WrYHKl5m0/JupumXIFFuBZc7m1aiBJ+P0A
+	 NCX/cbOb7GQQf7hfNTbs0scsY1Yh4CKL81tViu4uAniIcp9KyJhDOyOZLYi6kbbqd52ft
+	 RS2dUbMO04oVhftscaYyq/az605wxX15WBzRhmUMG9dqGIaNMGITUsp+z7a35n/rNhKpD
+	 KAmVh243375DF187K8FKC+TI35ORlNO19X9WJqZbkOK3SB8uogLRqKN/ruY8RsjOmvi0l
+	 u2QDkwIBtMVqchT6xz8J4z1E/rA0IqsaWv7UfTuVB5LDHF12dPepjyH6+O0qhibYCxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JF/iakXs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC44606A683
-	for <linux-parisc@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD558606A336
+	for <linux-parisc@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF2E1F0156A
-	for <linux-parisc@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8151A1F01803
+	for <linux-parisc@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295258;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	s=k20260515; t=1797295896;
+	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
-	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
-	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
-	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
-	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
-	 2XD8pH77Zkf1Q==
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94965745d92so19826085a.2
-        for <linux-parisc@vger.kernel.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH5qC3A11pxz9s5nsmThwa4YKo9xfEEUZe4zzw8mv10x6yXhKffCIxIald3OhHhW43cDFAt5xR0SAm3P1s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/PU/KGZ3xt6KlAHoL5uSRyf69p9tMld0wtHItv891vxbWz1b9
-	h8BbNjNZWdJLoSBn5K3JYKAmLtiIQLs8nq3g8czOqsYkpoNxEbkd/618DTqW3WUt+ZQTwG4zsVz
-	8UN0sQ+tl5MCbMvqzrifoNMt51T9BjYk=
-X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
- af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
- 16:40:57 -0800 (PST)
+	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
+	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
+	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
+	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
+	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
+	 DNSgQoNF9LZIg==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94961ed97bcso23153985a.1
+        for <linux-parisc@vger.kernel.org>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHilFBiooN5HZVfMK4OI9AP8WMfnaruszpkpyMkk4Zim+Fpn62UqdwCKLoYEYYnC9+qeHDW6E9XT3zOxfw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cXH3nq/T1tyS+f1yC7vR/H47A0sLKvlrBl8s+ZsgStMGhZjED
+	Feygv1C+AUHRCDveKK0u1j/INIM1m+Umn3nqq+SXNFEm0fqOFeSSuevREiNGeswF3a4F3JPYJ1q
+	1n7itvvKw2X4yMX25baDPiYKsp5J4Usc=
+X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
+ af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
+ 16:51:35 -0800 (PST)
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -63,10 +63,10 @@ References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71Ue
  <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
 In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
 From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:40:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
-X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Date: Mon, 14 Dec 2026 16:51:24 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
+Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
 Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
@@ -98,6 +98,8 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
 	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+
+Hi Steven,
 
 On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
 g> wrote:
@@ -133,7 +135,9 @@ er
 n
 > about it.
 
-Sounds good. Let's try to land some changes via subsystem trees.
+Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
+ the
+tracing subsystem. Shall we apply them to 7.5?
 
 Thanks,
 Song
