@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.71.212.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610815;
-	b=lsoZ8TJfEyu3DlB1g2C+A0RSBa756y5Wq8WXt2dvSX+z3rQuQq5t7WS4VdhcsfnJHCoM
-	 i4bHpAWKyJ7Kst9U0qY68/cxRtpvG2omDo36K9l8WYqwbpNDNIDKv3O2KjRvml3zpACYi
-	 QFbyytV8MifMiyUp3tGGqLFdADssylTloAyFTk906iIwA698OUcDbmQfBjj73AcFVUV+R
-	 bO8gHjSku/iXduFIoQ71IYr//uxkvX3xx0XpKu+X+az95noCL6Jnkf80A1RSHCaHHDAfp
-	 7kosS1tSAvvx4tGagsVB62ns/7dK8ZvvifGhPsIpoFBewlF6aVAvQ3GATCqbHbYnZFA==
+	t=1797611608;
+	b=2+MYGRs3CbWJ+hUQ+uImiB72NkF6vbLaqMmOVVB933h5BNulKTZTwyvoNA5PyhcuVd8z
+	 KOM11AgbW0BqAFHxWNdahgTVJmDRG5zD5tr2HKuJp2FfIsKDOwLkEizuGTJbF9T1CV4bo
+	 cq0uJ2GzJP4/7fzO85FUBshUVMZ99pgh8Nczv+Pw+Z45/pjSKqqb0to+AmyH3VpwsXKWn
+	 rEn7fPx1fBMAkLjL+ekHl0R6qGWZCf5QBUae2vBnu/zDpghX2MUnVEsK9HCatvrDaLcl4
+	 pPnkSupOl9qxg0tmL24h7ZNmQkNjY52A3yLvS2r8ep3f1GYqxLLWTmbPJdBku6fMarA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610815;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UiJOgHjdauJzOBEJHGY06yALINzFxSycmh6VEnOWL2U=;
-	b=TNkQEMKjey4WxcTkDpQ+T/o50sLdREObYoJAVSHyTxHypjncAwD38j2+Q7BC/Pfxu/eY
-	 G6ZepqjaM8Slg6CekHl33yM/Et5lO+pSMs9GDHzTQn8rTcDmepvce12zDeXbeXLWyST3i
-	 tAkbqnQO60JZ1RAtY8yHn5SCaR/qEBGAMFy7LRUj16LlhamScnjCFAhTMrg0WeZClGJTJ
-	 UwYfYGUYaXx7Td2lYKRRWj/44VUP769td/aE9tBOPhPJDB/WNjr9YS2pTWigQooI9mVOo
-	 HaIB8FZlRZjKDesZXEWO/wHIHO5Nakrftl02+LCHPYDPfyUFPshnSWSc33ewjoK4hKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611608;
+	h=DMARC-Filter:DKIM-Signature:X-RG-SOPHOS:X-RG-VADE-SC:X-RG-VADE:
+	 X-Originating-IP:X-RG-Env-Sender:X-RG-Rigid:X-RazorGate-Vade:
+	 X-RazorGate-Vade-Verdict:X-RazorGate-Vade-Classification:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=taDro3vBnre5umKE3fvRm0x83S7ZlFQq5RpLimIUcCA=;
+	b=aFt4TPA/6tIkXnPGLwcTeLCOa5StL6C11m4CyqUWLfXUL7nbeuMbi1+I0RJkwiyKghNA
+	 V68jSDzfzPpbgYG2bF2zlV3NVCkyDf2TiHPnzWyInR04KRl0n7LKD8ET3zoLiwa0k2GfD
+	 a2jwWidOJhq6QT3GsPwT+wQzhjacNxqM9uiSWmaddu6dsliqmLE6QT5wkaiBtFmSfqDaZ
+	 +77q2Y0B2030+DZMMbzD9+ActCFFcjiXVtf/VwPRHRJxo0pdyL9xTLulEijf5zl83GfW1
+	 3fNusYAWFmsXxC3myczJWGcmTimTQLkIc/M+1C9BN96HRmEfG0FAQXG6oYcWPi09Fxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="MXwy/I4l";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q8acHTHV;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dmarc=pass header.from=bell.net;
+	spf=pass smtp.mailfrom=bell.net;
+	dkim=pass header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=CwBriZtw;
+	arc=none smtp.remote-ip=209.71.212.29
+Received: from cmx-torrgo001.bell.net (mta-tor-002.bell.net [209.71.212.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA074606A683
-	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 16:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA074606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE2D606A32D
+	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 16:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE2D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bell.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bell.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MXwy/I4l;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q8acHTHV
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id D7DF01400101
-	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 11:20:13 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:20:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797610808;
-	 x=1797697208; bh=UiJOgHjdauJzOBEJHGY06yALINzFxSycmh6VEnOWL2U=; b=
-	MXwy/I4liECTX+WqySpJ+fgxUmu2c7TAWom2u+zvEjmzYZ1gAjvTDXOSbY4ShhCN
-	2LoPD34F8NmXu7LOvhYGtc8f7Kx0Mz3XpSE5c5oDWy3hrZnxQKvC/4MAyTxXOa2u
-	UwVaxcE5imGIcwKR8yv3I47qpgYrESbsYmfr0teINTC59qX0tyZlYgXFkNKeLG2U
-	WZNmNWzbo94XMs0JxwT+AUPQFnUdbGIk4Xn4Kngyg+kAsITRDHriSlP3/houKQ/h
-	tjiUg24QkYJ1ctxp/I4ThdMrBfyrjGQz4lTenCzpnd91Qo1iKxbR/R+eBzzclEdi
-	GmeYFFam335hB/l9l15IsA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610808; x=
-	1797697208; bh=UiJOgHjdauJzOBEJHGY06yALINzFxSycmh6VEnOWL2U=; b=Q
-	8acHTHVYf92UwL2u4soFzuQNUauAFfK9NqodLwgJLgNxvTkiKg5cYz41s1Nl10nE
-	GVCqNtWALlBGMQUF3MHY8oXcZnEAfcWk1/4OCwbi4544K/NEEQLLjo8gQgPDYcTw
-	LGUzS+IhnH6zFYQT2jwfk+KefSfjijrPtnQXsju+9SntnJvakj0YXkS/SrfKPNuW
-	1L+8/gCZePIyT3snx8zUw5bMi5MbY7EG3YPPXAgs0n3KICPiTgif2hMPIM65nZvT
-	NomKagfgJ+jt7xHHSuzbRpb8hhmp7y2BLkHTVY8gqe3/h2WLy5A+hVE0tK9q/DT9
-	01qfyRh52mpL8A1mjfXjg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797610808; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXBhcmlzY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ZoYpw1+DZq/vxa4qvAAsT268Z9QjWiakg023XH8ITZSTRdY
-	/PdUfHUmvFtmHA57NV7miuR8KRtVU/ss0D7lU2tkF0Dfv0RhLCyJYwNK5Qig5+t7
-	70dTaxFXnUQs1TGJCS6tVCqKzcX6PBBkW6f+fMAUg8csJMxhOGsVQ+FfJgo/APDm
-	CJEiaX8zrJxZ9RFcaRBmTipfg3YvbWi8SpgeRezw31/glNZrBJscC5SeMa8doPHN
-	H+W9v+GdiODhQGNoWAZniUCbFA8shW6IlEU7QjiCupQ9U/5+qFua3jtk2q9KJ5Ht
-	mrJKlrz4BYRZ4inVPQBtxplgmBuR6wmYL0Qd3tQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m/omZeILVCijLjZvxo6AME1SeNBl8mVp5hH3k3ALDNQ=:zaJeNMy464flbOjF7GGZ9ze/vIjGO4qPOFXpm7ojDCk=;
-X-ME-Sender: <xms:M10la7CUOXK7mDJzMZuid7Is5UT_sFhYYKa1kyLjPhHzJA4d5gXX0Q>
-    <xme:M10la8VC6euucd2hDkM0W1VSTawwREM2HsRCWYRMW5agQw8z_q2hPbZmpy0mvb7cY
-    _KIA7zCDJGyoUxRQ2lSRr48Jd-pzTeaMVpHTDHVf68AE6wsQZYHvjI>
-X-ME-Proxy-Cause: dmFkZTENF0/8aJ/l2yXWD2pie7Bbix+dnCIWefdfbefCuYUIrYKfBQ637BLb+yUeJ8cEnB
-    5CVhMwGdchCiQArjf6ak0UnAHE5nhag73y3hpd+I0JLG1YxdldrNoZLtxeJBLzlq/hz47F
-    Spr6RupKaybUM0664HfEhG3D84nFfmct2qBy+EG2p2Tji5UeVc+7eu4yqe+1wxjnCFf1xS
-    s/uz1MHNMj0PX4AXgNfvjuF+HfAEorup0meTYRTkS3urpbrAz8ViIG7mxOC5YpO4hVktYh
-    EJYHEwNM6ipEYApOU2BE5mGt9r3PqYkCd6t9sPXEfBU3mNuULPAcnVZ6bjX+YMf3F6hwdu
-    PfPv1kuKi2Bksyy5QrbIf4NABBKGuLXKly8qiHZl+O598o3FIR6eWFodCRP24GvDaG4RgA
-    yiW5ZfZG1WzPuDdQFb72yI8RPmGgwcHhnmY3Q1PMSlSfssLsDpLbZXSwonfn7HhYkANnhK
-    ERufm+Ht6aCzHy2R9E9tjN+Ro6d6MyKufelfhFaMO2qcN2jw8b2BDqQQVrcVZ8FqszRM4F
-    uXDPLeP3Mf6YyurUyoVRERTK07WMu38I8NxQeGmW3FMNlByppsA2lb3NicFZ570tvgBuk4
-    P4UWhdU2BkS1gQ/SepTQeR+IS6ULrIyaf5+nuncQEUXoD/wmv4W67rSjqwuw
-X-ME-Proxy: <xmx:NV0layYztSBrEAqRS7Nu8EvFUyunj_6Nqg9SXiWvheV_Lfh86muyZw>
-    <xmx:NV0la08qQXLcJHT_mF1Fg2m72mHNUMh9awkfwK--2wcFufhWKPhBRQ>
-    <xmx:NV0laxSREZcwqP0P1ucNT9-ecb09a3JiX64YRXI-V9GlXM-wisavZQ>
-    <xmx:NV0la3I9I3Jjz960EyHzlEnPi3eaMhfURG2bgMtNrRKfdNUHwHN_vA>
-    <xmx:OF0lay6XHQOMAgLGnOgkY-H8jj-FG5Z8zXFp6gr9V2FaF2eSdjUGvo30>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 86DE532A009C; Fri, 18 Dec 2026 11:20:03 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=bell.net header.i=@bell.net header.a=rsa-sha256 header.s=selector1 header.b=CwBriZtw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bell.net; s=selector1; t=1797611608; 
+        bh=taDro3vBnre5umKE3fvRm0x83S7ZlFQq5RpLimIUcCA=;
+        h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+        b=CwBriZtwCs/9+/BIKd/RiZ2hF9+KTWXQMGYWItjY4/KLdbDVTXcnSAz0N1CJ6sevfOlnpjKGaPC+NHCjzjxl2oBCsl/3YSMQrBA4Ilbs5E/WRzef6IJkJvdh80iiLmW1xbPFxQa4FojhdWjHJmhR52o8owJ0sHTZuvTHFIclCrqlKIbx7vZykEbLXJxmu0FLkeZ6Gx4PpqtiQUL1XjBdccz9SCvpLmYysiwgFUERiGLuezem0CCmdL7PwKcu636ZXH19o4c6Bt+eDKZkgWwNERmPz8eXuz2RN76V6+QNIf0k2Wk2XgLbNfpF5m0WQmL93ymfb8N/tjFCEDnkVfUuGw==
+X-RG-SOPHOS: Clean
+X-RG-VADE-SC: 0
+X-RG-VADE: Clean
+X-RG-Env-Sender: dave.anglin@bell.net
+X-RG-Rigid: 6B1854AF01809A1C
+X-RazorGate-Vade: dmFkZTF689h3g/I0YNiuXA0HuAdT2CR5RPj4Xddw52CRAYx9m0Q2kxyDyc+ozr6dJUU95rt+AXMyhHifMSfNN6E5r10+35b8XRFXb50Xb+TK6/d8vdMF+z4nLLQc0swDK6cr0E1zhn3G10yAPeXPChaeIamqUs3mpuZSXgz42+j9HfPSQySdYDv4zGMsB+7C1mIBWp0JxBUZkNj5jxZSUK6rd7nh5JcF7YLwyzqH8k0ymaln8w3qUqvOAG27ssmJm0N2jv2/972FCq95XUdPrHej1rKrMI/1oCwEfjTyAxjVN1wG5CwZgaUepHMzWB1k2tdKskg5qzfV9JBGFmRBMKmH1A5adyGHmjjE+Fy/40VnNpsq47nidJV4v5KU4T5Gp52xdgVp0CJRWe3q+nJCGLtpxO/259UA+gH/3Xa3XKGUzB9pGOHzOq3pkd2tPh3EDFoDw2iVC+z8OmSbuVxbIwGI8M88BkikvQy9wrJ/cxaheVuQGOAx6sXF9OwyDrdK0DuSIWpOUUEJNiWNuoKXzoOEhe56MmLc/xzjIzrmKGCtAexRLe4Mjpi2ep0vJRkP1mwusrc5/35+A23v1o9Q0/SA+Jo5CXdKloHDLC/8JKavN1RQAQHhv6tIBEm8Gf66v2oWL+Tsj2YznT+jo5Zx72aGjYvoefnw/WDUtLop5/mlp8h50w
+X-RazorGate-Vade-Verdict: clean 0
+X-RazorGate-Vade-Classification: clean
+Received: from mx3210.local (142.126.193.26) by cmx-torrgo001.bell.net (authenticated as dave.anglin@bell.net)
+        id 6B1854AF01809A1C; Fri, 18 Dec 2026 11:33:17 -0500
+Date: Fri, 18 Dec 2026 11:33:16 -0500
+From: John David Anglin <dave.anglin@bell.net>
+To: Helge Deller <deller@gmx.de>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Cc: linux-parisc@vger.kernel.org
+Subject: [PATCH v2] fs/exec: Fix off-by-one stack expansion overshoot on
+ CONFIG_STACK_GROWSUP
+Message-ID: <ayVgQo6YuEI-dj7e@mx3210.local>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -115,37 +66,89 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AoBfxN1wvn3V
-Date: Fri, 18 Dec 2026 17:19:42 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Helge Deller" <deller@kernel.org>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- "Andreas Schwab" <schwab@linux-m68k.org>, linux-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- "TAKANO Mitsuhiro" <takano32@gmail.com>, "Chris Zankel" <chris@zankel.net>,
- sparclinux@vger.kernel.org, linux-parisc@vger.kernel.org,
- "Max Filippov" <jcmvbkbc@gmail.com>
-Cc: "Helge Deller" <deller@gmx.de>
-Message-Id: <57ce6e05-b169-40b3-825f-8e469429da0d@app.fastmail.com>
-In-Reply-To: <20261218130054.3105-7-deller@kernel.org>
-References: <20261218130054.3105-1-deller@kernel.org>
- <20261218130054.3105-7-deller@kernel.org>
-Subject: Re: [PATCH v5 6/7] mips: Use generic uapi/asm/msgbuf.h header file
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="7E5g1n2KsCnnMRV9"
+Content-Disposition: inline
 
-On Fri, Dec 18, 2026, at 14:00, Helge Deller wrote:
-> From: Helge Deller <deller@gmx.de>
->
-> The generic header now handles the big-endian case correctly.
->
-> Signed-off-by: Helge Deller <deller@gmx.de>
-> Cc: linux-mips@vger.kernel.org
-> ---
->  arch/mips/include/uapi/asm/msgbuf.h | 68 -----------------------------
+--7E5g1n2KsCnnMRV9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I think we should fix the n32 case first and make sure it sees the
-32-bit definitions that are actually used.
+When executing a binary with a tight stack limit on architectures where
+the stack grows upward (such as parisc), setup_arg_pages() expands the
+stack one page beyond RLIMIT_STACK and kills the process with SIGSEGV,
+causing the glibc test elf/tst-dl-llp-stack to fail:
 
-    ARnd
+   (ulimit -s 132; /usr/bin/true); echo $?
+  Segmentation fault
+  139
+   (ulimit -s 136; /usr/bin/true); echo $?
+  0
+
+expand_stack_locked() takes an inclusive address inside the target page
+and rounds up to the next page boundary when growing upward:
+
+  - Downward stack: stack_base is the lowest byte of the stack VMA
+    (vma->vm_end - stack_expand).
+  - Upward stack:   stack_base must be the highest byte of the stack VMA
+    (vma->vm_start + stack_expand - 1), not the exclusive end
+    (vma->vm_start + stack_expand).
+
+Passing vma->vm_start + stack_expand points to the first byte of the
+next page, causing expand_upwards() to grow vm_end one page past
+RLIMIT_STACK and fail acct_stack_growth() with -ENOMEM.
+
+Subtract 1 so stack_base is the inclusive upper byte of the desired
+stack VMA, clamping to stack_size so stack_base never precedes
+vma->vm_end - 1 when RLIMIT_STACK is smaller than the initial stack.
+
+Reported-by: Adhemerval Zanella Netto <adhemerval.zanella@linaro.org>
+Signed-off-by: John David Anglin <danglin@gcc.gnu.org>
+---
+Changes in v2:
+- Simplify calculation to `vma->vm_start + max(stack_size, stack_expand) - =
+1`
+  instead of branching on `stack_expand > stack_size`.
+- Clarify commit message explanation and note that this fixes the
+  elf/tst-dl-llp-stack glibc test.
+
+ fs/exec.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 3f301138e65a..210a84abcd2c 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -707,7 +707,8 @@ int setup_arg_pages(struct linux_binprm *bprm,
+ 	stack_expand =3D min(rlim_stack, stack_size + stack_expand);
+=20
+ #ifdef CONFIG_STACK_GROWSUP
+-	stack_base =3D vma->vm_start + stack_expand;
++	/* expand_upwards takes an inclusive end address (last byte in VMA). */
++	stack_base =3D vma->vm_start + max(stack_size, stack_expand) - 1;
+ #else
+ 	stack_base =3D vma->vm_end - stack_expand;
+ #endif
+
+--7E5g1n2KsCnnMRV9
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEnRzl+6e9+DTrEhyEXb/Nrl8ZTfEFAmslYEMACgkQXb/Nrl8Z
+TfGrNQ/+JqXzp79Dea6QgWVf2Ah9ZTQXGsswy9emY+yQxhu0Wlk9xLIvUddaWskf
+0CA3NiPP56jNEaniab0qdpEoginOl9CCBOa39HcWUBi10rcnSYzIhooXKfaJziRs
+GgDG5aFi6xzHo0AeiepEx4za0TgvOqKPRlefJIDewWvMpNcpFeXExN1XYRSUiGSW
+nnlOdbdAZ24hSJvKozxQHUM961+zTDcLSyvoGCiinUFssiXmHXOEM90wvCWiMjTQ
+0dQr31L3l8qrAPmDBftTyyC/xkupbBVyK8GWoPfqlLiYhrul9akebAXLYhxq/qRX
+p+qfa05upaVQM++0otx2IU4Oh1HjPYUvy0Rq+vEGPmaJtslDEAStnw2/8JzEh9Jm
+GX76sl/ykLdyYpPP+qFqrEEdDO4PCMqS5fvByJeiB3CFLCj64DQwMztH5YHuMH0C
+dXdea8VnR8AiusKPScQtkHpbLnW3P5CHsGPvcxTG54HOcZsu/A0hzv50wolLTE4F
+IiGTRVWdLaIVRxe/vrHaMNMTze4BUndmG65HqL1mD+qeohL3qY8Ie0iW1WMop3WV
+qCil7NEovy2ToAJW5b85KAfqfdAeXzevGXWbUSqj21DAZHgdeHf+h/dZQRSq3fIh
+uXT7fyir9BOPYkTRZQ+VXmUbyf8RY8uRf2+WW6WwBWg2jF9EyCw=
+=OBqQ
+-----END PGP SIGNATURE-----
+
+--7E5g1n2KsCnnMRV9--
