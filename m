@@ -1,110 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613522;
-	b=RUV2y6+O4fOUtmfUSQKT+hE8JiWTIRUt9cVQiBOsLzNnFjJ+YNWDEbuVTzFYiWg/psCH
-	 h1v5TbVORKpeGGv2uPwCY9rTa4SDBh4mHxNrD3szQvLC6ked+iv+4+TdzK3dWliAsKvRv
-	 aMctMsxP2uCTe12bp9v7RKgvJ61Qne8lRP54JdTxaIlG2MT7HzIjPzJkoynQIpNcPe7MG
-	 sB3g+ZMGqENyuB31IcvACfSLJKBK2zRPVcaQWKewLfwwVf/qGc6BRxnNId8rBOfR6UcFS
-	 t41RCqtPIsoZOGx0VIPN2uiW2HZlU2Zrh2QczMTUlc7Yk6LOwaCm0hYw+q7iGEbdmQA==
+	t=1797613762;
+	b=B4NMNyG/d8nxH/FNpjwVN68uVpxrzQzIrGRr0xSkwkE2n03iESGHmj5pbmNwgFZPWh/Z
+	 xS8GiKnrleVGbNzULwNahIufeBrk6HpjJCsS7XJ+InOtMNUTkhAHj9OIk1zy8uTGySgQO
+	 Ml5aKgt+B5qO9iwHE+cGeVs/rVasnmiqkYnyYrBpiwlP1crI9XmYrs5cXBQYi/XhOi3F5
+	 beGOnEUkIcEKS9OxfMUEndm/nsbrtDP9axvhwzYSLDyG3ny2J9eLx8Fhom+Zgr+TnowGH
+	 9srm+WqPxI4pa0D5hpp90wS9pFBXxeLUT68+ysa0XrYiGTHiN90bwoiwzI6JWpjvDYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613762;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GymVylX+l2j2CrVLD9A4Pp/u87hjb3Rmk1E7czp7o0w=;
-	b=fzrQ+UsuTpBNU91j+JWwqXGtDsVHi1av6B1UCKbJZxuvsf004pCxICtxovJIQLZAOEYZ
-	 WOrRt4wI9RiTHYd+bFtFGjDqL2WFWtCAmbl1iTFO2vY/TsuryFiTI3GGUdFa8x7nTJYOY
-	 qKuCReF7+5zvcZAQMymtEu1bSIIUoRSTeyXZlMUWJGEqa7nqhoGfQdPCPp5TdA1Q6yhLU
-	 vi9H+eB5mmPsO3aoWwq18Sm3Q7rVOX4wuNhefMwd6EoEcj20Gg43fD4pd3W7xCAbAc4xR
-	 cDSCzFc3dCTAoJG6OHa5GCXcltGXAUoiRzzbn+dEg5GB48W3/tzr6Vsab8LdP9aWH/g==
+	bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=;
+	b=r4WfnRN1XbEASPNwgiemUOwzIJ/rtqJ4CpW8eV/jCjKKaYD9GV2C+R3ZD7eewt4c0CI5
+	 tTGKCytXGCNv/URB++zvKpBQpDPXK3szsAE6LR5m/r6UBJ+ewkPX73i+ZnuJkIZT5uny2
+	 OrjTh1E03oe+ozw0rJsB2k9r1LSyNGCAPrCvspgGz4dUawROjrGPDvz/ZKXLkc7EsNJmo
+	 VFrxbI5/lUohVs3wU4YgGKWDKlL3kEEOAGsrxjA8Cqx4sYaKsVei5LCXla3qltK4oMQqA
+	 c3rNMfm+PV7oja8iIkE3nvTMXBYn+AOh3IpOTIY89JarJ28DtYw2Glbaym/oTnvG2hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arndb.de;
 	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="Hie9nNK/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Fjn8yAc5;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=rIujCGzg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RT4Ssyxm;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD45F606A334
-	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 17:05:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD45F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAA1606A33A
+	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 17:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFAA1606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=Hie9nNK/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Fjn8yAc5
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=rIujCGzg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RT4Ssyxm
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id B90B9EC0252
-	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 12:05:20 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 0D43914001EA
+	for <linux-parisc@vger.kernel.org>; Fri, 18 Dec 2026 12:09:20 -0500 (EST)
 Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 12:05:20 -0500
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 12:09:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797613515;
-	 x=1797699915; bh=GymVylX+l2j2CrVLD9A4Pp/u87hjb3Rmk1E7czp7o0w=; b=
-	Hie9nNK/iiIsEHOmzZ8ixPBw+XAFiwFUFXNPWCx56vtDSVG9VjupKnJgxsCfBka+
-	ZpK4RHGeLshlhCsPGQXNkOCU+KtlfLzXG9r1XX1P/tjpdTHK3qADlS+CFaloWfjY
-	h9xb3reujIZt5EwD3xLBSG5Dg4m0HwncQT7klwvIaLZJh/W2pzdVl7x2en+ex+u0
-	5vXMrie/hD7QhJaOZY27YL8tXDIDVufb3XR+4522oKpJMqEe9BIIVzTDaN/drui7
-	6lhhz4DtMMaNs7joO96MOs3a+d4gzbtY5lnTV7wkaXnBDeZO3QG+kXF1zAxMSn7Y
-	I7ip2w81uqxabFFb477avA==
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797613756;
+	 x=1797700156; bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=; b=
+	rIujCGzgagssIT8GX7VdrpNZWmUUx45Ce5MTYF/2Yd3tO3neYwsh1tLSBX6PDtbC
+	1J0ZRbIdIbaZ/zBFHgqDZBHGm9rGTVSXT7/SNT+uEI+DpUmWrq+B9waQ6S7r5UV9
+	n7So/irRJAi2F7LKNIx1neR5H58/6r75zlhVul6OvLzxgQN1fE1gFsQFIVTwAEEY
+	XfZqWaRqzAN90YCtudRgYvmJYgbe7qVbXku/5zug+B/yUNzJ6TN8ptqjJkU9ykfY
+	fkBj5Dakz12VtYHnbnas7ETe3EKSTUWZU25aLL034/vlC/R0/1DH51S3s1cQLu6E
+	MLynQlZdOmCZ1G6U0npm3g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797613515; x=1797699915; bh=G
-	ymVylX+l2j2CrVLD9A4Pp/u87hjb3Rmk1E7czp7o0w=; b=Fjn8yAc5hZqtgTZB0
-	B2CPhKP1iElGhjYfviBpjlAG082FSxPlqd0WALoVNqdWJzjNAm8rn0GKaQNijppk
-	hD5MNa19B6tPd9bf3JnF+ViuCEfqyg+SaoWTNg5/MPTw6G4CVyDYJLwM6goVndxv
-	7htthux6ry8OGb/nCxyxjJzJq7kuyeznh3wj4PIhoLWkEstQM0fbLXN3beoaXP7w
-	B7JtE8FV+LerQzcW19lfUHR+fl38XkBvB7h3kjd6z3ylxiVpkGQfahnKtCPdf8Qy
-	U6WDp5gSGf0lQZ0J9HsmnDN/vm58Qi56E+zbfqfw3qSZhk1P0uGXwICJqLXnmktC
-	gEPCA==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797613756; x=
+	1797700156; bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=; b=R
+	T4SsyxmpBofy5GcjDQH91r/7ZFbRH/Arzmu90K2vA0gJS2hV+En+9q9LjUfB+g+q
+	swouZLh9tKBPKmxX6ysu5DNtWTgFe36Scd631VZEgcJwyFH1VwYTgzspKWiKCA5I
+	h/cOGHF5Dla8cxpeoo1iomB2VrIRsroYndlmExilq5qEGThWtXHulgamH6igXQjW
+	5d67Gz6Gm4cXM78xyWJTCte1ufkQpkrP/8iGlOuW4J+XqsLppVw9ehO0IQdoqpqd
+	0nciAB71COVJOKyLysnTDMcqzrhFeVOp//WUcgAtzKQ4wx6yPZFcnJhe/gsOTJJW
+	5PFVRn2OSr8FQQGO+JFlQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797613515; d=arndb.de;
+DKIM2-Signature: i=1; m=1; t=1797613756; d=arndb.de;
 	mf=PGFybmRAYXJuZGIuZGU+;
 	rt=PGxpbnV4LXBhcmlzY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:m9VuRUBAEjW0pzAxvCxV2/Ks4jEgGwgu5AOzhyKDiYsVEQ8
-	LsFh/YB/e9h/GL+ROQeNg5OhuvpiC9CRCwHE36DeWXfvdE8NNMueMSCwNXP1z/L1
-	YCI/WD9DSgirBIfIxCdf2kZpG0LqERp4lKj8YLFFtEtB+lG86zf6mCOOkLYbl9ff
-	BK60FeUm+UTtJGCYRtfyXfBKBIa/PsAC+RLTdf4R5sVLYxChJovF105YNIbq70L1
-	NKrWMO5dzHlFtLm6qsOlxfiw7zlEC5fSizKaq5ytp+LxKH1QdfZ5VH4pdA7ARYZ5
-	wJDIy6q106Oc1rkgZsHCnbp9eqO9LsFNL3K4Zag==;
+	s=fm3:rsa-sha256:HY8ZdzTdqq2SjcZKF3ODdsfqbW/YMO8zcZL+auIlLWvuR5g
+	zFom84KnyQlI8soYyXjsbucjhW3jONsKlu6VDqmKqt77urSuT3S1qxQKUxPf5LnH
+	2ouMgnuWdZ/SRTRuVVxI51vfTuwESdkVzby2NmlE1hgUd93Lh/hpR9F1QLhwvEK6
+	zJquCr+m2K0LpK5Tto2mhUHG1tezyTc4xnSF7A1PGLP3VqpGpOwrKFORLB7f9uf0
+	226rt9J9U+elG6tW2V/RLYjLZfBX7pl2LdwsC/7bNWMo/UQBlHMm2biO29eTJGwx
+	tH03ceFaO2ZtQ5I3k7k2dwEGGoIf7PfNC/ERVVg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:fZ/fQBPkIVbLGlcihO+0V9rC9jT3ef58LywJ8yHt/FM=:lLXTrL1dNEgpXXItHiJmICSIXpvBDuDZlTTnw/1SlfY=;
-X-ME-Sender: <xms:x2clazD9ey_JpkcpZlGBEJ9tC6Me9EvUgSMFn1yb7m891-_IInOuBw>
-    <xme:x2cla0XBEoEur8buvwEqmkLNDEEhzj86NvbadCdweFTaAOMtP-9fBToYU8WXrYySh
-    DdWodfvliYPH8uPjPC8WhdCNK-RGIyARkTILnpW69djr28A8SDbYP0>
-X-ME-Proxy-Cause: dmFkZTGS0kRP10aYJA1h32FI7v2+UtI9v3Y4cH4ovPIcQbHMHJVCS5/dUppF72oDWrVyIL
-    DWfSXcwj5mvRx6EeWa4w7D/KHgJHv3q05jXuEvQSCz9an3ueI0ud7mmIxwL2w1jwotVncz
-    7IFx69i7fotLZSd2HlsqksjyXrHJoi6M0A4ssbH0jBbJM8ijcU1MAaW77eMPEg0UfLX2nj
-    Gsf/KBrq0q4wpFd8ORMZXM62H6WT7u5gCrcbSUVWwCRJ3ncAmLUuyLqea/XGFCaibz+HyK
-    CC99MIdcMgY/vNZUTnlI0jcw430RWxEGxgNrfJ11hARpRzG2nmoC/pRLJigiwR7xnBW2SF
-    tliAti+shoK/HIWaGSJe9hpLGAYIK2s7pglmRUi44DpqeOptngDMH+Ky9uMoJp2H6AXuPY
-    75HEWRzivyIcCMfI146TTZQXY1FRs6z9Y/r88rVykGW0NipwX1W6J3u+mtgMpTTqbkbUEW
-    XilhaWbj2iEV7ojFO9jEm37YXqrm9sxGdIyyPO4kTinbI35fhn/x0z9/N6qVbIGLDgXf6q
-    eQxTWFOMjCXAPQxxyj3Nqb7Non5ifUvyAQ6poJdEBCqPir3Y+2RD1Gnc0MVpoV5WlQzesN
-    GJs6SlmOr/9aUep0W8r2TVFi2RzgVrN2MlDSa+VY06gZkPcpe5tDSSaFGcWw
-X-ME-Proxy: <xmx:yWcla6a_6v5f8_3vbubHFf73y6KJWV3KqqepLK5jhhQ_i78YlGmMZA>
-    <xmx:yWcla8_8SLE9710Xj4H2GAWguePcQIxaURuVXvP8_DVHivYt-97OeA>
-    <xmx:yWcla5QxhYJKxVmng0nEYLFs30jb0yxPrMqhyAmh6eq-JVtTY4i44Q>
-    <xmx:yWcla_KTkYqCZBRJEwG-FH-E5CkyrotoVr-S0iBMwR6YEOknD3KcrQ>
-    <xmx:y2cla58Rfm_GJO2JOl9Vkd-2Z10kScXp28LrCYiab2Z77EdmrkR3Z13g>
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:99YZjzrNpHvZIe3XGuKG80hNKK5P1IpK28TuB7k84os=:g3P4+Kd3+yE1Epr1OAjp5JgENwAmkLUlxKjFxlWPf7w=;
+X-ME-Sender: <xms:t2gla4xSNvzuGlgyh1cEQHP8ovsiM2OvBo96KPUFx_QN-O8mwnV55A>
+    <xme:t2gla3HB6Y0GRU8RSl2wdVtB4x60FHUfnHOW3zZlEAOWt9Y7Sr4QuptG6E_ImVJP9
+    eXxU913xAJMgXvUcM2x0IEQhm9M-8JGGXvnuPvHbb0FwEvP3iSOKPE>
+X-ME-Proxy-Cause: dmFkZTGilCshAPEgHxHL+NzHzEQhenMf4NtdNLjlyOPg31R2CVqb3VdWUVgVZEhhqUbnLE
+    3crtzoOY4rTHSuHTI9uQ3vWTEVAhV+tXxsDlYxImIEQfvYHNsLkMoCj6Ba4egqkvsuuLkl
+    yD+cZHMygrOUKheE3s77q1+NPXNposIUJ6NQQu9N+d5hzDFf+n6lo5klUPhfeY+HCrv5py
+    swut2DwTeIhE9T+VcKd3xKDXj2ihD0+cgloUlBRKQdGpaBnOZVsBckDjD37W+fboJlmUcf
+    DUZJ3s+FLspp+so2LbEyTJ34V6NRQRuCI7hmzWMJX6sHCGq/wdnExreuuotwVUvj2CbXGC
+    Xuh5FwyOJ+WOR7AzgSY3wiZPZmCqp40Rt0BLKD+JX4G1Yb5HdweMGryKWo9O7qFcfAZRv4
+    xQMRRDcUC424laMjYn8HqI5bzMszWTT/187ytMwSjoWvnrfeddITSrz6GHAX9Dq2L4gU/m
+    +sXHY5GjKbVeVtaCaP1Xe68aB9zqgBj9RvhcpCmdqc05ZZRgQNVvshy2v+wh5USoGRyPv+
+    G7Ngl/mZJ9d7Ol7nJ/WSFNHM64EV0J9uo8IcSZ3xV0OnJcik3ZOfWmvi5GWO0JLmE3aaYr
+    PkGG3Kj4ho/2REFRxMpATgwCayDLikuE7HBJT3fUO4oVoKM3Foe9fXfz2FZA
+X-ME-Proxy: <xmx:uWgla-IYt1MZVK-IgbZIe_M9Em2jZpXbk0DwyEHI4MW-laWeIYgpKw>
+    <xmx:uWgla1vjxq8KDRCf3djsqpozuH1ewfQdVMNctyNLQBc6sHY92-qu7w>
+    <xmx:uWglazAjUuzzSyKDSqMbWn_9vdDPDpkn1Y_p6w-nlrmL0qiTmATCmg>
+    <xmx:uWgla16btrt9YUmpnahN37xuk_vgihb45zXH5oT2etXNZAEn3TP40A>
+    <xmx:vGglay-qu2R-HreSTXME_AfZrq7P9ANg330eYZYb1ZvBYzPaQ1zvSsLs>
 Feedback-ID: i56a14606:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0695932A009E; Fri, 18 Dec 2026 12:05:11 -0500 (EST)
+	id 716C032A009C; Fri, 18 Dec 2026 12:09:11 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
@@ -115,10 +115,10 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AoBfxN1wvn3V
-Date: Fri, 18 Dec 2026 18:04:35 +0100
+X-ThreadId: AXFcaBhkz6YF
+Date: Fri, 18 Dec 2026 18:08:51 +0100
 From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
+To: "Helge Deller" <deller@kernel.org>,
  "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
  "Andreas Schwab" <schwab@linux-m68k.org>, linux-kernel@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org,
@@ -126,39 +126,38 @@ To: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
  "TAKANO Mitsuhiro" <takano32@gmail.com>, "Chris Zankel" <chris@zankel.net>,
  sparclinux@vger.kernel.org, linux-parisc@vger.kernel.org,
  "Max Filippov" <jcmvbkbc@gmail.com>
-Message-Id: <9140f34a-9eff-43a6-86fd-7fcf6f64604d@app.fastmail.com>
-In-Reply-To: <b99a975e-deeb-412e-a01b-5c116b9500c0@gmx.de>
+Cc: "Helge Deller" <deller@gmx.de>
+Message-Id: <7d3f7bef-9d4e-40ff-83b3-3fee523c7644@app.fastmail.com>
+In-Reply-To: <20261218130054.3105-2-deller@kernel.org>
 References: <20261218130054.3105-1-deller@kernel.org>
- <20261218130054.3105-7-deller@kernel.org>
- <57ce6e05-b169-40b3-825f-8e469429da0d@app.fastmail.com>
- <b99a975e-deeb-412e-a01b-5c116b9500c0@gmx.de>
-Subject: Re: [PATCH v5 6/7] mips: Use generic uapi/asm/msgbuf.h header file
+ <20261218130054.3105-2-deller@kernel.org>
+Subject: Re: [PATCH v5 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026, at 17:33, Helge Deller wrote:
-> On 12/18/26 17:19, Arnd Bergmann wrote:
->> On Fri, Dec 18, 2026, at 14:00, Helge Deller wrote:
->>> From: Helge Deller <deller@gmx.de>
->>>
->>> The generic header now handles the big-endian case correctly.
->>>
->>> Signed-off-by: Helge Deller <deller@gmx.de>
->>> Cc: linux-mips@vger.kernel.org
->>> ---
->>>   arch/mips/include/uapi/asm/msgbuf.h | 68 -----------------------------
->> 
->> I think we should fix the n32 case first and make sure it sees the
->> 32-bit definitions that are actually used.
->
-> Sure. If I understood you correctly, n32 is currently wrong in the tree?
-> sashiko-bot complained, which is why I removed it, but do we need
-> the "|| defined(__mips64)" again as in v5 patch?
-> I'm getting confused....
+On Fri, Dec 18, 2026, at 14:00, Helge Deller wrote:
+>  struct msqid64_ds {
+>  	struct ipc64_perm msg_perm;
+> -#if __BITS_PER_LONG == 64
+> -	long		 msg_stime;	/* last msgsnd time */
+> -	long		 msg_rtime;	/* last msgrcv time */
+> -	long		 msg_ctime;	/* last change time */
+> +#if (__BITS_PER_LONG == 64) || defined(__x86_64__)
+> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+> +	__kernel_long_t msg_ctime;	/* last change time */
+> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
+> +      defined(__PPC__)      || defined(__powerpc__)	|| \
+> +      defined(__sparc__)    || defined(__hppa__)
+> +	__kernel_ulong_t msg_stime_high; /* last msgsnd time */
+> +	__kernel_ulong_t msg_stime;
+> +	__kernel_ulong_t msg_rtime_high; /* last msgrcv time */
 
-I think the definition in your patch v5 1/7 is the one we want for n32,
-I just want to make sure this doesn't happen by accident in patch 5
-but is an intentional change, while removing the header as the second
-step should not change the behavior.
+Just to summarize what I commented on v4 before I saw this:
 
-      Arnd
+I would prefer to keep 'long' instead of '__kernel_long_t' here
+and keep the x32 case out of it by leaving the '#if
+(__BITS_PER_LONG == 64)' change. This basically is what
+you had in v2.
+
+    Arnd
