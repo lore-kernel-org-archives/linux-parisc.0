@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874222;
-	b=DEIhW+aZOxqaS/+kerEJxJ/tCrA/+9ZsuCskLuic4tfy0XHPKnvNoMxlvqWC9A6Ipqr8
-	 TQ73J4064fDoieK39Am2smjEY3ioq7yTD287ZgW98W3ZBureVkN4AL+gT81GrSsxPEdsO
-	 Z40fRHRY49W+SOXRJCa4PD5nURWtIB9pUIGCqgozoCW8HWgTaVT0xg9tFBXc+pFSAMsAX
-	 XnqgTvPBinnoco3J9kzbulxZTNhFb5VJUMbonU5RLQLfyYGUja1cnFrn9HJnkmArDjEdg
-	 y3MkJ5QSaYHDNUdK01NOXtr5ff7Rx1uWNyc7VimQnPD8dublsGfj5JNDiSoAJToLQJQ==
+	t=1797874314;
+	b=w0b9kJ4pVi4s1vkh7RSqMgQ+16Yvg3wrByte9NRxRZVaJVeY5IEuhq1ZU/Lt2g1r9A4l
+	 ErWGqZwnkYPE0hE5Frj6B1UCujgV/xQWbcwrbj/gAo/gZyWiw82F4t302i/aCfnLgiB9i
+	 dZM5WvbS8mjre3RgUGpYDrvD5V24yNQ6DTB+Q4Mu0TZvxEdiUh7g06XYmO/8yohxvJaM2
+	 rD47sZJ9NA9OsomI2t7WGM+OnI/SB9L0O5dfiwODiFxQUAtNm4NyfOlFlW9sW+3ImLi8M
+	 jRHb4yHpw+GyScj8Apcb6dn/xBMn/mXV6rM9q+SLXxSGUBHB9Ak8matMFvqIeAq8MmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874314;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=p8Khh314yadZjiAkbaIikX3E2NYR90tvXvBPjHZS3zI=;
-	b=qr9mxJAXP/vdFS9aFyXPvoQyjnB+XVsEqceOtZes5WwRNsT3fILIkSFX96MXayp/0yOt
-	 cMvV9Kj6NU4mqiEKGAeNTyMpxb3tADw32hon9QkNOlBVlvr3R67/KCq3KsLySg4lY3Ngq
-	 0/bVVhbQ39/iF767G10gVzNbpA4UuW+02bWKkOmp5SI+Ik3v3HGqZWvr08jdAfnhaQI4V
-	 cZ2mNs8WgAAK4D9AgU3vXUdQIpSSRTfd+USYfZxslN6/rw7aD+7qFA7sYbMgEmQH8//+e
-	 w6t+RdYX1AOrnhV4U36zbwLiVaEGx7C52QA0DgoYnTlHZDyLN9UF4H4cdJVCZk1Lehg==
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	b=mkyEsTyQ/aSHhcAv0Nyl6g/DnMkJM/SrJpn1FRIupgDb5eVZdmcSphd0JOil+W0xxiKo
+	 758PRu8LCFXGMRbhYOfUoMCu863kQLPSre6BSenU+7KesOdmap7jAU6lCt9Cd1YctzzFf
+	 B7GhEcrc+zivXL2j+EDmfWdLqLHGRh+/g9RyQrWsKp5fV+HrJ7ephABzhvvKzuG3pTqmc
+	 8zn9l+jEq9fg9zVG3uf/13CtbkgyxHIo+LgXl+pmasFINcIq+J1MhGFOXaFxT6BaK3TtH
+	 LcY6X+gpAkmbXVbSJ9Iy0uCazuHS2HAGU1wn9SsJNCwFR2TZMWkMtKGZn83j871YdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqppw5n0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E24607960B;
-	Mon, 21 Dec 2026 17:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B86106EE7;
+	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqppw5n0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53E41F000DA;
-	Mon, 21 Dec 2026 17:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
+	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874222;
-	bh=p8Khh314yadZjiAkbaIikX3E2NYR90tvXvBPjHZS3zI=;
+	s=k20260515; t=1797874314;
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lqppw5n0+rvav62H/aoEkD1HltojtfmWQIpwscKpHKgHuQY0goF4q5vuN0kjBaOGM
-	 99876wLMDXHYxslazFMwUXJNEEofcnm3RuNVv7FoRsImNfdva/meGjbHhLZwAgmuZt
-	 /lKdJJPwYxpCwMY5ScYJuAjRs1jRb62MAKIwHsRS7cIudGBUzTA27M/S2T1Kfy2WpJ
-	 hfDy05yDNRzHbUitrHPSd9KGJ/j//gm2jN0q0iXs0+kmxDPNExjCuX3ngl+iAyqwFx
-	 vmy+3uB4Yz6aTsNPlbOQGsZW0UIkMHYQOE45s25GnyZrFK6zz8hkIWaoaQe8bcV4tr
-	 nPF+kys0AIJRQ==
+	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
+	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
+	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
+	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
+	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
+	 U/lPD1A9C/QwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nicholas Dudar <main.kalliope@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Helge Deller <deller@gmx.de>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	andrii@kernel.org,
-	James.Bottomley@HansenPartnership.com,
-	bpf@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
 	linux-parisc@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] bpf, parisc: Add support for BPF_SDIV and BPF_SMOD in the parisc64 JIT
-Date: Mon, 21 Dec 2026 11:57:42 -0500
-Message-ID: <20261221171316.1184659-547-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card management
+Date: Mon, 21 Dec 2026 11:58:31 -0500
+Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,429 +71,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nicholas Dudar <main.kalliope@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 32a7b17bc8e7a198dc5cfb4601e1eef819e8e316 ]
+[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
 
-emit_call_libgcc_ll() zero-extends the ALU32 operands and calls the
-unsigned hppa_div64()/hppa_div64_rem() helpers regardless of the BPF
-instruction's signedness, so the parisc64 JIT does not implement
-signed BPF_SDIV and BPF_SMOD (off == 1). Signed ALU32 and ALU64
-div/mod get an unsigned quotient and remainder rather than the
-verifier's and the interpreter's signed result for negative operands.
+The harmony driver's remove callback is nothing but a simple
+snd_card_free() call, so let's use the devres for managing the card,
+for simplifying the handling.
 
-Add hppa_sdiv64()/hppa_sdiv64_rem() wrapping div64_s64(), thread
-is_signed = (insn->off == 1) through the div/mod emit sites, and on the
-signed path sign-extend the ALU32 operands (and the immediate divisor)
-instead of zero-extending them before calling the signed helpers.
-bpf_do_misc_fixups() rewrites the zero-divisor and INT_MIN/-1 cases out
-of the instruction stream before the JIT runs.
+Now the card is created via snd_devm_card_new() that is auto-cleaned
+up at probe for errors.
 
-Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Tested-by: Helge Deller <deller@gmx.de>
-Acked-by: Helge Deller <deller@gmx.de>
-Link: https://lore.kernel.org/bpf/20260915022905.1535566-2-main.kalliope@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `32a7b17bc8e7` to the checked-out `v7.3.6` tree.** Its 64-bit
-PA-RISC JIT silently miscompiles signed BPF arithmetic. For example, the
-local kernel test expects `-7 % 2` to return `-1`, but the JIT’s
-unsigned helper produces `1`. The patch applies cleanly, and the author
-reported that the signed arithmetic tests failed before the change and
-passed afterward under QEMU. [Local test cases](/home/sasha/linux-
-cve/lib/test_bpf.c:6305) · [Upstream test
-report](https://lkml.iu.edu/2609.1/17574.html)
-
-## Phase 1 — Commit message
-
-- **1.1 Record:** Subsystem `bpf, parisc`. Action `Add support`. The
-  stated intent is to implement signed division and remainder correctly
-  in the 64-bit PA-RISC JIT.
-- **1.2 Record:** `Signed-off-by` Nicholas Dudar
-  `<main.kalliope@gmail.com>` and Daniel Borkmann
-  `<daniel@iogearbox.net>`. `Tested-by` and `Acked-by` Helge Deller
-  `<deller@gmx.de>`. One `Link` trailer points to the submission. The
-  commit has no `Fixes`, `Reported-by`, `Reviewed-by`, or stable `Cc`
-  trailer. [Commit’s Link trailer](https://lore.kernel.org/bpf/202609150
-  22905.1535566-2-main.kalliope@gmail.com)
-- **1.3 Record:** The author describes a wrong numerical result for
-  negative operands. The JIT ignores the signedness field when choosing
-  helpers and zero-extends ALU32 operands. The body gives no affected
-  release, crash trace, or separate user report.
-- **1.4 Record:** This is a correctness fix despite the subject’s
-  wording. The local verifier already accepts `off == 1` for division
-  and remainder, and the interpreter implements that encoding at both
-  widths. The existing JIT accepts the instruction and emits the wrong
-  operation. [Encoding validation](/home/sasha/linux-
-  cve/kernel/bpf/verifier.c:19322) · [Interpreter](/home/sasha/linux-
-  cve/kernel/bpf/core.c:2005)
-
-## Phase 2 — Diff analysis
-
-- **2.1 Record:** `arch/parisc/net/bpf_jit.h` changes by +2/−0,
-  `bpf_jit_comp64.c` by +26/−9, and `bpf_jit_core.c` by +14/−0. Total
-  **+42/−9**, confined to one architecture’s JIT.
-- **2.2 Record:** The header declares two signed helpers.
-  `emit_call_libgcc_ll()` gains a signedness argument and uses it to
-  choose sign extension or zero extension for ALU32 inputs.
-  `bpf_jit_emit_insn()` passes `false` for multiplication, reads `off ==
-  1` for division and remainder, extends immediate divisors
-  appropriately, and selects the matching helper for register and
-  immediate forms. The core hunk defines `hppa_sdiv64()` and
-  `hppa_sdiv64_rem()`.
-- **2.3 Record:** The bug is instruction-selection logic on the normal
-  execution path. The signed quotient uses `div64_s64()`. The remainder
-  is `dividend − quotient × divisor`, which gives the truncated-division
-  remainder required by the BPF instruction set. [BPF arithmetic
-  specification](/home/sasha/linux-
-  cve/Documentation/bpf/standardization/instruction-set.rst:396)
-- **2.4 Record:** The fix preserves ALU32 result handling, unsigned
-  helper selection, and the multiplication path. I verified the
-  exceptional inputs separately. The verifier rejects an immediate zero
-  divisor. Its fixups handle register zero and signed `-1` before
-  execution reaches the division helper, covering signed-minimum
-  overflow. [Immediate validation](/home/sasha/linux-
-  cve/kernel/bpf/verifier.c:16333) · [Division
-  fixups](/home/sasha/linux-cve/kernel/bpf/fixups.c:1656)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame traces the unconditional unsigned calls and
-  ALU32 zero extension to `c95e269773b3`, the original 64-bit PA-RISC
-  JIT. The shared unsigned helpers came from `22de5d626231`. Generic
-  signed BPF division and remainder came from `ec0e2da95f72`. All three
-  first coexist in the v6.6 development cycle and are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Independent
-  history checks found `7dd34d7b7dcf`, which supplied signed-overflow
-  fixups, and `44fdd581d273`, which added verifier range tracking. Both
-  are in this checkout. The architecture emitter still calls the
-  unsigned helpers.
-- **3.3 Record:** The affected files’ intervening history includes an
-  unaligned-access fix and common JIT plumbing changes. Patch 1 of the
-  submitted two-patch series is independently usable on parisc64. Patch
-  2, `dbda00ac6f0a`, uses patch 1’s helpers in the parisc32 backend.
-- **3.4 Record:** The author-filtered local PA-RISC history returned no
-  earlier Nicholas Dudar commits. Upstream history returned both patches
-  in this series. `MAINTAINERS` identifies tester Helge Deller as a PA-
-  RISC maintainer and signatory Daniel Borkmann as a BPF maintainer.
-  [PA-RISC maintainers](/home/sasha/linux-cve/MAINTAINERS:20730) · [BPF
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:4918)
-- **3.5 Record:** The local tree supplies `emit_hppa64_sext32()`,
-  `div64_s64()`, and the verifier fixups. The candidate supplies its own
-  new helper definitions. No prerequisite backport was identified.
-
-## Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig` matched the July v1 submission by patch ID.
-  The September v2 submission and the committed diff have the same patch
-  ID as v1. Review raised two questions about patch 1: whether parisc32
-  was covered and whether the original JIT deserved a `Fixes` tag. Dudar
-  identified patch 2 as the parisc32 change and explained the `bpf-next`
-  submission choice. I found no unresolved objection to the parisc64
-  code in the retrieved threads. [July review
-  exchange](https://lkml.iu.edu/2607.2/04473.html) · [September submissi
-  on](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/17575.html)
-- **4.2 Record:** `b4 dig -w` and the saved submission headers confirm
-  that BPF maintainers, PA-RISC maintainers Helge Deller and James
-  Bottomley, and the `bpf`, `linux-parisc`, and `linux-kernel` lists
-  received the patch. Deller supplied the testing and acknowledgment.
-- **4.3 Record:** The author reported signed `test_bpf` cases failing
-  before v1 and passing afterward under QEMU. The v2 cover letter also
-  reports Deller testing the series on physical machines and QEMU. The
-  author rebuilt both JITs and `test_bpf.o` with `W=1` for v2 and
-  explicitly claimed no fresh runtime run for the rebase. The number of
-  affected installations is unknown. [Author’s test
-  report](https://lkml.iu.edu/2609.1/17574.html)
-- **4.4 Record:** The cover letter and both diffs confirm the dependency
-  direction. Patch 1 fixes the 64-bit backend and provides shared
-  helpers. Patch 2 consumes them. [Series
-  description](https://lkml.iu.edu/2609.1/17574.html)
-- **4.5 Record:** Dudar explicitly asked the BPF maintainers to consider
-  both patches for stable after mainline inclusion. This was an **author
-  request**. Direct stable-list archive queries failed, so I could not
-  verify a separate stable-maintainer response. [Author’s stable
-  request](https://lkml.iu.edu/2609.1/20253.html)
-
-## Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** Two functions change, `bpf_jit_emit_insn()` and
-  `emit_call_libgcc_ll()`. Two arithmetic helpers are added,
-  `hppa_sdiv64()` and `hppa_sdiv64_rem()`.
-- **5.2 Record:** During compilation, PA-RISC `build_body()` calls
-  `bpf_jit_emit_insn()` for each instruction. Its multiplication,
-  division, and remainder cases call the helper-call emitter. During
-  program execution, the generated machine code calls the selected
-  arithmetic helper. [JIT compiler loop](/home/sasha/linux-
-  cve/arch/parisc/net/bpf_jit_core.c:16) · [Emitter call
-  sites](/home/sasha/linux-cve/arch/parisc/net/bpf_jit_comp64.c:654)
-- **5.3 Record:** The emitter uses the existing register-extension and
-  function-call machinery. The signed helpers perform arithmetic through
-  `div64_s64()`. I compiled the candidate’s helper bodies with the local
-  64-bit math implementation and UBSan on the host. Both quotient and
-  remainder matched an independent integer calculation for **224 operand
-  pairs**, including 32- and 64-bit boundaries. This test covers helper
-  arithmetic only.
-- **5.4 Record:** I traced `BPF_PROG_LOAD` through `bpf_prog_load()`,
-  `bpf_check()`, runtime selection, `bpf_int_jit_compile()`, and
-  `build_body()`. The JIT installs its generated code as
-  `prog->bpf_func`. A socket filter is one userspace-loadable program
-  type that can execute through this path. [Program
-  load](/home/sasha/linux-cve/kernel/bpf/syscall.c:3156) · [Runtime
-  selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Socket-
-  filter execution](/home/sasha/linux-cve/net/core/filter.c:168)
-- **5.5 Record:** The local parisc32 backend also selects unsigned
-  operations. Its separate follow-up corroborates the pattern. The local
-  interpreter provides an independent reference for the required result
-  at both widths. [32-bit backend](/home/sasha/linux-
-  cve/arch/parisc/net/bpf_jit_comp32.c:607) ·
-  [Interpreter](/home/sasha/linux-cve/kernel/bpf/core.c:2005)
-
-## Phase 6 — Local-tree applicability
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile agrees. The exact unconditional unsigned
-  calls are present locally. [Local division and remainder
-  cases](/home/sasha/linux-cve/arch/parisc/net/bpf_jit_comp64.c:663)
-- **6.2 Record:** All three affected files are byte-identical between
-  local `HEAD` and the candidate’s parent. `git apply --check --index
-  --verbose` exited successfully for all three. **Clean application, no
-  adjustments.**
-- **6.3 Record:** Path-limited history and direct inspection found no
-  equivalent architecture fix. The generic verifier and interpreter
-  changes leave these PA-RISC helper selections intact.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  behavioral change is specific to the 64-bit PA-RISC eBPF JIT.
-  [Architecture build selection](/home/sasha/linux-
-  cve/arch/parisc/net/Makefile:3)
-- **7.2 Record:** `git log -20 HEAD -- arch/parisc/net` returned nine
-  commits spanning 2023–2026. The directory receives maintenance, but
-  blame still attributes these arithmetic call sites to the original
-  backend.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users run a 64-bit PA-RISC kernel with
-  `CONFIG_BPF_JIT` enabled and execute a JIT-compiled program using
-  signed division or remainder.
-- **8.2 Record:** The trigger is deterministic and operand-dependent.
-  The local tests cover negative dividends with both immediate and
-  register divisors. Unprivileged socket-filter loading is possible
-  where local BPF policy permits it. Deployment frequency is unverified.
-  [Load-policy checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:2983)
-  · [Arithmetic tests](/home/sasha/linux-cve/lib/test_bpf.c:6305)
-- **8.3 Record:** **HIGH correctness impact** for affected programs.
-  Valid bytecode silently produces a result inconsistent with both the
-  interpreter and the verifier’s arithmetic model. The demonstrated
-  failure is a wrong result. A crash, privilege escalation, or other
-  security outcome remains unverified.
-- **8.4 Record:** **High benefit for affected programs, low regression
-  risk.** The change corrects an observable numerical error, passes the
-  reported architecture tests, and applies against identical source. Its
-  principal risk is architecture-specific code generation. I did not run
-  a PA-RISC kernel locally.
-
-## Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for inclusion is the local miscompile,
-  existing regression tests with explicit expected results, upstream
-  before-and-after testing, the PA-RISC maintainer’s acknowledgment, and
-  exact applicability. The limiting factors are the architecture-
-  specific population and lack of a fresh local PA-RISC runtime test.
-  The 32-bit follow-up is a downstream dependency and poses no obstacle
-  to this commit.
-- **9.2 Record:** The six requested criteria against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) are:
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Correct and tested | PASS | Matches the instruction semantics,
-  reported QEMU tests, maintainer testing, and host helper checks |
-  | Real user-visible bug | PASS | Existing signed instructions can
-  return the wrong quotient or remainder |
-  | Important issue | PASS | Silent JIT miscompilation contradicts the
-  verifier and interpreter |
-  | Small and contained | PASS | +42/−9 across three PA-RISC JIT files |
-  | No new user feature or API | PASS | Implements arithmetic already
-  accepted by this tree |
-  | Applies to this checkout | PASS | Identical source preimages and
-  successful indexed apply check |
-
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary correctness fix.
-- **9.4 Record:** The wrong arithmetic is demonstrated, the prerequisite
-  code is present, and the published fix can be taken directly.
+**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
+already frees the card on every probe failure. The bug is on successful
+probe followed by detach. I cross-built the PA-RISC bus and verified
+that its remove callback compiles to `.remove = ((void *)0)`. The driver
+core therefore never reaches `snd_harmony_remove()`. The ALSA card and
+its IRQ handler stay registered, and module unload can leave the handler
+pointing into unloaded code. The candidate makes card cleanup run
+through the driver core’s devres release path. [PA-RISC
+bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
+core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
+resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream commit by path-limited subject search and
-read its full message and trailers. Compared the claimed semantics with
-local instruction validation, interpreter code, and the ISA
-specification. |
-| 2 | Read every diff hunk, counted changes with `--numstat`, and
-checked the extension macros, math helpers, verifier exception handling,
-and ALU32 result handling. `git diff --check` passed. |
-| 3 | Blamed the modified regions in all three files. Inspected
-introduction and related commits, ran path-limited file, function, and
-author history searches, and checked ancestry against `v6.5`,
-`v6.6-rc1`, and `HEAD`. Compared contributor roles with `MAINTAINERS`. |
-| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes, retrieved the v1
-thread, read the v2 mailbox and archived messages, and compared both
-submitted patch IDs with the commit. Initial lore lookups returned HTTP
-503. The retry and saved threads established the review and tests.
-Direct stable-list access returned HTTP 403, including on retry. |
-| 5 | Semcode was unavailable. Traced callers and callees directly,
-inspected the sibling backend and constant-blinding preservation of
-`off`, and ran the 224-pair UBSan host arithmetic check successfully. |
-| 6 | Checked `git describe`, `HEAD`, and Makefile version fields.
-Compared the candidate parent’s affected files with `HEAD`, searched for
-equivalent local fixes, and verified clean application without modifying
-the checkout. |
-| 7 | Read the PA-RISC JIT Makefile and Kconfig and checked the last 20
-path-limited history entries for subsystem activity. |
-| 8 | Read program-load capability checks, runtime selection, socket-
-filter dispatch, and the local `test_bpf` expectations. The host is
-x86-64 and no PA-RISC compiler or emulator was found on `PATH`. Local
-PA-RISC runtime behavior, deployment counts, and security consequences
-were not independently measured. |
-| 9 | Read the local stable rules, confirmed upstream ancestry, and
-assessed the six criteria using the verified numerical failure, test
-evidence, scope, and apply check. |
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
+  harmony`, the verb as “Use,” and the stated intent as simplifying card
+  lifetime management with devres.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>` and `Link:
+  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202610
+  03105719.1070427-5-tiwai@suse.de)
+- **1.3 Record:** The author describes replacing a one-call remove
+  callback and simplifying probe-error cleanup. The message gives no
+  symptom, crash trace, affected release, or bug report.
+- **1.4 Record:** This is a hidden removal fix. The author’s description
+  assumes the old callback runs. The local bus build and driver-core
+  dispatch show why that assumption fails for Harmony.
+
+### Phase 2 — Diff and ownership
+
+- **2.1 Record:** `git show --numstat` reports one file,
+  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
+  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
+  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
+  appears only as diff context.
+- **2.2 Record:** Allocation changes from `snd_card_new()` to
+  `snd_devm_card_new()`. The four later failures—chip creation, PCM
+  setup, mixer setup, and card registration—formerly jumped to
+  `snd_card_free(card)`. Each now returns through the scoped
+  `__free(snd_card_free)` cleanup. Success stores the card in driver
+  data and clears the local pointer, leaving the card owned by the
+  parent device. [Original probe](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
+  definition](/home/sasha/linux-cve/include/sound/core.h:352)
+- **2.3 Record:** The bug category is **missing teardown on detach**.
+  The old card uses ordinary allocation. Its low-level ALSA destructor
+  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
+  the chip. Skipping card destruction skips that destructor. The managed
+  allocator attaches the card to the parent, and successful registration
+  adds a card-free action. [Harmony destructor](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:820) · [Managed
+  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
+  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
+- **2.4 Record:** The change is confined to card ownership. The existing
+  ALSA `card->releasing` check handles repeated cleanup calls on a
+  managed card. Registration can fail when adding the devres action, and
+  the new scoped error path covers that return. [ALSA free
+  guard](/home/sasha/linux-cve/sound/core/init.c:665)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame` and the original file show the shared
+  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
+  The decisive change for **module unload** was `b86db40e1ecc`, which
+  replaced the bus’s direct remove callback with
+  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
+  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `b86db40e1ecc` and its parent directly and verified the callback
+  assignment on both sides.
+- **3.3 Record:** The last 20 Harmony file changes include
+  `33abb7491e89`, which initializes locks before requesting the IRQ, and
+  `c8dbaa226119`, which changed Harmony’s own section annotations.
+  Neither supplies a working bus remove callback. The candidate is patch
+  4 of 9.
+- **3.4 Record:** The path-limited author history shows Takashi Iwai
+  previously changed Harmony’s allocation, buffer management, and
+  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
+  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
+  cve/MAINTAINERS:11522)
+- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
+  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
+  scoped card cleanup. Path-limited history, the local declarations, and
+  the cross-build confirm the Harmony change stands alone.
+
+### Phase 4 — Mailing list and reports
+
+- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
+  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
+  `b4 dig -m`. It contains the cover letter and nine patches. The cover
+  letter describes the series as cleanup. The retrieved thread contains
+  no reviewer objection, endorsement, or stable nomination. [Cover lette
+  r](https://lore.kernel.org/all/20261003105719.1070427-1-
+  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
+  719.1070427-5-tiwai@suse.de)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
+  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
+  independent review reply.
+- **4.3 Record:** The linked message is the patch submission. I found no
+  Harmony unload bug report, hardware test report, or affected-user
+  count. Direct archive fetches returned HTTP 403 and some `b4` requests
+  returned 503. The original thread was recovered through `b4`.
+- **4.4 Record:** The cover letter and upstream history show that the
+  other eight patches change other drivers. None provides code required
+  by Harmony.
+- **4.5 Record:** The stable archive’s Harmony subject search found
+  discussion of the separate IRQ lock-initialization fix. I found no
+  stable-specific discussion of this card-lifetime change. The initial
+  combined `b4` options were rejected as mutually exclusive and were
+  rerun separately.
+
+### Phase 5 — Call paths
+
+- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
+  the removed `snd_harmony_remove()`. The driver callback table is the
+  other changed object.
+- **5.2 Record:** `git grep` and source inspection traced probe through
+  `parisc_driver_probe()` to the Harmony callback. On detach, generic
+  `device_remove()` checks `dev->bus->remove`, then
+  `dev->driver->remove`. The built-in bus has a null callback, and
+  `register_parisc_driver()` leaves the embedded generic driver’s
+  callback unset. Harmony’s callback occupies a separate `struct
+  parisc_driver` field. [Bus dispatch and
+  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
+  · [Distinct callback fields](/home/sasha/linux-
+  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
+  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
+- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
+  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
+  ALSA. On the patched path, `device_unbind_cleanup()` calls
+  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
+  destructor calls `free_irq()`. [IRQ and destructor
+  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
+  [Devres release on unbind](/home/sasha/linux-
+  cve/drivers/base/dd.c:594) · [ALSA device
+  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
+- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
+  unregister reaches `driver_detach()` and generic device release.
+  Administrative sysfs unbind reaches the same release path. Ordinary
+  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
+  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
+  managed allocator, scoped error cleanup, and success-path pointer
+  clearing. [Existing ALSA use](/home/sasha/linux-
+  cve/sound/pci/ice1712/ice1712.c:2526)
+
+### Phase 6 — Local applicability and testing
+
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
+  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
+  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
+  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
+  verified the null remove callback in the compiler input.
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
+  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
+  host test using the patched probe body and actual cleanup macro, with
+  hardware and ALSA calls stubbed, passed the success case and all five
+  failure returns. It checked the returned error, cleanup count, and
+  ownership transfer. Hardware detach was not runtime-tested.
+- **6.3 Record:** Path-limited history searches and direct inspection
+  found no equivalent local fix. Local probe still uses
+  `snd_card_new()`, and the old detach path has neither a callable
+  remove hook nor a devres action for that card.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
+  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
+  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
+  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
+  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
+  cve/arch/parisc/configs/generic-32bit_defconfig:186)
+- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
+  maintenance, including allocation updates, locking changes, and the
+  separate IRQ fix. The bus history dates the missing module-removal
+  dispatch to 2018.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is limited to systems with a successfully
+  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
+  loadable-driver case directly.
+- **8.2 Record:** The trigger is administrative detach or unload of an
+  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
+  sysfs unbind attribute has mode `0200`. There is no timing race
+  required to skip the destructor. Field frequency is unverified.
+  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
+  module unload, the kernel runs the exit callback and then frees module
+  memory. An IRQ action retains its registered handler address, so a
+  later dispatch can call unloaded code. The retained registration
+  follows from the code. An actual interrupt or crash after unload was
+  not observed. [Module teardown](/home/sasha/linux-
+  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
+  cve/kernel/irq/handle.c:206)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch restores teardown through a path the local driver
+  core executes, preserves probe-error handling, applies without
+  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the compiled null
+  bus callback, the unmanaged IRQ lifetime, the verified devres release
+  path, clean application, cross-build, and probe tests. Evidence
+  weighing against is the narrow hardware population and the author’s
+  cleanup-only characterization. **Unverified:** physical-hardware
+  detach, an observed crash, field incidence, and discussion outside the
+  retrieved archives.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified dispatch and release
+  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
+  open. |
+  | Fixes a real bug | PASS | Detach skips the only driver callback that
+  frees the unmanaged card. |
+  | Important issue | PASS | The registered IRQ handler can outlive its
+  module. |
+  | Small and contained | PASS | One driver file, +7/−17. |
+  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
+  |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  successful compilation. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** The decisive evidence is that normal driver detach in
+  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
+  callback. This commit puts the card on the release path that actually
+  runs.
 
 **YES**
 
- arch/parisc/net/bpf_jit.h        |  2 ++
- arch/parisc/net/bpf_jit_comp64.c | 35 ++++++++++++++++++++++++--------
- arch/parisc/net/bpf_jit_core.c   | 14 +++++++++++++
- 3 files changed, 42 insertions(+), 9 deletions(-)
+ sound/parisc/harmony.c | 24 +++++++-----------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-diff --git a/arch/parisc/net/bpf_jit.h b/arch/parisc/net/bpf_jit.h
-index 8b8896959f044..074115c93c909 100644
---- a/arch/parisc/net/bpf_jit.h
-+++ b/arch/parisc/net/bpf_jit.h
-@@ -467,6 +467,8 @@ static inline u32 hppa_t21_insn(u8 opcode, u8 r2, u8 r1, u8 ext8, u8 t)
- 
- u64 hppa_div64(u64 div, u64 divisor);
- u64 hppa_div64_rem(u64 div, u64 divisor);
-+u64 hppa_sdiv64(u64 div, u64 divisor);
-+u64 hppa_sdiv64_rem(u64 div, u64 divisor);
- 
- /* Helper functions that emit HPPA instructions when possible. */
- 
-diff --git a/arch/parisc/net/bpf_jit_comp64.c b/arch/parisc/net/bpf_jit_comp64.c
-index 54b0d5e25e024..c326fa737ec8c 100644
---- a/arch/parisc/net/bpf_jit_comp64.c
-+++ b/arch/parisc/net/bpf_jit_comp64.c
-@@ -502,14 +502,19 @@ static void emit_call(u64 addr, bool fixed, struct hppa_jit_context *ctx)
- 	emit_hppa_copy(HPPA_REG_RET0, regmap[BPF_REG_0], ctx);
- }
- 
--static void emit_call_libgcc_ll(void *func, const s8 arg0,
--		const s8 arg1, u8 opcode, struct hppa_jit_context *ctx)
-+static void emit_call_libgcc_ll(void *func, const s8 arg0, const s8 arg1,
-+		u8 opcode, bool is_signed, struct hppa_jit_context *ctx)
+diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
+index a9625aedf2a47..6cdd09f5855b3 100644
+--- a/sound/parisc/harmony.c
++++ b/sound/parisc/harmony.c
+@@ -897,24 +897,24 @@ static int __init
+ snd_harmony_probe(struct parisc_device *padev)
  {
- 	u64 func_addr;
+ 	int err;
+-	struct snd_card *card;
++	struct snd_card *card __free(snd_card_free) = NULL;
+ 	struct snd_harmony *h;
  
- 	if (BPF_CLASS(opcode) == BPF_ALU) {
--		emit_hppa64_zext32(arg0, HPPA_REG_ARG0, ctx);
--		emit_hppa64_zext32(arg1, HPPA_REG_ARG1, ctx);
-+		if (is_signed) {
-+			emit_hppa64_sext32(arg0, HPPA_REG_ARG0, ctx);
-+			emit_hppa64_sext32(arg1, HPPA_REG_ARG1, ctx);
-+		} else {
-+			emit_hppa64_zext32(arg0, HPPA_REG_ARG0, ctx);
-+			emit_hppa64_zext32(arg1, HPPA_REG_ARG1, ctx);
-+		}
- 	} else {
- 		emit_hppa_copy(arg0, HPPA_REG_ARG0, ctx);
- 		emit_hppa_copy(arg1, HPPA_REG_ARG1, ctx);
-@@ -600,6 +605,8 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct hppa_jit_context *ctx,
- 	u8 rd = -1, rs = -1, code = insn->code;
- 	s16 off = insn->off;
- 	s32 imm = insn->imm;
-+	bool is_signed;
-+	void *func;
+-	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
++	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
+ 	if (err < 0)
+ 		return err;
  
- 	init_regs(&rd, &rs, insn, ctx);
+ 	err = snd_harmony_create(card, padev, &h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
  
-@@ -656,29 +663,39 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct hppa_jit_context *ctx,
- 		fallthrough;
- 	case BPF_ALU | BPF_MUL | BPF_X:
- 	case BPF_ALU64 | BPF_MUL | BPF_X:
--		emit_call_libgcc_ll(__muldi3, rd, rs, code, ctx);
-+		emit_call_libgcc_ll(__muldi3, rd, rs, code, false, ctx);
- 		if (!is64 && !aux->verifier_zext)
- 			emit_zext_32(rd, ctx);
- 		break;
- 	case BPF_ALU | BPF_DIV | BPF_K:
- 	case BPF_ALU64 | BPF_DIV | BPF_K:
--		emit_imm(HPPA_REG_T1, is64 ? (s64)(s32)imm : (u32)imm, HPPA_REG_T2, ctx);
-+		is_signed = (off == 1);
-+		emit_imm(HPPA_REG_T1,
-+			 is64 || is_signed ? (s64)(s32)imm : (u32)imm,
-+			 HPPA_REG_T2, ctx);
- 		rs = HPPA_REG_T1;
- 		fallthrough;
- 	case BPF_ALU | BPF_DIV | BPF_X:
- 	case BPF_ALU64 | BPF_DIV | BPF_X:
--		emit_call_libgcc_ll(&hppa_div64, rd, rs, code, ctx);
-+		is_signed = (off == 1);
-+		func = is_signed ? &hppa_sdiv64 : &hppa_div64;
-+		emit_call_libgcc_ll(func, rd, rs, code, is_signed, ctx);
- 		if (!is64 && !aux->verifier_zext)
- 			emit_zext_32(rd, ctx);
- 		break;
- 	case BPF_ALU | BPF_MOD | BPF_K:
- 	case BPF_ALU64 | BPF_MOD | BPF_K:
--		emit_imm(HPPA_REG_T1, is64 ? (s64)(s32)imm : (u32)imm, HPPA_REG_T2, ctx);
-+		is_signed = (off == 1);
-+		emit_imm(HPPA_REG_T1,
-+			 is64 || is_signed ? (s64)(s32)imm : (u32)imm,
-+			 HPPA_REG_T2, ctx);
- 		rs = HPPA_REG_T1;
- 		fallthrough;
- 	case BPF_ALU | BPF_MOD | BPF_X:
- 	case BPF_ALU64 | BPF_MOD | BPF_X:
--		emit_call_libgcc_ll(&hppa_div64_rem, rd, rs, code, ctx);
-+		is_signed = (off == 1);
-+		func = is_signed ? &hppa_sdiv64_rem : &hppa_div64_rem;
-+		emit_call_libgcc_ll(func, rd, rs, code, is_signed, ctx);
- 		if (!is64 && !aux->verifier_zext)
- 			emit_zext_32(rd, ctx);
- 		break;
-diff --git a/arch/parisc/net/bpf_jit_core.c b/arch/parisc/net/bpf_jit_core.c
-index 172770132440d..a2f93202a2ef9 100644
---- a/arch/parisc/net/bpf_jit_core.c
-+++ b/arch/parisc/net/bpf_jit_core.c
-@@ -190,3 +190,17 @@ u64 hppa_div64_rem(u64 div, u64 divisor)
- 	div64_u64_rem(div, divisor, &rem);
- 	return rem;
+ 	err = snd_harmony_pcm_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_mixer_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	strscpy(card->driver, "harmony");
+ 	strscpy(card->shortname, "Harmony");
+@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
+ 
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	parisc_set_drvdata(padev, card);
++	card = NULL; /* probe succeeded, don't release as error */
+ 	return 0;
+-
+-free_and_ret:
+-	snd_card_free(card);
+-	return err;
+-}
+-
+-static void __exit
+-snd_harmony_remove(struct parisc_device *padev)
+-{
+-	snd_card_free(parisc_get_drvdata(padev));
  }
-+
-+u64 hppa_sdiv64(u64 div, u64 divisor)
-+{
-+	s64 sdiv = div64_s64((s64)div, (s64)divisor);
-+
-+	return (u64)sdiv;
-+}
-+
-+u64 hppa_sdiv64_rem(u64 div, u64 divisor)
-+{
-+	s64 sdiv = div64_s64((s64)div, (s64)divisor);
-+
-+	return (u64)((s64)div - sdiv * (s64)divisor);
-+}
+ 
+ static struct parisc_driver snd_harmony_driver __refdata = {
+ 	.name = "harmony",
+ 	.id_table = snd_harmony_devtable,
+ 	.probe = snd_harmony_probe,
+-	.remove = __exit_p(snd_harmony_remove),
+ };
+ 
+ static int __init 
 -- 
 2.53.0
 
