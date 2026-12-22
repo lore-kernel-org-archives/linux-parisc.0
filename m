@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970801;
-	b=Oih0641J9f9BKPIWMw2RyE8fPT+whVC8QKi8i3MmeGsbcdBqDQg6nH+Sl4Qv3+bXrQkK
-	 88iJfe6l+xdJpgCkU6+cfHcFZJCDpnGzkWuYNHNuTo6loQ4IPqBr+uDiOjCQem6weF4Ya
-	 BAgnlh/o5pee49j5XPhnQtoqS3SICw0QTLB9vf58pXhfh3Ne6gWWxgLhnf6NnqGuxqfId
-	 D8vVKf0n4kLMy0g+wdbKu+qSeREDiQJmZkAInz7joBCK60gJpYgiAK8UWr4TjF6bXdb+A
-	 m/DjlqnDPz25dsulG+yzOdyV3Jf7rcoL/gOwqwGtbDg8rJPcLZsEBqC52Ar4zGUUg+Q==
+	t=1797970803;
+	b=RcTpJrqMXpMDqNzTG7/kurVmYiSCFJ1raoRGLGfm6e/xKXcS8fbF/VCAK1DUQEHe+y63
+	 5xBeWLhLHR1Qf17pVUOLQIXFgGOafVDKWWVwz7mHK/q2CyZjkwhEmpyvPsKK6hSJarYGV
+	 pejMh6YptUgbBEop0DuhwKAZptWfYZsbT12jRchikoBb75n8ML1vv7Oq3ggPOqUbVF6ds
+	 2iocPePzDVGExDnbcI54HgmakqBQ8rjbz1GLCWK6wNEzIFS6YTvwByvipNnMXYP+qsZPE
+	 XvQZaXDHnpynlKrJhaAIoIMiaee6u2U7rc5zCtXBwWUoyvE6luFC/v4WXWNT1MIz39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
-	b=HNtEBjEWaYRsWWnt4Ao1RfU7yc0UdlBpf1BLiz6ogwLaC0LsLOYuS+E5Pb672senJ1tN
-	 QM/aFeIHuFcnfJxULtggRR8fSscGkvRK8MT1S1kFZ+37sPgPwoMEQ/vtQ4inMf59cEf/4
-	 1Gu3KbFfsZB9M3zYlWDTr5ou/PsKugYL/4yfxDYJmzcp9Jb9p5tSbzxsdVuZOtmwzfkHN
-	 yBqWwYcOkvmGVlLnDCdqixbyjGaGKYO/1CZsFxZs0TFpSQf1kBmDwhLMsYuEcCYAn0UVM
-	 HwpMDX1g4qAIP0P51YTjGh5IgtZzA4ReMwGbS9EvLjju10k/OpGfqkhtNej8DwZYkcA==
+	bh=MwbwZ2BKbSQ/kzAbMrb5O44lpm/MmdmiMjC+Hvopors=;
+	b=Vl7TU1OSzZzceSQf6e6TXrBXnjL7UwxA/8qWUOpIm5YyLoNnyYP4czcH9ZMw+XZwnW4h
+	 I52w9NSqmCnzD9a4rLcLzLAoW6JdIHExRMc7lBIQ7olVT8fGHnTPOZ++7DP5w1zmmwzpd
+	 DywowVo8kYJL0QPgn0XWNgx/cfMLEvOlVjaByQUz3LowRHkgk1jePOwxGavSZVsiCa5vq
+	 MwKBBo+lZbvseAiY13g4ZpNAvcwyWKHxbMO4gVjdQSLwm3/lhpKrwaPOteRLjWiiHD708
+	 NYOVofX9zq1fEGwByZb4Qc83vacx8UibwGzQyoDtCMeVZeIyGw4n1lMUCYFLhmyJ9lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2fLPKJR;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBns+2Pi;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE7D606A333
-	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE7D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075CC606A334
+	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:20:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075CC606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2fLPKJR
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8f6f6b224so11157037b3.1
-        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:20:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBns+2Pi
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8dd58ed59so11434907b3.2
+        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:20:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970799; x=1798575599; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797970802; x=1798575602; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
-        b=z2fLPKJRLFktBnNYS0kGxGCNWFm8sOUlz473qvKMlVRGmC56ENRb7iFlgW+2Gu6Gz2
-         Rtz1q/Eo4bCWwxx3QqF47oroSZYWwLPwlLHCRcIV+gpVTUVjjrlK+pnyPImWJFJbf/Z+
-         tEzSE69J1gcf3Zr5zN1PR7c9KzQsFdOy8FDaRrhgVNFHcK4W64Kf/GHnkglOMIL83vdf
-         WlDQjN+iZIjQQm9P70CPrs7mP85tkNuektesblgnppXJr4dztcLNkxQwXtOGoNYCIv3a
-         1zWQVnZFMRb0ZlUrDR9uYqjtGvfrjcHNC7x2A023jC8MjYdjygEPwJ+uLJXVsEJ2cx5h
-         +9JA==
+        bh=MwbwZ2BKbSQ/kzAbMrb5O44lpm/MmdmiMjC+Hvopors=;
+        b=JBns+2PirxTwScpdzMBaFRKIB2z/TxWFNGV+6HCzXgm1Wulw4AjxZ3jDAKwTRVPNZ1
+         4o0z2oPWUrUyZ2S1BKwZY7+Igf2lSiILB5IZtT1pyVF2/kfnc2EaC0iKIX7PkB6svvjz
+         9ZxF9cOtK7N1Cbm9AoMlvNED3vSWMhjn9KKrsilHSkj4ZNRhnZp/aRQcdaOTDH+by11U
+         rs+TBlK0z0VWB0/cCifun+0G7QCwr51IOsPboMQuexxCg7QgSvI3oFdOO/9LHkcHzfw1
+         jmj8dPRGuLKdjz+1Qle61FlM+eglfuB4c+q8YsQvZdbbvpE2QMoQDHalHqyXmcwuywZV
+         XE0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970799; x=1798575599;
+        d=1e100.net; s=20260707; t=1797970802; x=1798575602;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
-        b=iKI5Q65YJL8KzzxAR0HRnlSD/p0P/jD1xkLfBpb9NgqZL4ZFxKZEewBEsWPnTbpeZ/
-         bLXDAVeplEXKdHsZp2nZu7RIiYrmi6DkfBNa4MXgatL/d7UjEjqVNE7OuPiEhv3x8/8p
-         Rkh6MHsPH6+zUIupQEW5mZh50D2SHEZdJ/cAdGg0Me/AzeiGNW7gzyKR/U2mKK0Eo/nb
-         OJOmhXQn2YFak9ETH9oMtPcdYQCszjlWPTAJG/AFgenX9G/gXadk/JWjlaZN4N3kJ0Oj
-         66kyLWRTsSZ42yErO1mBhRcQwWE/fmp2QDdAqNUY9B1InxDlYFa0Tp034k6zdlfkUe7Q
-         d99w==
-X-Gm-Message-State: AB4q+uE0mUC6U5iVO1AF9UsuCUtGmWQL8T2u6dZQMjOUsTSxqNnVPa+5
-	HjVTRArDbG1FGYpe0Wxbth3kQuPx7FVDYD4b/nbn1OvJ39vaXZRcHbUzsKmX96cr
-X-Gm-Gg: AZFdTZflaWhN6QIyIJOO9bpCH6ORRY4+SoUA6ApkGZNf2HZIrL2yCgL/mqo5QG5U8r/
-	dy4R5fq+1AXYgqjpIqKBSGY1X/Hh5QcfkF8shG3PfBakHIrvyn7FM1n+1llMaD9zd0nk8wAIsRE
-	ugYLj7Z1eWsVWkxH1/RitXs4qrRTYpXZM9gPD0pNx7rD8iW3Ev2MuVzIfRtEziTkRsJCQGfd4++
-	152Q9AUKwFuRBFgRPxkFjnQLJjKC1QGRz+v3tO/kPbfHH/izImJBeYNlU94ANjagahN5FJf0o3Z
-	qfEGS/AxHXli+kJb+BriXh6f2I48PHZxWqKrByPJbpIn2cOwhSzNE1tVfFMQ/blpRVmX65Y8jT6
-	+MRmKY+H5VCjoDDy35lq3EaGxOGZiiZmNguRjd8vYOUJHcl3vBMtaOMUoTP23nXo+dR7lvR3Y/v
-	cfK0a8752xmDEGC+retppuAzFDtvGXdKaEw/2umqwpd2RruBSHuNFyFRYTxV+oQIujuXhaXzA1Y
-	LCExChqcPKW7h3Ak+GSfE30JyQ5o/pvwuJKhDM2qt32DyKADrlXTOxjl3Y0pTLpWnWbwhiRUgFt
-	wRJoguNMDae8sMT42WGY02B9HbqHbBYIV1C8dUofudQlWY2nAm37bot1viBPepSG2IH6xJRFGoh
-	JBbWRTy/fagTgkHTb0dIgIDNTOiD7zW1EUWsicsK3OsWW3isOYYEu/wALLFjmg1q6r57ImwERb/
-	kOSv7appTM
-X-Received: by 2002:a05:690c:785:b0:8b9:450:b621 with SMTP id 00721157ae682-8b9193ac757mr8912017b3.96.1797970799256;
-        Tue, 22 Dec 2026 12:19:59 -0800 (PST)
+        bh=MwbwZ2BKbSQ/kzAbMrb5O44lpm/MmdmiMjC+Hvopors=;
+        b=GKJmV2/MgPPvypJTP2EwcT3C0iNG4QarFY4XrkQafCBY1ZTRDSy/WpTPdRN22m8uyV
+         vyijCwxbKYlCKBaMRpC+bZaCZ04zLC+ivAdcRoyGG2JWxfHBqxEgor5jdgUZF4RNqyQk
+         aqyn4be3MvDAnTur1itZkrctWzlqctwLyLv2ivFhS2UV1ckfqZVR6dSk434BspgV+uKN
+         niZNn+OlPqtJ9fjlefJz7TxpSWShCeKLghHA8h9Yfch9FkOwB6cPCbmjh1b77opiUb3w
+         M3b59g1nMrlMTHIzVZhxEBMg+pEH5N68jTQzdP6NAzMO04JX3RsmAlNeAZZhX7VA2APF
+         m1Gw==
+X-Gm-Message-State: AB4q+uEWuHUhRl2PcGmGZzTLqzyZMCN2VygVeuN1gnPRoQYjR3ye7yB6
+	GCi1hLyIxxuC+Qwqwv/uXajZMRflJA+MrYurPdFUqt6M+mVmXmC3ykxtyGhq37tf
+X-Gm-Gg: AZFdTZdPKbzqXicMBqkcui/IzgEU5cLYtEAHg9+pfIvDSlXenXtat0eP6hsR0Jjj3V9
+	T80ilH6xXK3TiJ0hwTvgbU6BPsyKCEPjIxezssHg03Mo8tkIn4WnWZgQzURApIJbfJ+4t9Vfmpm
+	t3a4HFqgKgHyasPNoAESvy0vnqdgt5Ek4WTz4fvtbsKsz6klLOosxOudZfZW5QSyQEOLbQrMPlW
+	oj0LaO0vf3KKM0tkW98GJGy5EZEtMGD6m38wpeNar8kM/EalOGHO85GDtGOa4N8SFTO/fi7XDTm
+	uK+7FI4lgCxBN5TzixvpqA9LcsOh/7Itsb1s7qbqSunR/JNyPE3oCoswBmlj4zxlkaeKsBRRQ/F
+	I6pATpDV+kGWel69jOIl0iJO5DNWHAV5cvyZTbhU67iD6JpAzNUtLhE5Y7iTHOj0w1Gmchz0tuu
+	/OzUeFvuMfZpPTVFwB8byfRQ38j+oI05fPNpN+zsoWTGBY3osQIX2tfME6+C2gdNJ8XgJal/Hg7
+	e8HJTsTXoQ2TMlGMFDBjE42CamZeVWaiqXw9P6CXrDDtXPYnfaHo3rHB4RHwacXw5VqJFjcdlYl
+	F6WVNTviwFf7W8TUc/hcj8D3DpcUC46xw0rBAdA+NeVFWFY6ofi0tUJrrZyrZUPuU26lkxDYyJb
+	Q7QXXb/EvjdhRkCxEMKJS5t8iccTvjyCzNH/Ncy4xC2tj2ia7uhFS63DPgJmVEQYAyUcd6O0ZHH
+	MKHCT6B3Ru
+X-Received: by 2002:a05:690c:8:b0:8b8:eff3:b3db with SMTP id 00721157ae682-8b91934eb95mr9275497b3.41.1797970801624;
+        Tue, 22 Dec 2026 12:20:01 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d9418392sm4501956d50.3.2026.12.22.12.19.57
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2efc9acsm51761897b3.38.2026.12.22.12.19.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:19:58 -0800 (PST)
+        Tue, 22 Dec 2026 12:20:00 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 15:19:57 -0500
+	Tue, 22 Dec 2026 15:19:59 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:19:52 -0500
-Subject: [PATCH 2/7] parisc: sba_iommu: fix mappings of more than
- BITS_PER_LONG IOVA pages
+Date: Tue, 22 Dec 2026 15:19:53 -0500
+Subject: [PATCH 3/7] parisc: iommu-helpers: let iommu_coalesce_chunks()
+ fail
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -99,152 +99,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-parisc-sba-iommu-v1-2-a170480a6e26@gmail.com>
+Message-Id: <20261222-b4-parisc-sba-iommu-v1-3-a170480a6e26@gmail.com>
 References: <20261222-b4-parisc-sba-iommu-v1-0-a170480a6e26@gmail.com>
 In-Reply-To: <20261222-b4-parisc-sba-iommu-v1-0-a170480a6e26@gmail.com>
 To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
  Helge Deller <deller@gmx.de>
-Cc: linux-parisc@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- stable@vger.kernel.org
+Cc: linux-parisc@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4963; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=BrWbaac+l3HYtibFxZ8tlipXEX3ZtCj2Vw2JmUbImQA=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bqd73Uvk/h25Ivjj7RsTuEoy7pXti6yv2aFoLie6w
- /PjtZfbOiayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChY8TAxSkAU/3Nm+F/0I4T0UzFduxNnUFzAsqZRU58OsG1c87cNwuDTp6K62f+x/Df54e3cu2
- SHaqrL7Z/esQSn3Cjc3Zk3lmTOTYmYomPt8TyAAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5558; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=sqMq2oarU3DNGJ+ngzONah3KYLVbugwOkLF2t9YuL2M=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bqfz1nesi1EVv3w1LWBHSMwfiwN/7wvVFD4V31v2K
+ rw/Pv1jx0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqiOOMjL80VQ8eIOp7yvX9g1s+6zje9pYP2VM5bQwWM/C4hLhc4eX4X+ZQdvJZw+
+ 1PW81pM+1C8l+HhqbfvRFQmL09fcf1u+PfsUHAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-sba_search_bitmap() and sba_free_range() handle a request as a mask
-within one word of the resource bitmap, so they only work for up to
-BITS_PER_LONG IOVA pages (256 KB with 4 KB IOVA pages). A larger
-request computes RESMAP_MASK() with a negative shift count and marks at
-most one word busy, while sba_map_phys() and sba_alloc() go on to write
-PDIR entries for the whole range. The next allocation then reuses the
-unmarked tail of the range and overwrites the PDIR entries of a mapping
-that is still live.
+iommu_coalesce_chunks() has no way to report that the allocation
+callback failed, so sba_iommu and ccio-dma panic when they run out of
+IOVA space.
 
-TTM maps (or, when it uses dma_alloc_attrs(), allocates) each
-high-order page of its pool as a single mapping, and radeon allocates
-its 512 KB PCI GART table with dma_alloc_coherent(). On a C8000
-(Pluto) with a Radeon 9100 on a Mercury rope, every 1 MB GTT buffer
-that radeon test=1 allocates got an IOVA only 256 KB above the
-previous one:
+If the callback returns a negative value, free the ranges allocated for
+the earlier chunks and return -ENOMEM. No pdir entry has been written at
+that point, so there is nothing else to undo.
 
-  PCI GART of 512M enabled (table at 0x000000004B240000).
-  bind off=0x0      pages=1   dma=0x4b280000-0x4b281000
-  bind off=0x1000   pages=256 dma=0x4b2c0000-0x4b3c0000
-  bind off=0x101000 pages=256 dma=0x4b300000-0x4b400000
-  bind off=0x201000 pages=256 dma=0x4b340000-0x4b440000
+Make ccio_free_range() take a size in bytes, as sba_free_range() does,
+so that both can be the free callback.
 
-so the GART table, the fence page, the ring and the test buffers all
-aliased each other, and after a dozen buffers the GPU read through a
-PDIR entry that a later unmap had invalidated. The IOC logs an error on
-the rope and the machine takes an HPMC.
+Neither allocator returns a negative value yet.
 
-Allocate such requests as whole words and free them a word at a time.
-Align them to their size in words rounded up to a power of two: the
-single PCOM purge in sba_mark_invalid() rounds its range up the same
-way, so it then starts at the mapping and covers all of it.
-
-Cc: stable@vger.kernel.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/parisc/sba_iommu.c | 53 ++++++++++++++++++++++++++++++++++------------
- 1 file changed, 40 insertions(+), 13 deletions(-)
+ drivers/parisc/ccio-dma.c      | 14 ++++++++++----
+ drivers/parisc/iommu-helpers.h | 29 ++++++++++++++++++++++-------
+ drivers/parisc/sba_iommu.c     |  6 +++++-
+ 3 files changed, 37 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/parisc/sba_iommu.c b/drivers/parisc/sba_iommu.c
-index cece5b4ecdef..b5c5394d7bed 100644
---- a/drivers/parisc/sba_iommu.c
-+++ b/drivers/parisc/sba_iommu.c
-@@ -28,6 +28,7 @@
- #include <linux/dma-map-ops.h>
- #include <linux/scatterlist.h>
- #include <linux/iommu-helper.h>
-+#include <linux/log2.h>
- /*
-  * The semantics of 64 register access on 32bit systems can't be guaranteed
-  * by the C standard, we hope the _lo_hi() macros defining readq and writeq
-@@ -357,20 +358,40 @@ sba_search_bitmap(struct ioc *ioc, struct device *dev,
+diff --git a/drivers/parisc/ccio-dma.c b/drivers/parisc/ccio-dma.c
+index 2a941258fb4c..782262926a93 100644
+--- a/drivers/parisc/ccio-dma.c
++++ b/drivers/parisc/ccio-dma.c
+@@ -412,14 +412,15 @@ ccio_alloc_range(struct ioc *ioc, struct device *dev, size_t size)
+  * ccio_free_range - Free pages from the ioc's resource map.
+  * @ioc: The I/O Controller.
+  * @iova: The I/O Virtual Address.
+- * @pages_mapped: The requested number of pages to be freed from the
++ * @size: The requested number of bytes to be freed from the
+  * I/O Pdir.
+  *
+  * This function frees the resources allocated for the iova.
+  */
+ static void
+-ccio_free_range(struct ioc *ioc, dma_addr_t iova, unsigned long pages_mapped)
++ccio_free_range(struct ioc *ioc, dma_addr_t iova, size_t size)
+ {
++	unsigned long pages_mapped = size >> IOVP_SHIFT;
+ 	unsigned long iovp = CCIO_IOVP(iova);
+ 	unsigned int res_idx = PDIR_INDEX(iovp) >> 3;
+ 
+@@ -821,7 +822,7 @@ ccio_unmap_phys(struct device *dev, dma_addr_t iova, size_t size,
  #endif
  
- 	if (bits_wanted > (BITS_PER_LONG/2)) {
--		/* Search word at a time - no mask needed */
--		for(; res_ptr < res_end; ++res_ptr) {
-+		/*
-+		 * Search a word at a time - no mask needed.
-+		 * A request for more than BITS_PER_LONG entries takes
-+		 * several whole words, aligned to the next power of two
-+		 * so that sba_mark_invalid() can purge it with one PCOM.
-+		 */
-+		unsigned long nwords = DIV_ROUND_UP(bits_wanted, BITS_PER_LONG);
-+		unsigned long align = roundup_pow_of_two(nwords);
-+		unsigned long idx, i;
-+
-+		idx = res_ptr - (unsigned long *)ioc->res_map;
-+		res_ptr = (unsigned long *)ioc->res_map + ALIGN(idx, align);
-+		for (; res_ptr + nwords <= res_end; res_ptr += align) {
- 			tpide = ptr_to_pide(ioc, res_ptr, 0);
- 			ret = iommu_is_span_boundary(tpide, bits_wanted,
- 						     shift,
- 						     boundary_size);
--			if ((*res_ptr == 0) && !ret) {
--				*res_ptr = RESMAP_MASK(bits_wanted);
--				pide = tpide;
--				break;
--			}
-+			if (ret)
-+				continue;
-+			for (i = 0; i < nwords; i++)
-+				if (res_ptr[i])
-+					break;
-+			if (i < nwords)
-+				continue;
-+
-+			for (i = 0; i < nwords - 1; i++)
-+				res_ptr[i] = ~0UL;
-+			res_ptr[i] = RESMAP_MASK(bits_wanted -
-+						 i * BITS_PER_LONG);
-+			pide = tpide;
-+			break;
- 		}
- 		/* point to the next word on next pass */
--		res_ptr++;
-+		res_ptr += nwords;
- 		ioc->res_bitshift = 0;
- 	} else {
- 		/*
-@@ -498,18 +519,24 @@ sba_free_range(struct ioc *ioc, dma_addr_t iova, size_t size)
- 	unsigned long *res_ptr = (unsigned long *) &((ioc)->res_map[ridx & ~RESMAP_IDX_MASK]);
- 
- 	int bits_not_wanted = size >> IOVP_SHIFT;
-+	unsigned long m;
- 
--	/* 3-bits "bit" address plus 2 (or 3) bits for "byte" == bit in word */
--	unsigned long m = RESMAP_MASK(bits_not_wanted) >> (pide & (BITS_PER_LONG - 1));
--
--	DBG_RES("%s( ,%x,%x) %x/%lx %x %p %lx\n",
-+	DBG_RES("%s( ,%x,%x) %x %x %p %lx\n",
- 		__func__, (uint) iova, size,
--		bits_not_wanted, m, pide, res_ptr, *res_ptr);
-+		bits_not_wanted, pide, res_ptr, *res_ptr);
- 
- #ifdef SBA_COLLECT_STATS
- 	ioc->used_pages -= bits_not_wanted;
- #endif
- 
-+	/* ranges of more than BITS_PER_LONG entries start word-aligned */
-+	while (bits_not_wanted > BITS_PER_LONG) {
-+		*res_ptr++ = 0UL;
-+		bits_not_wanted -= BITS_PER_LONG;
-+	}
-+
-+	/* 3-bits "bit" address plus 2 (or 3) bits for "byte" == bit in word */
-+	m = RESMAP_MASK(bits_not_wanted) >> (pide & (BITS_PER_LONG - 1));
- 	*res_ptr &= ~m;
+ 	ccio_mark_invalid(ioc, iova, size);
+-	ccio_free_range(ioc, iova, (size >> IOVP_SHIFT));
++	ccio_free_range(ioc, iova, size);
+ 	spin_unlock_irqrestore(&ioc->res_lock, flags);
  }
  
+@@ -945,7 +946,12 @@ ccio_map_sg(struct device *dev, struct scatterlist *sglist, int nents,
+ 	** w/o this association, we wouldn't have coherent DMA!
+ 	** Access to the virtual address is what forces a two pass algorithm.
+ 	*/
+-	coalesced = iommu_coalesce_chunks(ioc, dev, sglist, nents, ccio_alloc_range);
++	coalesced = iommu_coalesce_chunks(ioc, dev, sglist, nents,
++					  ccio_alloc_range, ccio_free_range);
++	if (coalesced < 0) {
++		spin_unlock_irqrestore(&ioc->res_lock, flags);
++		return coalesced;
++	}
+ 
+ 	/*
+ 	** Program the I/O Pdir
+diff --git a/drivers/parisc/iommu-helpers.h b/drivers/parisc/iommu-helpers.h
+index 0691884f5095..30fa14bc056e 100644
+--- a/drivers/parisc/iommu-helpers.h
++++ b/drivers/parisc/iommu-helpers.h
+@@ -90,21 +90,23 @@ iommu_fill_pdir(struct ioc *ioc, struct scatterlist *startsg, int nents,
+ /*
+ ** First pass is to walk the SG list and determine where the breaks are
+ ** in the DMA stream. Allocates PDIR entries but does not fill them.
+-** Returns the number of DMA chunks.
++** Returns the number of DMA chunks, or -ENOMEM with nothing allocated.
+ **
+ ** Doing the fill separate from the coalescing/allocation keeps the
+ ** code simpler. Future enhancement could make one pass through
+ ** the sglist do both.
+ */
+ 
+-static inline unsigned int
++static inline int
+ iommu_coalesce_chunks(struct ioc *ioc, struct device *dev,
+ 		struct scatterlist *startsg, int nents,
+-		int (*iommu_alloc_range)(struct ioc *, struct device *, size_t))
++		int (*iommu_alloc_range)(struct ioc *, struct device *, size_t),
++		void (*iommu_free_range)(struct ioc *, dma_addr_t, size_t))
+ {
++	struct scatterlist *sg = startsg;
+ 	struct scatterlist *contig_sg;	   /* contig chunk head */
+ 	unsigned long dma_offset, dma_len; /* start/len of DMA stream */
+-	unsigned int n_mappings = 0;
++	int idx, n_mappings = 0;
+ 	unsigned int max_seg_size = min(dma_get_max_seg_size(dev),
+ 					(unsigned)DMA_CHUNK_SIZE);
+ 	unsigned int max_seg_boundary = dma_get_seg_boundary(dev) + 1;
+@@ -170,13 +172,26 @@ iommu_coalesce_chunks(struct ioc *ioc, struct device *dev,
+ 		*/
+ 		sg_dma_len(contig_sg) = dma_len;
+ 		dma_len = ALIGN(dma_len + dma_offset, IOVP_SIZE);
++		idx = iommu_alloc_range(ioc, dev, dma_len);
++		if (idx < 0)
++			goto unwind;
+ 		sg_dma_address(contig_sg) =
+-			PIDE_FLAG 
+-			| (iommu_alloc_range(ioc, dev, dma_len) << IOVP_SHIFT)
+-			| dma_offset;
++			PIDE_FLAG | (idx << IOVP_SHIFT) | dma_offset;
+ 		n_mappings++;
+ 	}
+ 
+ 	return n_mappings;
++
++unwind:
++	for (; sg < contig_sg; sg++) {
++		dma_addr_t iova = sg_dma_address(sg) & ~PIDE_FLAG;
++
++		if (!(sg_dma_address(sg) & PIDE_FLAG))
++			continue;
++		dma_offset = iova & ~IOVP_MASK;
++		iommu_free_range(ioc, iova - dma_offset,
++				 ALIGN(sg_dma_len(sg) + dma_offset, IOVP_SIZE));
++	}
++	return -ENOMEM;
+ }
+ 
+diff --git a/drivers/parisc/sba_iommu.c b/drivers/parisc/sba_iommu.c
+index b5c5394d7bed..ff11ec58ffc5 100644
+--- a/drivers/parisc/sba_iommu.c
++++ b/drivers/parisc/sba_iommu.c
+@@ -1014,7 +1014,11 @@ sba_map_sg(struct device *dev, struct scatterlist *sglist, int nents,
+ 	** w/o this association, we wouldn't have coherent DMA!
+ 	** Access to the virtual address is what forces a two pass algorithm.
+ 	*/
+-	iommu_coalesce_chunks(ioc, dev, sglist, nents, sba_alloc_range);
++	if (iommu_coalesce_chunks(ioc, dev, sglist, nents, sba_alloc_range,
++				  sba_free_range) < 0) {
++		spin_unlock_irqrestore(&ioc->res_lock, flags);
++		return -ENOMEM;
++	}
+ 
+ 	/*
+ 	** Program the I/O Pdir
 
 -- 
 2.56.1
