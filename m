@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970798;
-	b=sKeKBA2B6Hq2QaSyOjsg0lBoPdJHcQDXy0lDlD3Akm9eQsakUXhGuKL23DENqUev7sGF
-	 plCMPvk1CDaoGWV4IuKIyeCcsJyFSG0N7AMaJlhr7NZiTo9XX18MUicxV6W4fnpMx7xHv
-	 b5IAIVDiEtCckM22l+oAjgNu8ZTs0nOGcY2WEbUmb4kha3ZsB67pApayhcbXLID/vFWO5
-	 sjLIRdgEacImKWnLMT2EarAZnTY80Tyqm49774UlHb9IbAk8TWkaRuqyIjLsTnot8trrO
-	 etrm495+i6tHcbw+HLg+tkQcHKTkbEPzVzg1uOmstI5CWXIppAByxKuu7a+OHl71nzQ==
+	t=1797970801;
+	b=Oih0641J9f9BKPIWMw2RyE8fPT+whVC8QKi8i3MmeGsbcdBqDQg6nH+Sl4Qv3+bXrQkK
+	 88iJfe6l+xdJpgCkU6+cfHcFZJCDpnGzkWuYNHNuTo6loQ4IPqBr+uDiOjCQem6weF4Ya
+	 BAgnlh/o5pee49j5XPhnQtoqS3SICw0QTLB9vf58pXhfh3Ne6gWWxgLhnf6NnqGuxqfId
+	 D8vVKf0n4kLMy0g+wdbKu+qSeREDiQJmZkAInz7joBCK60gJpYgiAK8UWr4TjF6bXdb+A
+	 m/DjlqnDPz25dsulG+yzOdyV3Jf7rcoL/gOwqwGtbDg8rJPcLZsEBqC52Ar4zGUUg+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970801;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=6s022OvGj4VdWD8nnUivN2/B7XVxRH5/x0saqpYnAFA=;
-	b=UUWWJDGVIyefHYLkKaSjD21Qt11l0yybYuqbFUXr6qOLW7vp11SC143DjpKTZGTSCYkv
-	 m9HEQ6qFizH5QlhCk+gyVKzPJJektPUOfFDS3li7AotX3oUPhuP13Qe2iqvanbOhFZlMv
-	 PwmtqvSxC65Wk+MI+0giETJyCFfSxaJxJtDgtJvGNcuJRDMXQUFvN7lMtG3VEO6HmYuxE
-	 drICAzdBvtVidV3tyJTHVJO+kH8o0JePZu8umr3yJuuzEJqRPXBTFQo/fSxxxIUW3SAwD
-	 dj9VFkN1lhlKQSjN6xRcsypeTrtDPLrdQX7RZ1NJ39Aj+5+KpX3zo6ETT6U3/hZyTIQ==
+	bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
+	b=HNtEBjEWaYRsWWnt4Ao1RfU7yc0UdlBpf1BLiz6ogwLaC0LsLOYuS+E5Pb672senJ1tN
+	 QM/aFeIHuFcnfJxULtggRR8fSscGkvRK8MT1S1kFZ+37sPgPwoMEQ/vtQ4inMf59cEf/4
+	 1Gu3KbFfsZB9M3zYlWDTr5ou/PsKugYL/4yfxDYJmzcp9Jb9p5tSbzxsdVuZOtmwzfkHN
+	 yBqWwYcOkvmGVlLnDCdqixbyjGaGKYO/1CZsFxZs0TFpSQf1kBmDwhLMsYuEcCYAn0UVM
+	 HwpMDX1g4qAIP0P51YTjGh5IgtZzA4ReMwGbS9EvLjju10k/OpGfqkhtNej8DwZYkcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bisDkMpA;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2fLPKJR;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D6606A31A
-	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:19:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7D6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE7D606A333
+	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE7D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bisDkMpA
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b8fcc245baso11599407b3.0
-        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:19:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2fLPKJR
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8f6f6b224so11157037b3.1
+        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:20:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970797; x=1798575597; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797970799; x=1798575599; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6s022OvGj4VdWD8nnUivN2/B7XVxRH5/x0saqpYnAFA=;
-        b=bisDkMpAQFEJSRpD1h15KNYLIDwcp6J2nVljeDIMcaa814NGxwSnA6JjHzS9TWkZbY
-         JcAlkjElinE7S4Y3uzcQ19/T2LENjRDlNA15mMPIYSQIVfboRk5qDc0yPWpglOjBBCmH
-         eUzBPXG0l1GrAZ/dLiBVdUoIMMiTFGchBB6BKRDoH7zNsxid17nTw9PnRQV1zQRyBKFr
-         aabkTTGXaWj8ZpLDR8JDMVxUCD6rYYU8WqR+wjZnjSCKqc20c+nj21maP9LiALsodgEO
-         j4XzYKPP14ACmWy5RkQhcLOQrLxhX1f+iUTYY57tKZq51qoAJnjBYrQanWc6JMUxvk7n
-         OhkQ==
+        bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
+        b=z2fLPKJRLFktBnNYS0kGxGCNWFm8sOUlz473qvKMlVRGmC56ENRb7iFlgW+2Gu6Gz2
+         Rtz1q/Eo4bCWwxx3QqF47oroSZYWwLPwlLHCRcIV+gpVTUVjjrlK+pnyPImWJFJbf/Z+
+         tEzSE69J1gcf3Zr5zN1PR7c9KzQsFdOy8FDaRrhgVNFHcK4W64Kf/GHnkglOMIL83vdf
+         WlDQjN+iZIjQQm9P70CPrs7mP85tkNuektesblgnppXJr4dztcLNkxQwXtOGoNYCIv3a
+         1zWQVnZFMRb0ZlUrDR9uYqjtGvfrjcHNC7x2A023jC8MjYdjygEPwJ+uLJXVsEJ2cx5h
+         +9JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970797; x=1798575597;
+        d=1e100.net; s=20260707; t=1797970799; x=1798575599;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6s022OvGj4VdWD8nnUivN2/B7XVxRH5/x0saqpYnAFA=;
-        b=RzK7BdBP3qSxdUEJVb39OHRR5g5qhevhiJxyOgbVbN8lXQMWRcSGnTQp2t5p4UAf4L
-         fqa6WY2M8SsNUHoaEgyQmp5pTZyShItXeTuV3TXL2ez6Mwk64mAsF6TaH/zRRs6ospVK
-         wMoxpfbcacbYSNDdFf+R+7KHkLc5E9JHKsYu0kdTNCgSbUJFk8KiFtwn8/oJBWqdu8GH
-         hJmS+1EdamUXFJpZU1Nm05TjDgPGG3Pm/zOoj/37MzlFhDTcjxUib3PuYzc8FdtggmQi
-         iU16iUcjM/NXFERR3N8WpkPtAvyx4f7xgsrGZ3Wnms95CtUfuWeQycM3Nr0U3bIajyf4
-         M05A==
-X-Gm-Message-State: AB4q+uFYcyNsKbh/imkAGvB2Opxdr0W0/hHC1jSxCqwlObTIGpqD2eim
-	ztS/z5RRq4i5txLKUk2UUHLqBPoNR6jn/+tn2PBUmXylX3ibdGesZm1b+R14++9K
-X-Gm-Gg: AZFdTZckBAPqd+Ir2mup30EUXss30QSuj0giJNJoBfTvv8reNlE67GLQ8ur8SK9n6L0
-	H6NibXK7AQteXiidYUfrlMvHzHEJ8cCsKfIFWaG5CRf0jNlclDSKhUMRU3zjNFmVisoIQfsxaMc
-	LCi/bWpzuX0/KTf4JuEOWqRin120NryD9YsMvd6+gE8npytpf5TjIJpJG9Wrok5h1dwtcIoHkLc
-	FOtlIFqga7x3kOF6N0qm1yVbuwfPl5XqcHj/bMrD0J3J85ZxaS8w+aTYf29WZksgw096BC1fug7
-	lOGlDX/0je6aXrE2kR5JL6o2X4Otf4+3SBmuDU9029YYYBHd3HxEtsLny5fLopN/5Urn1sxL4jM
-	d3mROLzeb61z+m0iOnPAvOxk0EFl3E4azg6rrSoEzqfYyhvHQLgck5MnssZCzFrY6SFVvR8qzh7
-	G8v+FFqKy7CyCMKTRKTTAmzEMDiX9uA8lW2HRtBnfD8Y2hRgOqBsJJ2uhaJOghb/vF/3oTZchAU
-	KVBhLqjMEnY6WAmyiebHMMnBofviF7WnxfuS8HxS0hAC3X7l3eRXTZrHQoZiN0j+n+xLPvV8B1O
-	mXn2m0Rq7W4RMajHKT83RtuXk6FZBnS45ege36OAxoROKtN3LjJQyPRvLTk0jKJmE41h1yldJ7a
-	rFUMLQxCU2QWzRI1ArPTmxM5j2nqn61OBEiqsty3TqlCAF2Vnx7kHI6XKppw7BrM=
-X-Received: by 2002:a05:690c:e189:10b0:8b9:2744:3cd8 with SMTP id 00721157ae682-8b927444252mr531707b3.24.1797970797018;
-        Tue, 22 Dec 2026 12:19:57 -0800 (PST)
+        bh=vJvJ4OIFDDE3UKn2eCgCN5s30r2MPJCofHWwEiMPRMQ=;
+        b=iKI5Q65YJL8KzzxAR0HRnlSD/p0P/jD1xkLfBpb9NgqZL4ZFxKZEewBEsWPnTbpeZ/
+         bLXDAVeplEXKdHsZp2nZu7RIiYrmi6DkfBNa4MXgatL/d7UjEjqVNE7OuPiEhv3x8/8p
+         Rkh6MHsPH6+zUIupQEW5mZh50D2SHEZdJ/cAdGg0Me/AzeiGNW7gzyKR/U2mKK0Eo/nb
+         OJOmhXQn2YFak9ETH9oMtPcdYQCszjlWPTAJG/AFgenX9G/gXadk/JWjlaZN4N3kJ0Oj
+         66kyLWRTsSZ42yErO1mBhRcQwWE/fmp2QDdAqNUY9B1InxDlYFa0Tp034k6zdlfkUe7Q
+         d99w==
+X-Gm-Message-State: AB4q+uE0mUC6U5iVO1AF9UsuCUtGmWQL8T2u6dZQMjOUsTSxqNnVPa+5
+	HjVTRArDbG1FGYpe0Wxbth3kQuPx7FVDYD4b/nbn1OvJ39vaXZRcHbUzsKmX96cr
+X-Gm-Gg: AZFdTZflaWhN6QIyIJOO9bpCH6ORRY4+SoUA6ApkGZNf2HZIrL2yCgL/mqo5QG5U8r/
+	dy4R5fq+1AXYgqjpIqKBSGY1X/Hh5QcfkF8shG3PfBakHIrvyn7FM1n+1llMaD9zd0nk8wAIsRE
+	ugYLj7Z1eWsVWkxH1/RitXs4qrRTYpXZM9gPD0pNx7rD8iW3Ev2MuVzIfRtEziTkRsJCQGfd4++
+	152Q9AUKwFuRBFgRPxkFjnQLJjKC1QGRz+v3tO/kPbfHH/izImJBeYNlU94ANjagahN5FJf0o3Z
+	qfEGS/AxHXli+kJb+BriXh6f2I48PHZxWqKrByPJbpIn2cOwhSzNE1tVfFMQ/blpRVmX65Y8jT6
+	+MRmKY+H5VCjoDDy35lq3EaGxOGZiiZmNguRjd8vYOUJHcl3vBMtaOMUoTP23nXo+dR7lvR3Y/v
+	cfK0a8752xmDEGC+retppuAzFDtvGXdKaEw/2umqwpd2RruBSHuNFyFRYTxV+oQIujuXhaXzA1Y
+	LCExChqcPKW7h3Ak+GSfE30JyQ5o/pvwuJKhDM2qt32DyKADrlXTOxjl3Y0pTLpWnWbwhiRUgFt
+	wRJoguNMDae8sMT42WGY02B9HbqHbBYIV1C8dUofudQlWY2nAm37bot1viBPepSG2IH6xJRFGoh
+	JBbWRTy/fagTgkHTb0dIgIDNTOiD7zW1EUWsicsK3OsWW3isOYYEu/wALLFjmg1q6r57ImwERb/
+	kOSv7appTM
+X-Received: by 2002:a05:690c:785:b0:8b9:450:b621 with SMTP id 00721157ae682-8b9193ac757mr8912017b3.96.1797970799256;
+        Tue, 22 Dec 2026 12:19:59 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b9226bd983sm6519347b3.40.2026.12.22.12.19.55
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d9418392sm4501956d50.3.2026.12.22.12.19.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:19:55 -0800 (PST)
+        Tue, 22 Dec 2026 12:19:58 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 15:19:55 -0500
+	Tue, 22 Dec 2026 15:19:57 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:19:51 -0500
-Subject: [PATCH 1/7] parisc: sba_iommu: clear undocumented ROPE_CFG bit 2
- on Pluto
+Date: Tue, 22 Dec 2026 15:19:52 -0500
+Subject: [PATCH 2/7] parisc: sba_iommu: fix mappings of more than
+ BITS_PER_LONG IOVA pages
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -98,7 +99,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-parisc-sba-iommu-v1-1-a170480a6e26@gmail.com>
+Message-Id: <20261222-b4-parisc-sba-iommu-v1-2-a170480a6e26@gmail.com>
 References: <20261222-b4-parisc-sba-iommu-v1-0-a170480a6e26@gmail.com>
 In-Reply-To: <20261222-b4-parisc-sba-iommu-v1-0-a170480a6e26@gmail.com>
 To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
@@ -106,64 +107,143 @@ To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 Cc: linux-parisc@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2055; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=XIOSfmdlHneiqgVANdgtq2HdEDt8ooYVTlvu6nkJ4vI=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bqff5Yj8dS+Vv7223XXN0aUbD4i72O8+72BkbHnt6
- Y+zn66FdkxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDx4iBi1MApnpnAMN/h32Gix6zZXXvXcd3hFF69/N3E6/GH/gl7+8x09NYoG3BDEaGLZm/+VS
- 2tJz1eDPJNKHHfNaXqQIFm75veGuukh7yeJkXAwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4963; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=BrWbaac+l3HYtibFxZ8tlipXEX3ZtCj2Vw2JmUbImQA=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bqd73Uvk/h25Ivjj7RsTuEoy7pXti6yv2aFoLie6w
+ /PjtZfbOiayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChY8TAxSkAU/3Nm+F/0I4T0UzFduxNnUFzAsqZRU58OsG1c87cNwuDTp6K62f+x/Df54e3cu2
+ SHaqrL7Z/esQSn3Cjc3Zk3lmTOTYmYomPt8TyAAA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-On a C8000, a Radeon in the AGP slot (behind the Quicksilver bridge on
-rope 4) cannot bus-master: the CP never fetches its ring and the ring
-test fails. Firmware leaves bit 2 of ROPE4_CFG set (it is set on every
-rope but rope 0). Clearing it at runtime makes the ring and IB tests
-pass. Mercury ropes DMA fine with the bit set.
+sba_search_bitmap() and sba_free_range() handle a request as a mask
+within one word of the resource bitmap, so they only work for up to
+BITS_PER_LONG IOVA pages (256 KB with 4 KB IOVA pages). A larger
+request computes RESMAP_MASK() with a negative shift count and marks at
+most one word busy, while sba_map_phys() and sba_alloc() go on to write
+PDIR entries for the whole range. The next allocation then reuses the
+unmarked tail of the range and overwrites the PDIR entries of a mapping
+that is still live.
 
-The bit is not documented. HP-UX 11.11's gvid driver clears it, with no
-rope reset, on the rope of every graphics device it attaches. Clear it
-on all ropes, next to the AO bit.
+TTM maps (or, when it uses dma_alloc_attrs(), allocates) each
+high-order page of its pool as a single mapping, and radeon allocates
+its 512 KB PCI GART table with dma_alloc_coherent(). On a C8000
+(Pluto) with a Radeon 9100 on a Mercury rope, every 1 MB GTT buffer
+that radeon test=1 allocates got an IOVA only 256 KB above the
+previous one:
+
+  PCI GART of 512M enabled (table at 0x000000004B240000).
+  bind off=0x0      pages=1   dma=0x4b280000-0x4b281000
+  bind off=0x1000   pages=256 dma=0x4b2c0000-0x4b3c0000
+  bind off=0x101000 pages=256 dma=0x4b300000-0x4b400000
+  bind off=0x201000 pages=256 dma=0x4b340000-0x4b440000
+
+so the GART table, the fence page, the ring and the test buffers all
+aliased each other, and after a dozen buffers the GPU read through a
+PDIR entry that a later unmap had invalidated. The IOC logs an error on
+the rope and the machine takes an HPMC.
+
+Allocate such requests as whole words and free them a word at a time.
+Align them to their size in words rounded up to a power of two: the
+single PCOM purge in sba_mark_invalid() rounds its range up the same
+way, so it then starts at the mapping and covers all of it.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- arch/parisc/include/asm/ropes.h |  1 +
- drivers/parisc/sba_iommu.c      | 10 ++++++++++
- 2 files changed, 11 insertions(+)
+ drivers/parisc/sba_iommu.c | 53 ++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 40 insertions(+), 13 deletions(-)
 
-diff --git a/arch/parisc/include/asm/ropes.h b/arch/parisc/include/asm/ropes.h
-index e2d2d7e9bfde..5fe6d7a489c9 100644
---- a/arch/parisc/include/asm/ropes.h
-+++ b/arch/parisc/include/asm/ropes.h
-@@ -167,6 +167,7 @@ static inline int IS_PLUTO(struct parisc_device *d) {
- #define ROPE7_CTL	0x238
- 
- #define IOC_ROPE0_CFG	0x500	/* pluto only */
-+#define   IOC_ROPE_BIT2	  0x04	/* undocumented, see sba_hw_init() */
- #define   IOC_ROPE_AO	  0x10	/* Allow "Relaxed Ordering" */
- 
- #define HF_ENABLE	0x40
 diff --git a/drivers/parisc/sba_iommu.c b/drivers/parisc/sba_iommu.c
-index ecc7bb7a8468..cece5b4ecdef 100644
+index cece5b4ecdef..b5c5394d7bed 100644
 --- a/drivers/parisc/sba_iommu.c
 +++ b/drivers/parisc/sba_iommu.c
-@@ -1651,6 +1651,16 @@ printk("sba_hw_init(): mem_boot 0x%x 0x%x 0x%x 0x%x\n", PAGE0->mem_boot.hpa,
- 				rope_cfg = ioc_hpa + IOC_ROPE0_CFG + j;
- 				cfg_val = READ_REG(rope_cfg);
- 				cfg_val &= ~IOC_ROPE_AO;
+@@ -28,6 +28,7 @@
+ #include <linux/dma-map-ops.h>
+ #include <linux/scatterlist.h>
+ #include <linux/iommu-helper.h>
++#include <linux/log2.h>
+ /*
+  * The semantics of 64 register access on 32bit systems can't be guaranteed
+  * by the C standard, we hope the _lo_hi() macros defining readq and writeq
+@@ -357,20 +358,40 @@ sba_search_bitmap(struct ioc *ioc, struct device *dev,
+ #endif
+ 
+ 	if (bits_wanted > (BITS_PER_LONG/2)) {
+-		/* Search word at a time - no mask needed */
+-		for(; res_ptr < res_end; ++res_ptr) {
++		/*
++		 * Search a word at a time - no mask needed.
++		 * A request for more than BITS_PER_LONG entries takes
++		 * several whole words, aligned to the next power of two
++		 * so that sba_mark_invalid() can purge it with one PCOM.
++		 */
++		unsigned long nwords = DIV_ROUND_UP(bits_wanted, BITS_PER_LONG);
++		unsigned long align = roundup_pow_of_two(nwords);
++		unsigned long idx, i;
 +
-+				/*
-+				 * Clear undocumented bit 2. Firmware sets it
-+				 * on every rope but rope 0. With it set, a
-+				 * card behind the Quicksilver (AGP) bridge
-+				 * cannot DMA: a Radeon's CP never fetches its
-+				 * ring. Mercury ropes work either way. HP-UX
-+				 * 11.11 clears it for every graphics rope.
-+				 */
-+				cfg_val &= ~IOC_ROPE_BIT2;
- 				WRITE_REG(cfg_val, rope_cfg);
- 			}
++		idx = res_ptr - (unsigned long *)ioc->res_map;
++		res_ptr = (unsigned long *)ioc->res_map + ALIGN(idx, align);
++		for (; res_ptr + nwords <= res_end; res_ptr += align) {
+ 			tpide = ptr_to_pide(ioc, res_ptr, 0);
+ 			ret = iommu_is_span_boundary(tpide, bits_wanted,
+ 						     shift,
+ 						     boundary_size);
+-			if ((*res_ptr == 0) && !ret) {
+-				*res_ptr = RESMAP_MASK(bits_wanted);
+-				pide = tpide;
+-				break;
+-			}
++			if (ret)
++				continue;
++			for (i = 0; i < nwords; i++)
++				if (res_ptr[i])
++					break;
++			if (i < nwords)
++				continue;
++
++			for (i = 0; i < nwords - 1; i++)
++				res_ptr[i] = ~0UL;
++			res_ptr[i] = RESMAP_MASK(bits_wanted -
++						 i * BITS_PER_LONG);
++			pide = tpide;
++			break;
+ 		}
+ 		/* point to the next word on next pass */
+-		res_ptr++;
++		res_ptr += nwords;
+ 		ioc->res_bitshift = 0;
+ 	} else {
+ 		/*
+@@ -498,18 +519,24 @@ sba_free_range(struct ioc *ioc, dma_addr_t iova, size_t size)
+ 	unsigned long *res_ptr = (unsigned long *) &((ioc)->res_map[ridx & ~RESMAP_IDX_MASK]);
+ 
+ 	int bits_not_wanted = size >> IOVP_SHIFT;
++	unsigned long m;
+ 
+-	/* 3-bits "bit" address plus 2 (or 3) bits for "byte" == bit in word */
+-	unsigned long m = RESMAP_MASK(bits_not_wanted) >> (pide & (BITS_PER_LONG - 1));
+-
+-	DBG_RES("%s( ,%x,%x) %x/%lx %x %p %lx\n",
++	DBG_RES("%s( ,%x,%x) %x %x %p %lx\n",
+ 		__func__, (uint) iova, size,
+-		bits_not_wanted, m, pide, res_ptr, *res_ptr);
++		bits_not_wanted, pide, res_ptr, *res_ptr);
+ 
+ #ifdef SBA_COLLECT_STATS
+ 	ioc->used_pages -= bits_not_wanted;
+ #endif
+ 
++	/* ranges of more than BITS_PER_LONG entries start word-aligned */
++	while (bits_not_wanted > BITS_PER_LONG) {
++		*res_ptr++ = 0UL;
++		bits_not_wanted -= BITS_PER_LONG;
++	}
++
++	/* 3-bits "bit" address plus 2 (or 3) bits for "byte" == bit in word */
++	m = RESMAP_MASK(bits_not_wanted) >> (pide & (BITS_PER_LONG - 1));
+ 	*res_ptr &= ~m;
+ }
  
 
 -- 
