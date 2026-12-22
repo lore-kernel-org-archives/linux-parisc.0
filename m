@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970831;
-	b=PekOP09lwmAFTgMroDMQDU3r2CYsEb5BJPxQm6aZ8TqdWLfRilV9uWgWizskW6kfnIfy
-	 H6RfSXeQ924GNEBx5fF46MXXzAkSPQnqFH7ukgz4aLuMBSecbnYspVD2U06YM0HGx+pUQ
-	 7i++LbjEiCg1NajoBFDWjzU8PY//1+BDVA9wFUk1UBdjHZrHV2YiEydlW7W8lTBgmvRpa
-	 vB3f8vYleS3y1IS6SraL92spCvYXvIPcrjFGNbx3lqDvFJdmgvWbdNYn5I9WGp1UAJjVj
-	 d83yobARKXTf8zcwiWzyRwNe/niC3IDOhow+vNSj7BBcQf8qwPTKSVRdSK6Nnkpa5OA==
+	t=1797970832;
+	b=ikxIBFpMyjMi98zBUEJ/KCwAo1ijtVC3+XW03fuHpZ5UPsppcy/A+Z02nr/VpDAJXYIB
+	 FTMwylEo22oWhN3+9LyiRflCkL92UPn/aJ7vWtLjaRnh4JSKMSCa+LgFRqa6IsiVb9ey3
+	 getajb3YhgnhzIzYBdvr+R2xukUMC1welv3i7cDBmMI18B7opLTXJNPeMuikIxcBQ9UEi
+	 9uqHjXc21CQgsAxw6YzJ1YvCyqf3JbeYns5OSQsEDif9cZM8QP+SGhZddaC20JUqAvYDh
+	 sIa4WrSLdQu/yNXHxtKPowhguRm+24lvVVeXNLx4PVrJTzytaKSBHOkQcGGQ99UPouw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970832;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
-	b=hR+o/YkBtMNlFTUZUNPnlkBBqgeQGhbFpvfQUHb5juHCOkZYAjQoP50ilcPJhjT2J61N
-	 mSdxO+0j9XPzz6r3dcUazhUor1j79ne3FbAu0JqbnQk4kQrGx42aY05ry4AiFgEMJMQf7
-	 fNX/emmAQocjOk1fDBtk8zcp8y475mktG95KN/5x9kxH3a5ilspNpuVv1hN3y5S6yukj7
-	 bq1N51l4ytmHx+r8I4gQI/7oVI21Ivm0Kc7eIrMgIQR0z2fdCkZrS/Xt8RN/gXBVHA2ei
-	 ImQUuf6S22aLQG2xRYD9+VO0nAc/kfVsE0Lr/wXx2EBr9wDYcvDO2guB530HmF1qT0w==
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QLlLgUeT4IKII4MWL9PCe6kQK8T5N/PKScALqDkozxk=;
+	b=T66Djv5G80i1HyRJTVdXdH9Wv+fLgctmyKUjKo+oJ9Mhl0kLFvE0alC/PRLgAnsn5SEA
+	 qq26H9X26vDG5Q3QNTWOZ8UU94KaQjAJBF6zJVe4a9MIJw4OUA+IoyZorbrurYg0zqSKe
+	 8p53dFNR8/aC3+yFoSgEX/btsqGDjPO+uBKKyXBbLxJ+qXqPpwRpbR5iyttY8NS15KYFV
+	 ULDsyMVzeF0x5152D18744oN9+Cy/77BIPPH4RNKCJaYhc2EUPNrV5qfYlMPBS15xqYX6
+	 8gZzvV625DF9tNJgYlpC5YY5gHxyKDN5m+e1GF+mAGC3RYUf+nHjlvXZdvDCpfphF8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGDDQVgX;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfqwfVy9;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3877606A336
-	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:20:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3877606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDBB606A681
+	for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 20:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDBB606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGDDQVgX
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b903d98bf6so11963997b3.0
-        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:20:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfqwfVy9
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b8e3244f6cso12049737b3.1
+        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 12:20:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970830; x=1798575630; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
-        b=BGDDQVgXiL9KLQg+FxWF+ta3m1QBsStHvn8m/unwP4NyzJOBYQsIBgLW2z2pkjhird
-         RdhkH+aQZ+vKIudK2WTaSEVw2zOlxfl+PhzudfASIc0JsTDRuuTswWJu5gxyA+vhk54/
-         +MGxDFmJijHxZYI7ehvjc7UiFHspo66LPUYrbpSbbBtGjV9i/JxTGGIaoF2jHWVcYbBy
-         GIvvp3GDcH2AP3PFjozL2Xplp9KGuSMpqdLOlugkOtDdBGXGiY4WCoL2UypfvM5Zhiw3
-         dalmgUf3fFJ3sRUlk2/gGbYzLvhvdestn7D5vmNjhV9HS1CQoL7XHBuHvLJGSgSBE+A7
-         tJag==
+        d=gmail.com; s=20260707; t=1797970831; x=1798575631; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QLlLgUeT4IKII4MWL9PCe6kQK8T5N/PKScALqDkozxk=;
+        b=zfqwfVy9wCuosUTAsvdAZq3qe/dXxkgqf8+odm53LoHjNmhWuEPG7REorLFNooI899
+         Zux2ERdweqAqUOgZ/ZdNHVy+fMk8tw0M0szVQg0b50UaviNs7o5W7h4jx71/G24/tEIN
+         BtOPez6440XVQHY9xfHhNMjJWZMMYQDXdAji2tb7Ii3WV3nxUj3FdzLI7M+GdVSM+7fk
+         HuUbv4b2ThvQXt0kHlc3TIXEO24XxkXGRlW9Ak6jVMutROThklKUCl5CWuwHebSmRCzr
+         KFMNekKV7fjoC1TzmjNydjT8QfAt0U1gtRAxgXov3bmpY4pDBR0334FT/iF7jSCSoowk
+         HabA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970830; x=1798575630;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
-        b=m3eXRF9XBZ6RbD9iUpc110IO6b2/iLYKOkydp/o24DPEeLdL9HZZs9W5BEc4xeGCAk
-         shSWqZUwPoCYrsebcxciIihA/F6vRGEygO2vznIaVMsGxo+ie46G/5Zfkx6he3FHhQT+
-         gOxxPHq5s8AWkee2j1F8ZlrHGf7aw9QDDlwUypqaV2TlqGmzTCzL56D5HQGjkI2wVKrx
-         wZ7SYEUs9D/Xji6xi4FjfI8g8i8zQe7fNkWsF3hQqLqODESJTjA8gQxdBVyEx+pntud8
-         GGMiADFSGJx8kTXNcIUaUZAhHkHXgZNoXiyVURQ+qP3PYZu9o7DbyyI9lBjhs4UtPr9m
-         fyaA==
-X-Forwarded-Encrypted: i=1; AL+hErG0P3j4A2Cr703Ta0JAFihi0/9y2QehqtvXTjo0ZPX0LYMLuDN22pvES316Q/xePhi+XoSy79Ss6FLMU+g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGY86Yld+RsU+lr8VR0QG3kRVNkBnkwHXC5prGeVBH1sALSDicP
-	Y4ASXvDbdx3tcMmRYlZcxMX2yKs5Sz66rfAfiLgZV6RhXeV3C0iZd3PB
-X-Gm-Gg: AZFdTZftmrCfJdRQGIs5Q2YORft7X5AgSRbR/jIss71HH2PddZYnxyI5+pnV9UsEbtE
-	rjRsM5xjIBVv32OwfpzYqkZ0ysUEOAq7/qI0Jxo/JVwmKyDKBZDRBW+SI1gnAjl32WWW7lRONUr
-	QBh6YzQufCoG/VOSB4Y/5GmMXPOUyIIxsXaJR6adXcVZKhB4kkzfD6iK8VXM02Pyg7ilmr7J+vW
-	cMycHJVgX4inZk7kaypXuN1A5Jn2QOuv3HwH/EWeRo14IP8dOrynJdUnzWJITh/aSmp6XYA1MK8
-	+RF41zN9di3mUju5X/tsElMCbb3NxzZgkGn1EW9mCxjb8u9oLw8+5C/sGcYoFzrJjkRLMfiyE70
-	GwKqkkZ1VUkV2PZPlQZ//8oMM9mP6WKgz8JB4O3kuXW7LQ5PXF176Kg3VqxEGy6JgTfVEtJ+an0
-	k6ilgUDDsoQdB/QTatQeOQlssqAfmGSFtSz5+tMdLBnY7ux9xtbUe/BZ3g8f4fimNiAIM2Rpqbz
-	c81rE55+nHqAgIkefRmuznx0UI7dkMObqCNpdE2RJPU7YVKrD/dZR49HOPYNRoN6pNPolb+JNbX
-	g5XQ5I2j988Gf5fI1IT0btOl2ZgdyOmtecOaoFrWBrh1AxrLihd75JG/2lFHA4rfrLUfGvcy3xa
-	zbTiI/0b76BPxX5P6gfjEGs17ofUZ6vBSEnLcCRwj3wqDc36v49ReBhhSZpP55vA=
-X-Received: by 2002:a05:690c:c115:b0:8b3:4b5d:b27e with SMTP id 00721157ae682-8b9192e4586mr8634867b3.97.1797970829612;
-        Tue, 22 Dec 2026 12:20:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797970831; x=1798575631;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QLlLgUeT4IKII4MWL9PCe6kQK8T5N/PKScALqDkozxk=;
+        b=wwrJW+bBFN6ZDOG3MC1z/u/0Vix3EVV7RCEdIM7Tzg4p+TyvdV3ZCl//D9LU6ID0/T
+         UlyfTxb+irXF+aH0JrBskwt8x8fxSmyh0q5B2GRY+7MldHioDDoJtTVINyDrZpVrOBn5
+         sWYJvIYVcOI4mMvqwK+du4wEXqPV95Xu5wTaBp+fmwnbIqhNgsnP2QGNqWcUOyaTzA5i
+         sHZhpAfUENU5EvnyWSLKyk5VDIy3IDQtRskEYqE9vO1Iy8u+A6p2OuAK2p3aUj9AmQx7
+         zxthKKnCv8nQ7G+DmUSTHCsR/9PwJKt7ZoWJWI3zbe/q8h1jfh2T1TLOvHAwP5mUtcL7
+         UCRw==
+X-Forwarded-Encrypted: i=1; AL+hErFuynE4XWqhvnjz2wkaiUDsBHsjbFD+ewV8HHC8RuSkhbM1TTKc4hWMbyKUEFAoZEfyAYmFpfxWWse6DAw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhJKYMp6lTqgi/dRZtGE4H4zHz+x85dq8qAAnzBYFM6dRzYNQL
+	HFqQxAv9AzrPKtB+0KSMvB5ppidun7qnet9Nd8oAjIsbRzK0hIQb4rDK
+X-Gm-Gg: AZFdTZcG6NqK5VnAAIOgExDBsiKxLPYIZDudXcuTKnjnbm+cldDk+NwEv3LanV5LrfR
+	Hz8nJCKfulN/RzSFJK6AD/ehcDNKdF3KXr/mgjSVW+5mcC+kMZ5Tyr65JBSRfXt6XPaTYgH9YrT
+	QPxmaXtMrIKdarQZLf0FBaC1ce4gAEQEy3iQcF3ZJ78UFAGSH9rQcZG8f8Rl54gcew4UeYPCqlm
+	t0plQzdPqIJwYC+0Wa/wQRc1g+vseCUu0oi38JoQNluwvM7tI7NFww+Uhs9wWvSRIE4FaIKZpFV
+	5kRnGG0hymDj4uGYdcYRashwVdt93hd27BWzQl70Z5craO5/o/7O318DLGqFwYWizK1AldGvkEm
+	4SmywKLTmE9Z4J0CkQkLMfw2E7mUv1JT/BuJph8WXTG6jJyD6uPxcXjgFDeZQw9mWcYox52RWxw
+	JNpKEppllJikgFvNiQ/Pdvym55i0h0V+BzfdnRmVXIKoHpuNoJyIz2wc1s6BH2n4lKie2kwLmnr
+	0NlIh9Fa2VdbaQXf/jfM+oBximjcWaSnvB7K8qU5K1sYIszyjQVJVCxcsPyJYIoRtmKo+fTVhNL
+	71PClKP3ajncDM7Pxj72ZKSufxXB3QEc1gf1Lm0ZQoZs6yxylApUll4TZLVeHXd1/IBurlwRKwW
+	exC6V7vN7nvuV/mIAhBQpRsE/ZqtH/Cv+V8qgQAWKljeFBD7hs7pYNsG8GP3kt+Y=
+X-Received: by 2002:a05:690c:698a:b0:8b4:fd7b:be17 with SMTP id 00721157ae682-8b9269422e3mr2287257b3.27.1797970831546;
+        Tue, 22 Dec 2026 12:20:31 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e24219a8sm4071769d50.21.2026.12.22.12.20.28
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm32975587b3.17.2026.12.22.12.20.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:20:28 -0800 (PST)
+        Tue, 22 Dec 2026 12:20:30 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 15:20:27 -0500
+	Tue, 22 Dec 2026 15:20:29 -0500
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH RFC 0/5] parisc, drm/radeon: make GTT buffers coherent on
- PA-RISC
-Date: Tue, 22 Dec 2026 15:20:26 -0500
-Message-Id: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
+Date: Tue, 22 Dec 2026 15:20:27 -0500
+Subject: [PATCH RFC 1/5] drm: disable write-combined GTT memory on parisc
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -99,10 +98,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3SQT3YLEosziZN2ixJTU/Dzd5PyM1KLUvORKXRMDM5CyVFNzQxM
- loAEFRalpmRVgw6OVgtyclWJrawG75fe5cQAAAA==
-X-Change-ID: 20261220-b4-parisc-radeon-coherency-4062026e5714
+Message-Id: <20261222-b4-parisc-radeon-coherency-v1-1-116577b78bd9@gmail.com>
+References: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
+In-Reply-To: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -114,88 +112,57 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3601; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=CW2Cpb0P8aMqgaJvmaX6uxsKH32ohW1LeBDsmyxSGIU=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bnetCNu4h13d+pHeIb+s+df/P5LakvP1V+N71kfL2
- c6obXRL7pjIwiDGxWAppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkCGjhEDF6cATHXnN4Y/HF36Nr88+w9Nm3/VXzY2vi1KZdLdMPmGd3VvNz/c9eKeDSPDSfHXvhk
- tLed6zmfpGjJEMN8ozBQTePfMq+bnHMva94d4AQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=h7h0FrpvFOXsPlu3LR/bnovLrWSiabgN7k8Wx6t1DGQ=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bnfVPWU96XXynqturKnpZROXrhe2txQr6ma2GMw7b
+ bt9doJBx0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqo+WMPwVO322ziqL/aOKsk2+i7v0SvVfE1ku7dr69VP+on8T/5mnMfzhku98n/e
+ 14Z6n5PJ3s0udqo+tPZaq8KLYyijvatBR4wo2AA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-With these patches, a Radeon HD 4650 AGP (RV730) works in my HP C8000
-with Mesa's r600 driver. Without them, radeon fails its ring test.
+On an HP C8000 with an RV730 (Radeon HD 4650 AGP), the first draw from
+Mesa hangs the GPU: GRBM_STATUS shows VGT, PA, SPI and SH busy, and
+SRBM_STATUS shows the memory controller busy forever. A soft reset
+then fails with "Wait for MC idle timedout" and the ring test fails.
 
-On PA-RISC, DMA snoops the data cache at the address a page has in the
-kernel's linear map. The caches on PA8800 and PA8900 are virtually
-indexed, so if the CPU accesses the page through a vmap or a userspace
-mapping, its data can be in cache lines that the GPU doesn't snoop. TTM
-and radeon use both kinds of mapping for GTT buffers.
+radeon uses its own PCIE GART on this card (agpmode=-1), not the AGP
+GART. Mesa allocates its upload buffers with RADEON_GEM_GTT_WC, so
+radeon maps them through unsnooped GART entries. The kernel's own GTT
+buffers (ring, IBs, writeback) are cached and snooped, which is why the
+ring, IB and copy tests pass. With all of Mesa's buffers in VRAM, or
+with R600_DEBUG=nowc, the same piglit test passes, so the GPU's reads
+through unsnooped GART entries appear to be what never completes.
 
-Patch 1 turns off write-combined GTT, because the GPU hangs on the first
-draw with it. Patch 2 makes the kernel write the ring and IBs through
-the linear map. Patches 3 and 4 flush the userspace mappings of every
-GTT BO in a command stream. For BOs the GPU only reads, patch 5 flushes
-only the pages userspace has written.
-
-I'm posting this as an RFC because I'm not sure about the approach:
-
-- Should this be in TTM or the DMA layer instead of radeon?
-  ttm_bo_kmap() could return the linear map address for contiguous
-  cached pages, and the flush could be an arch hook instead of an
-  #ifdef CONFIG_PARISC.
-
-- The flush happens only when a command stream is submitted. If
-  userspace reads a BO while the GPU is still writing to it, the cache
-  lines it loads go stale. Do we also need to flush before the CPU reads
-  the results, for example after the GEM wait ioctl?
-
-- Would it be better to map GTT BOs uncached into userspace on parisc?
-  I haven't tried it, so I don't know what it costs.
-
-- Patch 3 clears _PAGE_DIRTY under the PTE lock, but the TLB miss
-  handlers don't take that lock unless CONFIG_TLB_PTLOCK=y. A miss on
-  another CPU can leave a dirty TLB entry for a clean PTE, and we then
-  miss a flush. Is that acceptable, or should this depend on
-  CONFIG_TLB_PTLOCK? On the C8000 that option made no measurable
-  difference with one thread, but TLB misses took 6 to 7 times as long
-  with four threads in one process.
-
-Userptr BOs and BOs mapped through a dma-buf are not flushed. Mesa's
-r600 driver doesn't expose userptr on big-endian.
-
-The series applies on its own, but a C8000 also needs "parisc: iommu:
-fixes for large mappings and IOVA exhaustion", "drm/radeon: bug fixes
-found on an HP C8000" and big-endian fixes for Mesa's r600 driver. With
-those, my GPU reset series and a patch that clears new VRAM buffers, a
-full piglit run had 11652 passes, 6 warnings and no failures. The
-warnings are all from ext_framebuffer_multisample_blit_scaled. With only
-patches 1 and 2 of this series, texwrap and fbo-generatemipmap-formats
-fail.
-
-I used Claude to write these patches.
+PA-RISC has no write-combining anyway: pgprot_writecombine() falls
+back to pgprot_noncached(). Return false from drm_arch_can_wc_memory()
+so radeon and amdgpu keep GTT memory cached and snooped.
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (5):
-      drm: disable write-combined GTT memory on parisc
-      drm/radeon: make ring and IB writes visible to the GPU on parisc
-      parisc: add flush_mapping_user_aliases()
-      drm/radeon: flush userspace aliases of GTT BOs in each command stream
-      drm/radeon: flush only written pages of GPU-read GTT BOs
+ include/drm/drm_cache.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
- arch/parisc/include/asm/cacheflush.h   |  3 ++
- arch/parisc/kernel/cache.c             | 65 +++++++++++++++++++++++++++++
- drivers/gpu/drm/radeon/radeon_cs.c     |  4 ++
- drivers/gpu/drm/radeon/radeon_object.c | 75 ++++++++++++++++++++++++++++++++--
- drivers/gpu/drm/radeon/radeon_object.h |  6 +++
- include/drm/drm_cache.h                |  8 ++++
- 6 files changed, 157 insertions(+), 4 deletions(-)
----
-base-commit: 1fe77ae4352dad3841cca7eba06b14d7e08d4147
-change-id: 20261220-b4-parisc-radeon-coherency-4062026e5714
+diff --git a/include/drm/drm_cache.h b/include/drm/drm_cache.h
+index 08e0e3ffad13..e38d5c735a89 100644
+--- a/include/drm/drm_cache.h
++++ b/include/drm/drm_cache.h
+@@ -67,6 +67,14 @@ static inline bool drm_arch_can_wc_memory(void)
+ 	 * optimization entirely for ARM and arm64.
+ 	 */
+ 	return false;
++#elif defined(CONFIG_PARISC)
++	/*
++	 * PA-RISC has no write-combining: pgprot_writecombine() is
++	 * pgprot_noncached(). On at least the HP C8000, GPU reads through
++	 * unsnooped GART entries appear never to complete, so keep GTT
++	 * memory cached and snooped.
++	 */
++	return false;
+ #elif defined(CONFIG_LOONGARCH)
+ 	/*
+ 	 * LoongArch maintains cache coherency in hardware, but its WUC attribute
 
-Best regards,
 -- 
-Matt Turner <mattst88@gmail.com>
+2.56.1
 
