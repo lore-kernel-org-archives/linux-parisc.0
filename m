@@ -1,105 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986310;
-	b=hidy+TZBg2cmalc5+YFqKoydCsMjwtjzlrfzSLzmcCnWjKpSIK8IuuUnqUhXxZNqVOOM
-	 ZqVQaD8VbjOx89p4JW0Rtt72pWcj7pRMoRe2M/fa/oWEFMgjab8dBGq2hhFb0wGYNaXu7
-	 77196Kgohq4rm3VD1xP7nyFPrsTNvm4fcyksPl0wwByQNyH2/VKByQ02ckz6JMWKEWGJl
-	 joU5ly5e6j/jVBIcik5zfttsAU6c6jlQP7SyztMzL1qkn0mIIVHysMOTDRFJFf+biijjI
-	 Ys76Aw5r7ShQfa9w4vWUXBHEoD66O4NYYOMsmT1XxaOSsZFaGj56UUfVkOBMB2ygg4w==
+	t=1797993335;
+	b=fCxsaw9IUofo43BkBz+t32fkbNU+R4PYYL7v32ToCJlRJ9GUVzSQiDZqbTwdtgiFkexV
+	 p/YH03OV0mtdAfqXGoRO6nZ5BSzwwERgqNpuHJH6fRq7TLrEka1BvWQ+4GBdii2pKU81r
+	 h6MqXVqEc1nepV6vVY5knOYBsXOHfsVHVwmcFtC1Dsw7mhdZjI6+DIv+3V2xvg1oopzul
+	 rl2JlblnkO0rWfw9/FwH6ZQwU/2DVFuKRy9U94em5vDWS2MqzjP0jrfQZSxktrnn0bR6L
+	 i9cr27EZpjkEcFsETtmuipAEU8clxzp2z6x3dWAG1LEj5RPnGoW3LZMUnxtnI68DzXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
-	b=rrb05bmiE/9wjudW1dI/1UOM0z1lR5/SJ4Vhkp19RV7i/5L8elRKiiSiGeySb/mCx7P+
-	 njzsu0HGjE8oOcD8Z1EIX70pQWubAQYEW8gbHYoXoZoz2WiYaocNw/leyc660rEFpA6OZ
-	 jMZXYm6+N4PuhRKRf5oAO07fBVnl+zLkjJn7/F0omboIvLa4b3u54Z+znjErgRmAY/t4T
-	 TJkbOoQu89xfxOR/e4ndO8mjWf9E63W8VgiMvLLyyIinLoPn+GAxfRN4tvTii8Q76hS2B
-	 1h6zFIggRBUsJ81962QXGxYtVprZQk0YhDfl2yIbtu1wVkHOXxakiXc5RscKrorJH9g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
+	b=m00GxrUZSwW31m5J8k6/LNlbO1IT8ikUtwQbM9fK9VB6hmZTiohokzKw8G3ah40Y2Ct8
+	 iMyvuVTz81dVHYnHOLfOAy/Q7x6EUWJPM1SHnFPK/Uu53uiaIqbk1zXYLugdUS1n2/nOH
+	 urp6LLID2kPW/UR0IehN5YG8UdQYEPeHDOX7anXwLsvdrff/X5e4e4tpm9LB4CfaemUz6
+	 bflei+mmZQAvyC5NUk6p8J+ktw1ORk0xU2Y/bUlWkBJgSxNVfDlKjeZ9e+XXVU6fNf7Hj
+	 uROaKKWYrMGwfHKHMioIz3H1OexskF8NzMcgMYVlr/VMJxNV7SYQjhjfaiKbH2OW7Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akC8wrLO;
-	arc=none smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnMGlvZs;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84207606A333
-	for <linux-parisc@vger.kernel.org>; Wed, 23 Dec 2026 00:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84207606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4F7606A31A
+	for <linux-parisc@vger.kernel.org>; Wed, 23 Dec 2026 02:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4F7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akC8wrLO
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-99e0082c434so243001241.3
-        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 16:38:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnMGlvZs
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681e81eb8d5so1287459d50.3
+        for <linux-parisc@vger.kernel.org>; Tue, 22 Dec 2026 18:35:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797986309; x=1798591109; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
-        b=akC8wrLOSVpxucYpUd36YRa7jtNzYBz4YAgDbzMhZ1N6OUYlowG52TLIwvv6FS8Aon
-         G1+hh/hdzSXtwvyeiHjFOA2sRXkTaW6biH3VH6npF2nBvU+xO78rxaR7mViMi9zan+X3
-         cMRJrEnJVnbu8U8/q9JKwOMnD3PSAfF6mdOEZ31XA60BIc0R2Rzhpv5CU1wA62eukK6m
-         jDfVduIHli7l4c8DGi5wr3ja/Mi8irQ35b0ygXaD2RAKkuGMFH586C6Nze65e8mVRjkv
-         sJpwMBa0jBiuMzv+HiUEsaMuQwmCPUhiZGlRw+sGlZY5jB8yvHtsK9kBs6k+LS5FdH4D
-         whSA==
+        d=gmail.com; s=20260707; t=1797993334; x=1798598134; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
+        b=YnMGlvZsayesdtps0JHeY4yP9JZsFrcQJ3F41sMbzk713l32k9ZJprqrb13jhzhrlY
+         OgC6tCkWfNbzU6hSIGlNGnfzJAzBraXiQoFeGhg4wcqMNG7vY+NKPhRiJanMmpktM2GG
+         YxlEtcaw/Awckark/qLv3NFIhPJDPDI7KlHXbDPufW4WDJf5bqn5Ewu5ez69pJdMy1TJ
+         oMXvV4JXxdwhz8FdB5KxXK7/IfoaTxsXo4WaGXpi6Kkm0UYG1RC3qPu1CQFBfnXLR9TR
+         GDRqI9t/rw+YFII+UnUtuQcgPpF7NrO/DWUH/VDLrN0WP+40wXXArhseP6JGASmH+/bX
+         r8Cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797986309; x=1798591109;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
-        b=xwBihSD22Q88FIt0wXfnSzIGHVe5cr+Z1hW8GPzpX5cfXu1Hz6GTHRCkPWoXiqkAhF
-         bEkEiePiGOHfMe9uNuEagDO3J+jFVDRgKnWzRFMmAP6oMsam6tWRQe2JvXU9XDJMRAVQ
-         NbzdVWdphGWNI0x6ooDXsvQTMYJF9tmHMACeoImewLVuXssZjF0B6oP24dCs0map9Zoy
-         +mYZk3PZ/sVXogoYFvIC7Bm9khO6Tyei+xjGMmldEGqjyupg9X9jWJP9U3d6kS3Mbemz
-         Kqvqr0BmJ7FCHXOXjlStd2/C39VW2pUTtx+bohI3Ejo6yg8zNI2Cuf9j+QO1A6zMAIt+
-         44Ww==
-X-Forwarded-Encrypted: i=1; AL+hErENpfhlA12tyCTEKSI1FdyUjWNAy0a5NvWXrkbBax7RzLGhHhtunjwOhekpcEsxYBjNYFdMeCrANwT5fHU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG55LFTTdO/OS0qaTdibfMVNuELHgz9zQHuz4PQkn/0MiLF4HN2
-	zQCFLFaojGGcKdrAJy/d9exhJ5BTDCP8D4ZBNmG9YeHuBomW7j4F2/oH
-X-Gm-Gg: AZFdTZdnWxaFDU+AG9YR1NpGugDl5ee9+HKDszzHV7FeT7CoXCZbIY+xwIf89GcLxSK
-	JsYdzMgpgpICwkX3ffZWkfrPyLBYdEzFgWI+PJffNpsDnDnujlaSrrzY9UVT0qaJE3ZDOtdEQkg
-	MF2x7mnTUC6H5nwi4qADcDDbJPW7Wo58ZEeWgY9uMX96psKWXDhVbOmmwIbPbftQI3lL6vQWsZw
-	BdvK3uJX/4kKBDsF1u8cRN2yHM+nog5xa5fxO7aqvQgNYceQIBW5Vbho5E493ogy5C2taZixncw
-	/uOAwZ8fW9xlKDlwkbvYElEpuNHLW5V54XMQazvKHI5vSoBJCPfZlEUWvcCBsXpOpm3GFA0RkhR
-	piPp3xI6ciThig/Jeiuha7kFjdaaJ9d59QXIuFKXrgVcBtBLNeGYeXwCzjiGgb8KkmA0XQxn1sL
-	MIzh/meB2jbjj3K2lIyTHiy2L30y9vIhigydPEE7nyeIqOoSiSWr3D9CVDzx5XVDyuqLlbirYpa
-	7mQ3z0uj5x6F9D+7KnsXXRKXjV52WY8ki0Ku74oO7lOY/gh4E74+YtObHEreXMpGbqjOoalcAyU
-	g6ioDGqeOi99SfeUXSA3KhYmZ3rx/ylvSKcJtZHN4OqzcfFt/+NPKZilgMZ5rXvm7vjcOrNxiT1
-	kDIclOK+j8AudFkLMVb7/UqarICqqKVuh522nDZ63+Mw62tXqTXliYh2hVCyopI1Rqt5qpqCLvA
-	==
-X-Received: by 2002:a05:6102:3e84:b0:7dd:8006:bade with SMTP id ada2fe7eead31-7ddbffe4f04mr1300763137.7.1797986309305;
-        Tue, 22 Dec 2026 16:38:29 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm3893399137.9.2026.12.22.16.38.27
+        d=1e100.net; s=20260707; t=1797993334; x=1798598134;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
+        b=E0Ot5V0nMfwu0JE9FF0guq0LdCxq5qNwE8qI6JUYQNxNwqXUKO9yOrKS2kQr/Y6wop
+         TGtmrYgMB0zKQUof/hGSaR9YpHL8tsyvOmg1h3GN9AV7LFQ9T/c3I0D9oodELiv23R2A
+         th9XQzHYhJUnvUHi/AdGVPAvHhKHQbYcxK7Bs4F7QlEBti0FdSIjPAdBEQx4peIhsMEM
+         kaKir05HY6PWWzR4t6XBIVQFDvOxFZcQGxxTvRjRIoDuYF+V02PwLOcTRCmb5pS0yvG2
+         Dy6o4YjbhhoBksxOVNc/OBYIUsD+ihpHj1sHtfzu7g18giC+3mOAlw7WC4wW4YAemTDm
+         nmlQ==
+X-Gm-Message-State: AB4q+uGscr89EGaYHKg0L/zq5uNwHj5EgysXcNDXxrN+tofafkWt30pH
+	LljLLgmLdfhTex4KUOISiVTAjRaE5URNGTGPb9ePmSrHdYCafuCf+tIpdZMS5876
+X-Gm-Gg: AZFdTZd3YEEnlOPHpUat8UtNU+JE8UEkrBtaNJPRZa6+MpBJxlWYpvlag5fQhqnjHM2
+	WvVvg/3ekMbtQfdKqt1RYa9PKd7fJHUNTz9rIIrYKBwALGGLJ7SSExYPS1C1qw7lDHo9nUm/Kp7
+	BKSljc1t2dm3AqSveZUnhDv3JtEvxO5h8dYwE4bEHWVl1r0Y+RwALCY4nZobp+meAQhsRkxLjt4
+	iruY79KEa55rgtKdj9IFodD2I0Z8jTeHLlRZC1i+f/IaxmKOWpUMd535oC0kReevd+DGTsq+y01
+	jR6IFs58zUtdM4eAISWBjFsxc0rGsUiuSc+F4o9PU3w1+7WYpAYMqCpFBjzAyqYjtHJZ1vCv6fP
+	LkPy780kmGOuWi8bj7OTSy0hmJFD7xS2uUlHnQ8m8zU3t/Z79hcOuPYUBPxHbOhaFH3ZzQ/Z0P7
+	azIncEoeW35hdBL3/KMNm/gZaiUTM3I13hzeF69k4t9vT7Xpifa2XflvrbZugeljuRXui1J7nAV
+	XIAR3LRRMD2hPTQ12WisOKoqfmspo/ByYZqrTns7MiEMp1IwZIbJNliuTqY69WBYTNuiezJQG6z
+	OQBSn2HpexsX2BbtKS2i1T3Ttlek1Klds967rQLShGwAeFvncHYj6FEpBC/wLr3YB22qnHcnZ9K
+	odDEquZofM+YnOEh1LjkYRUS5LKlzNvIQ6J+PHJ+Qf5+lHeDfii97TnD81/rT
+X-Received: by 2002:a05:690e:11c3:b0:680:47ab:164d with SMTP id 956f58d0204a3-6820eb1e7dfmr1614871d50.28.1797993333599;
+        Tue, 22 Dec 2026 18:35:33 -0800 (PST)
+Received: from localhost ([208.104.138.160])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a5551sm4914164d50.6.2026.12.22.18.35.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:38:28 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:38:25 -0800
-Message-Id: <DNROY9S7E74R.3OTQO0H6W9ZWK@gmail.com>
-Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, <bpf@vger.kernel.org>,
- <linux-parisc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH RESEND bpf-next 0/2] bpf, parisc: Add support for
- BPF_MOVSX in the JITs
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nicholas Dudar" <main.kalliope@gmail.com>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>
-In-Reply-To: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
-References: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
-Content-Transfer-Encoding: 8bit
+        Tue, 22 Dec 2026 18:35:32 -0800 (PST)
+Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
+	by framework [203.0.113.13] (msmtpd) with ESMTP;
+	Tue, 22 Dec 2026 21:35:30 -0500
+From: Matt Turner <mattst88@gmail.com>
+Date: Tue, 22 Dec 2026 21:35:10 -0500
+Subject: [PATCH v2] parisc: Drop 64-bit csum_ipv6_magic() inline assembly
+ variant
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -109,25 +95,115 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-b4-parisc-csum-v2-1-7b68478af363@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/13MywrCMBCF4Vcps3YkSWsUV30P6SKdJO2AvZBoU
+ Ere3Vhw4/I/cL4NogvsIlyrDYJLHHmZS6hDBTSaeXDItjQoobRUSmDf4GoCR0KKzwkN1ba+WG1
+ OpKCc1uA8v3bw1pUeOT6W8N79JL/rj5L/VJIoUdO5Eb0XwlvRDpPh+5GWCbqc8wfi6wEQrAAAA
+ A==
+X-Change-ID: 20261220-b4-parisc-csum-ac3d38d6a5c2
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>
+Cc: linux-parisc@vger.kernel.org, stable@vger.kernel.org, 
+ Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3655; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=fGgbT4jkb3/1tty9WUKaJs+wdgB3q/WsOf1LSIMkw58=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1jQsnXBGdkK1d2cjxezrflkt5rScarj5X8bV4kr50p
+ 8+6+nv/OyayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChY8TAxSkAU930npHhkDVnwtx7M9zWa4uLLsyepRpjxG3syKLt5uuvpZ3ExX6ckeH1vWB+BrU
+ fefVRJ50OJ2p7+YSw6S1aHsY538lA82XpLzYA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-On Tue, Dec 22, 2026 at 01:21 PM Nicholas Dudar <main.kalliope@gmail.com> wrote:
-> Tested under QEMU on a 32-bit and a 64-bit kernel, with test_progs
-> built as a static 32-bit binary with jit_insns only. jit_insns/movsx
-> fails without and passes with the patch for the respective JIT, and no
-> other jit_insns subtest changes. jit_insns/helper_calls is left out on
-> the 64-bit kernel, where it does not complete with or without the
-> series. Not tested on physical hardware. The commands and output are in
-> the patches.
+On 64-bit kernels, csum_ipv6_magic() loads the source and destination
+addresses with ldd, but struct in6_addr is only 4-byte aligned. When a
+packet such as a TCP RST triggers a Neighbor Solicitation, saddr points
+into that packet's IPv6 header, which may not be 8-byte aligned, and the
+loads trap on an HP C8000:
 
-Helge,
-could you pls review the series and test it on hardware if you have it?
-On 32-bit and 64-bit kernels with CONFIG_BPF_JIT=y:
+ Kernel: unaligned access to 0x690baaec in ndisc_send_skb+0xb4/0x5d4 (iir 0x0e7010f5)
+ Kernel: unaligned access to 0x690baaf4 in ndisc_send_skb+0xc0/0x5d4 (iir 0x0e7010f7)
 
-  ./test_progs -t jit_insns/movsx
+Use the 32-bit assembly on 64-bit kernels too. It only does 4-byte
+loads, and add,c takes the carry out of the low word, so it does not
+depend on the upper halves of the registers.
 
-With your ack I can take it via bpf-next.
+It is also faster than the generic C implementation, for which GCC does
+not use the carry bit. On a PA8900 running a 64-bit kernel, perf counts
+33 cycles per call for the inlined assembly and 53 for the generic
+implementation, both including 13 cycles of benchmark loop overhead.
 
-> base-commit: 0021f17128de5dc0b19f1a523f448df2440d8088
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://lore.kernel.org/all/Zc9XW-TxQKp84vMt@p100/
+Suggested-by: Helge Deller <deller@gmx.de>
+Cc: stable@vger.kernel.org # v6.18+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Changes in v2:
+- Keep the 32-bit assembly and use it on 64-bit too, instead of switching
+  to the generic implementation (Helge). It is faster than the generic C.
+- Retitle and reword the commit message, with measurements.
+- Link to v1: https://lore.kernel.org/r/20261221-b4-parisc-csum-v1-1-6c740bf00fd0@gmail.com
+---
+ arch/parisc/include/asm/checksum.h | 29 +++--------------------------
+ 1 file changed, 3 insertions(+), 26 deletions(-)
 
-That's bpf-next from Nov 12.
-Pls rerun the test on the current bpf-next.
+diff --git a/arch/parisc/include/asm/checksum.h b/arch/parisc/include/asm/checksum.h
+index 382758808726..68344f3f325f 100644
+--- a/arch/parisc/include/asm/checksum.h
++++ b/arch/parisc/include/asm/checksum.h
+@@ -33,32 +33,10 @@ static __inline__ __sum16 csum_ipv6_magic(const struct in6_addr *saddr,
+ 
+ 	__asm__ __volatile__ (
+ 
+-#if BITS_PER_LONG > 32
+-
+-	/*
+-	** We can execute two loads and two adds per cycle on PA 8000.
+-	** But add insn's get serialized waiting for the carry bit.
+-	** Try to keep 4 registers with "live" values ahead of the ALU.
+-	*/
+-
+-"	depdi		0, 31, 32, %0\n"/* clear upper half of incoming checksum */
+-"	ldd,ma		8(%1), %4\n"	/* get 1st saddr word */
+-"	ldd,ma		8(%2), %5\n"	/* get 1st daddr word */
+-"	add		%4, %0, %0\n"
+-"	ldd,ma		8(%1), %6\n"	/* 2nd saddr */
+-"	ldd,ma		8(%2), %7\n"	/* 2nd daddr */
+-"	add,dc		%5, %0, %0\n"
+-"	add,dc		%6, %0, %0\n"
+-"	add,dc		%7, %0, %0\n"
+-"	add,dc		%3, %0, %0\n"  /* fold in proto+len | carry bit */
+-"	extrd,u		%0, 31, 32, %4\n"/* copy upper half down */
+-"	depdi		0, 31, 32, %0\n"/* clear upper half */
+-"	add,dc		%4, %0, %0\n"	/* fold into 32-bits, plus carry */
+-"	addc		0, %0, %0\n"	/* add final carry */
+-
+-#else
+-
+ 	/*
++	** struct in6_addr is only 4-byte aligned, so do not use ldd, even on
++	** 64-bit.
++	**
+ 	** For PA 1.x, the insn order doesn't matter as much.
+ 	** Insn stream is serialized on the carry bit here too.
+ 	** result from the previous operation (eg r0 + x)
+@@ -82,7 +60,6 @@ static __inline__ __sum16 csum_ipv6_magic(const struct in6_addr *saddr,
+ "	addc		%3, %0, %0\n"	/* fold in proto+len */
+ "	addc		0, %0, %0\n"	/* add carry */
+ 
+-#endif
+ 	: "=r" (sum), "=r" (saddr), "=r" (daddr), "=r" (len),
+ 	  "=r" (t0), "=r" (t1), "=r" (t2), "=r" (t3)
+ 	: "0" (sum), "1" (saddr), "2" (daddr), "3" (len)
+
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261220-b4-parisc-csum-ac3d38d6a5c2
+
+Best regards,
+-- 
+Matt Turner <mattst88@gmail.com>
+
