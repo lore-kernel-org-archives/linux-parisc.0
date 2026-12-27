@@ -1,52 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798395925;
-	b=EZjTS7RaqPQxeJDqH0Upbv1Po25ba/iW/BCNzCKQ+Xz30WQkbFUtaUPCvfU69CQDByYN
-	 INlDn/4M8Y40A3TsWSkINuC9VGSATyWRG2YK/a4JLMyp/Aey3ZobSh6+9O9ICll1qSoUd
-	 4mE91fxoBz7ByBKo1xcuHrJOs9K+bREpVGz3R0mfsplBfpaHGR6IHrktGXYU+hFM0tVj8
-	 uj1t2UPT/L23fKJy/aBsNJ0pKq8QCxClftGDoe+rHJb7GXGqs0Tw/xbCOV6R0dKDOQ/Ek
-	 kzbbSkKOBQmFFzUGy6EkIk9FAG2FlajqtxLZBkNuAlFkV8t1gYmjrUOKd04GaSR+6Sw==
+	t=1798403558;
+	b=tJbtm4rj4zG/7SSTV7IbElnbanKwZWcfMxjjHbVrKJ6Rx8rrZVF9GegWCHBbTWQwkWOW
+	 GiQaCZDoym3FhweszgJ5K8s65ulrZSVx7BNBxjqfpQ14i7G0pWvgs5hgB+uwkxgh0XRPy
+	 GBteoizTmzYiOMpZTbX02DH6O1Uo6vecCe+bxVhvoXESxfRwAXa13pPI6lRzyAT/+CY/w
+	 +HDKoUsaqfyQHU9AjDQWPYKBmigzHXJeMHGH2U1s+tCc3NKKhhHPixCOYdN86gULfVujl
+	 7ejdemZRGuujAgAukeHNnEeh4/jRBJLRy8xuF3YlBGSMbHM0VIQU4FjY2Vn1Kl6EyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798395925;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
-	b=xdRcvxG4i0Po8rHJhaL5LEXzbVkWd70nqxOxnsngLZn+khWfQDFgTibcjnj7Nbr9u1TC
-	 ji3BswzcDIdQ9SmeP3acoiIBrQnrAJ19dt00SFTrLJbEabVn5dPADWLEIg/4UhyAaTcqH
-	 QlVNn2251/lgGGwX8q1HAJxBE+LwU1Gdx/+q2BuKN0rVflaoUTaVPgKlPcF/0tfImiWxP
-	 TugaPvpLbYTXBEUDtxkgFwjswlTPgmPEfy8pMcLcLqTdMUKfMh85rlu94Bd4qsj1Pw0+7
-	 gBzVEMqje4RrHxF/vsqhzsEntQOhvSFdXg8/D8SK2GOKoCASR2YLUhGFhAanh5kh63g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403558;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	b=lWmNE6xzPpZQru8QSBxv/CW8yyrbQiynIgBLHGG/Ypc1FCNZn6k6UvmL2DpeVu0RtXsQ
+	 M8c6BMfpw+ej9AzvjbBp8XYsjIJkv5qO4hi+ZXoQNLSDOjU2D/SfZb6laBM9ozHBdIof/
+	 ziZislKp95X18HN0rJgprgBzZkBgcGFNzm28U3VpXzgxjMl7+mqjwIhVhJJAXHNKzY6Kt
+	 osPKqG2Ez9xrk6YUPfVeNCWpdKsv7LbqgnRf3klM/BkGRNxumv9GqsBdi0riYbPp5LMYj
+	 DzSSs5E9kYyn5fpfDTi0VB8Qg43q1cCLBkRkMV517+ERQlJdF6DadQ6qv2ErRbIdagQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEt3lp+a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B9B606A31A
-	for <linux-parisc@vger.kernel.org>; Sun, 27 Dec 2026 18:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2023606A31F;
+	Sun, 27 Dec 2026 20:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2023606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEt3lp+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3B51F000D9;
-	Sun, 27 Dec 2026 18:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798395925;
-	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
-	h=Date:From:To:Subject;
-	b=EEt3lp+apgUnXcNvewSedSgohO6H0784gVnHpSVzQnEeFuORhOD3hRmNdmh9iBiEp
-	 jQXXQuqwqnyxFEwrmmap/SrqPr6SBlELnR5JM/Gk5/CqtKRHrqwgMkyQupn9+K0A0Q
-	 WvuNafI1nIKW4V58pwIQhxaQ5C+qNlZ8q1RC5DhMfeF0lSFAcq/iNMkDhvZ0/H943y
-	 YcMmy9a7VoWp6Zgf01i8jqmNguoVWk+fFGuPPRqmNVRb/IXtjNixvdkN7qH7F2Gs/2
-	 +2MzqDaxy+sn0fXcvN43+EFqlm7D6I3MGDLu+FKHMgOVb07ObAjY8B9LeECfpHDQ0Z
-	 i/KnqNw1///kQ==
-Date: Sun, 27 Dec 2026 19:25:21 +0100
-From: Helge Deller <deller@kernel.org>
-To: linux-parisc@vger.kernel.org,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	John David Anglin <dave.anglin@bell.net>,
-	Matt Turner <mattst88@gmail.com>
-Subject: [GIT PULL] parisc architecture fixes and updates for v7.5-rc1
-Message-ID: <azFYEXqpYIYzXbLr@p100>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1798403550;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=O8glIC775WZ3MwDGDUG0SIwGm3erVQpUqmdx54CdoelfkAg3nRMEsImQbv6e9Ju7C
+	 R/vEOlAuAGfjQBYp47SvIxzqLF3oIbm3eNFTRDk0QJMqwm1kTORnNRQD5JgdghIetS
+	 izCIf+U+qBPK2fP4fhWF9ksZoFMKho1mTmeVl0lHwG/Q4g+HmwG/bXsIA2K41r+yam
+	 uQ2y6GNR9L+0Shhu/81Cfm/9R1yfJGPj26qV5rMThBGpz8b98Mptr8gmCqoq1OYCL8
+	 DUxTYa+Oke5g4eUsW8qmUtdZTphkRccNv/2vGvWy0ffmsRdqn/bBsgCpxQ8taig+Z0
+	 2LltEc12o7AWQ==
+Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3d6Gpjzkb0;
+	Sun, 27 Dec 2026 15:32:29 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	lkmm@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	linux-parisc@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	netdev@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>
+Subject: [RFC PATCH 0/4] rcu: Order initialization before the stores after rcu_assign_pointer()
+Date: Sun, 27 Dec 2026 15:32:22 -0500
+Message-ID: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -56,110 +93,125 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+On arm64 and parisc, the memory model allows an RCU reader to see an object
+before its initialization. The reader would then follow an invalid pointer,
+and could crash the kernel.
 
-please pull the changes for the parisc architecture for 7.5-rc1:
+This needs an updater which does two steps in the same critical section:
 
-Matt Turner contributed many really cool things this time. He fixed the clock
-synchronization issues we faced with the last few kernels, he added support for
-performance counters on the latest CPU generation, and he found the
-undocumented bit in the IOMMU which will probaly allow us (after more than 20
-years) to support the AGP graphics card in the C8000 workstation.  John David
-Anglin fixed an issue which prevented programs with small stacks to start (on
-stack-grows-upwards architectures) and Zhang Jiao and Anh Nguyen Hoang
-provided patches to improve locking of the IOSAPIC and fixups in failure
-paths.
+- it publishes an object with rcu_assign_pointer(),
+- it then stores a pointer to this object in another place, without
+  rcu_assign_pointer().
 
-Thanks!
-Helge
+rcu_assign_pointer() orders the initialization of the object before its own
+store, but not before this later store. These updaters do the two steps:
 
-----------------------------------------------------------------
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+- RCU lists, when an entry is added and the entry before it is then
+  deleted: sctp, nf_tables, mac80211 and TCP congestion control.
+- RCU lists which are also read backward. list_add_rcu() alone does both
+  steps, for ->next and then for ->prev: the namespace tree.
+- rbtrees, when the insertion does a rotation: xfrm and nexthop.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+Only the list users in networking and most users of the rbtree were
+checked. Other code can have the same problem.
 
-are available in the Git repository at:
+The comment of RCU_INIT_POINTER() allows the second store without any
+ordering. This was correct until v3.15, when rcu_assign_pointer() had a
+write barrier. Commit 88c1863066cc ("rcu: Define rcu_assign_pointer() in
+terms of smp_store_release()") replaced it with a store-release. The order
+was lost on arm64 then, and on parisc in v5.9. This series gives it back,
+and keeps the store-release. The other architectures did not lose it.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.5-rc1
+This was found by reading the code. The Linux kernel memory model (LKMM),
+the arm64 model of herd7 and the PA-RISC 2.0 manual allow it. It was not
+reproduced on hardware, and I know of no report.
 
-for you to fetch changes up to 02702a0c189ee62dce3108402e6567663a6b5e4e:
+The patches do the following:
 
-  parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant (2026-12-23 14:05:06 +0100)
+- Patch 1 adds smp_wmb__before_release(). It is a write barrier on arm64
+  and parisc, and is empty on the other architectures.
+- Patch 2 adds it to the LKMM.
+- Patch 3 uses it in rcu_assign_pointer(), with litmus tests.
+- Patch 4 fixes the ->prev updates for the readers which walk a list
+  backward.
 
-----------------------------------------------------------------
-parisc architecture fixes and updates for kernel v7.5-rc1:
+The cost is one more "dmb ishst" on arm64, and one more "sync" on parisc,
+for each rcu_assign_pointer() of a pointer which is not a constant NULL. In
+an arm64 defconfig, without drivers/ and arch/, this adds about 1270
+barriers. I did not measure the cost at run time.
 
-- Fix clock issues by synchronizing cr16 across CPUs on SMP
-- Add performance counters for PA8800/PA8900 CPUs
-- Fix HPMC (crash) handler on SMP kernels
-- Clear undocumented ROPE_CFG bit 2 on Pluto to DMA for AGP graphic card
-- Fix IOMMU mappings of more than BITS_PER_LONG IOVA pages
-- Handle allocation failures in arch_dma_alloc()
-- Fix start of programs with small stacks on CONFIG_STACK_GROWSUP
-  architectures
-- Fix locking in iosapic_unmask_irq()
-- Fix NULL pointer dereference in ccio_cujo20_fixup()
-- Drop 64-bit csum_ipv6_magic() inline assembly variant
+Two other ways add fewer barriers on arm64. Neither covers the code which
+has its own RCU lists and trees. This is why the fix is in
+rcu_assign_pointer() for now. One of them could replace it later, once the
+users are checked:
 
-----------------------------------------------------------------
-Anh Nguyen Hoang (1):
-      parisc: pci-dma: Handle allocation failures in arch_dma_alloc()
+- Use the new barrier only in the RCU list and rbtree functions.
+- Use a store-release in the RCU deletion functions. This needs no new
+  barrier function. But it adds a barrier to each deletion on architectures
+  which do not have the problem, such as riscv and powerpc. The rbtree
+  would need its own fix, in the rotations.
 
-John David Anglin (1):
-      fs/exec: Fix off-by-one stack expansion overshoot on CONFIG_STACK_GROWSUP
+The patches are marked for the stable kernels. Patches 1 and 2 are there
+because patch 3 needs them.
 
-Matt Turner (22):
-      parisc: Load the CPU number with ldw in the TOC handler
-      parisc: Fix the HPMC handler stack on SMP kernels
-      parisc: Let only one CPU run the HPMC handler
-      parisc: Pass the fifth PDC argument in a register in the HPMC handler
-      parisc: Skip the IODC console init in the HPMC handler on 64-bit
-      parisc: Print the parisc_terminate() report on nbcon consoles
-      parisc: perf: swap the PCX-U and PCX-W RDR tables
-      parisc: perf: add an RDR table for PCX-W2 (PA-8700)
-      parisc: perf: add PA-8800/PA-8900 RDR and DR2 access
-      parisc: perf: program the PA-8800/PA-8900 counters
-      parisc: perf: add a perf events PMU for PA-8800/PA-8900
-      parisc: perf: add PA-8800/PA-8900 event sets and an instruction filter
-      parisc: perf: add PA-8800/PA-8900 memory and branch events
-      parisc: Synchronize cr16 across CPUs on SMP
-      parisc: sba_iommu: clear undocumented ROPE_CFG bit 2 on Pluto
-      parisc: sba_iommu: fix mappings of more than BITS_PER_LONG IOVA pages
-      parisc: iommu-helpers: let iommu_coalesce_chunks() fail
-      parisc: sba_iommu: return errors when out of IOVA space
-      parisc: sba_iommu: move sba_alloc_range() below sba_free_range()
-      parisc: sba_iommu: release delayed frees before failing a mapping
-      parisc: ccio-dma: return errors when out of IOVA space
-      parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant
+Question for the reviewers: is the cost in rcu_assign_pointer() acceptable
+on arm64 and parisc for now, or do you prefer one of the two other ways?
 
-Zhang Jiao (2):
-      parisc: fix race in iosapic_unmask_irq() missing spinlock
-      parisc: fix NULL pointer dereference in ccio_cujo20_fixup()
+Request to the arm64 and parisc maintainers: could you please test this
+series? It was not run on these architectures. These results would help:
 
- arch/parisc/include/asm/checksum.h   |  29 +-
- arch/parisc/include/asm/ropes.h      |   1 +
- arch/parisc/kernel/Makefile          |   5 +-
- arch/parisc/kernel/hpmc.S            |  56 +++-
- arch/parisc/kernel/pci-dma.c         |  12 +-
- arch/parisc/kernel/perf.c            |  88 +++++-
- arch/parisc/kernel/perf_asm.S        | 163 ++++++++++
- arch/parisc/kernel/perf_event_mako.c | 586 +++++++++++++++++++++++++++++++++++
- arch/parisc/kernel/perf_mako.c       | 565 +++++++++++++++++++++++++++++++++
- arch/parisc/kernel/perf_mako.h       |  88 ++++++
- arch/parisc/kernel/perf_mako_image.h | 208 +++++++++++++
- arch/parisc/kernel/time.c            | 238 +++++++++++++-
- arch/parisc/kernel/toc_asm.S         |   2 +-
- arch/parisc/kernel/traps.c           |   6 +
- drivers/parisc/ccio-dma.c            |  54 +++-
- drivers/parisc/iommu-helpers.h       |  29 +-
- drivers/parisc/iosapic.c             |   3 +
- drivers/parisc/sba_iommu.c           | 193 ++++++++----
- fs/exec.c                            |   3 +-
- 19 files changed, 2190 insertions(+), 139 deletions(-)
- create mode 100644 arch/parisc/kernel/perf_event_mako.c
- create mode 100644 arch/parisc/kernel/perf_mako.c
- create mode 100644 arch/parisc/kernel/perf_mako.h
- create mode 100644 arch/parisc/kernel/perf_mako_image.h
+- a build and a boot test,
+- the cost of the new barrier, for a workload with many RCU updates,
+- if you know it, whether your CPUs reorder a store-release and a later
+  store in practice.
+
+Testing: each patch was built on x86-64. The series adds no instruction
+there. On arm64, the main directories were compiled, but no kernel was
+linked. parisc was not built, and nothing was booted. The ordering was only
+checked with herd7.
+
+This series was developed with assistance from an LLM.
+
+Based on v7.4.
+
+Mathieu Desnoyers (4):
+  locking/barriers: Introduce smp_wmb__before_release()
+  tools/memory-model: Add smp_wmb__before_release()
+  rcu: Order initialization before the stores after rcu_assign_pointer()
+  rculist: Fix the ->prev updates for the readers of
+    list_bidir_prev_rcu()
+
+ Documentation/RCU/whatisRCU.rst               |  3 +-
+ Documentation/litmus-tests/README             | 11 ++++++
+ .../rcu/RCU-list-add+assign+del.litmus        | 38 +++++++++++++++++++
+ .../rcu/RCU-list-add+release+del.litmus       | 38 +++++++++++++++++++
+ .../rcu/RCU-rbtree-link+assign+rotate.litmus  | 35 +++++++++++++++++
+ .../rcu/RCU-rbtree-link+release+rotate.litmus | 34 +++++++++++++++++
+ Documentation/memory-barriers.txt             | 24 ++++++++++++
+ arch/arm64/include/asm/barrier.h              |  3 ++
+ arch/parisc/include/asm/barrier.h             |  6 +++
+ include/asm-generic/barrier.h                 | 33 ++++++++++++++++
+ include/linux/rculist.h                       | 13 +++++--
+ include/linux/rcupdate.h                      | 10 ++++-
+ scripts/checkpatch.pl                         |  1 +
+ .../Documentation/explanation.txt             | 10 ++++-
+ .../Documentation/herd-representation.txt     |  3 +-
+ .../Documentation/litmus-tests.txt            |  7 ++--
+ tools/memory-model/Documentation/ordering.txt |  5 ++-
+ tools/memory-model/Documentation/recipes.txt  |  7 ++--
+ tools/memory-model/linux-kernel.bell          |  1 +
+ tools/memory-model/linux-kernel.cat           |  3 +-
+ tools/memory-model/linux-kernel.def           |  3 +-
+ 21 files changed, 270 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
+
