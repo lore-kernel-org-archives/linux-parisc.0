@@ -1,77 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031623;
-	b=0YMRhZfQtwFdhxuIeedLhzm1yT11Y844jjciC+gCbOZSSjNIGEJ0JepHeSKSSxsZ4Uq4
-	 SXFU8kXSWzLcXCHVUcCMrQN/RiQFqnPG3EZkXmMXgi66vnkr8zYkqAVEMunKAeRJgXQEk
-	 6pe8P37K7ugUlMU3sl6VngP2YJbDiDIgGfpN4WYVORX6zQtNN/S0vvKTBBUMQ4wy9hmTj
-	 +vJKsqanMfS/XJ4f7/3uoq9kmxNfopCumZeIVtTwAFx+F8WIznrwu0OJNElgZuSRLHCqi
-	 CzQrulVjCacAiZdilXQenicjCqNtjg02iD64lxwsOo8w5TxXnABxC+pI0O2Ta9Oho+g==
+	t=1798395925;
+	b=EZjTS7RaqPQxeJDqH0Upbv1Po25ba/iW/BCNzCKQ+Xz30WQkbFUtaUPCvfU69CQDByYN
+	 INlDn/4M8Y40A3TsWSkINuC9VGSATyWRG2YK/a4JLMyp/Aey3ZobSh6+9O9ICll1qSoUd
+	 4mE91fxoBz7ByBKo1xcuHrJOs9K+bREpVGz3R0mfsplBfpaHGR6IHrktGXYU+hFM0tVj8
+	 uj1t2UPT/L23fKJy/aBsNJ0pKq8QCxClftGDoe+rHJb7GXGqs0Tw/xbCOV6R0dKDOQ/Ek
+	 kzbbSkKOBQmFFzUGy6EkIk9FAG2FlajqtxLZBkNuAlFkV8t1gYmjrUOKd04GaSR+6Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031623;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=;
-	b=j4+/e43yD22b2PulQbdpAIy0k3cEEFAeEmULOixHc5o0S7WcwQ1k9ynkBRkr2XqnCknu
-	 7uXtS/BFrKz6aXoTKUhEnpW7Wee5hE5YxELfH47PN8rohU+WwR0iXjA5QM28WeHQ6f0Nv
-	 5lIIujFhWrxFfVGUYp8/JEW8gSQZuljwukmmWwFRTmtEzssC5kHCu4xUGIY/dECKB4kk5
-	 ZWHB1zMlaAAp0R1qAW1gxb+luXGPKw3t9Bc4ftrbfImX+pvJsdtoZdYbpTwwjQyqpeO5p
-	 PaD24a/p4dbqUD+6BS7EVL5zgPzUsdR+B0FClD6YzWqnibHpjWk/nFd7Sb+vYvBypSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395925;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
+	b=xdRcvxG4i0Po8rHJhaL5LEXzbVkWd70nqxOxnsngLZn+khWfQDFgTibcjnj7Nbr9u1TC
+	 ji3BswzcDIdQ9SmeP3acoiIBrQnrAJ19dt00SFTrLJbEabVn5dPADWLEIg/4UhyAaTcqH
+	 QlVNn2251/lgGGwX8q1HAJxBE+LwU1Gdx/+q2BuKN0rVflaoUTaVPgKlPcF/0tfImiWxP
+	 TugaPvpLbYTXBEUDtxkgFwjswlTPgmPEfy8pMcLcLqTdMUKfMh85rlu94Bd4qsj1Pw0+7
+	 gBzVEMqje4RrHxF/vsqhzsEntQOhvSFdXg8/D8SK2GOKoCASR2YLUhGFhAanh5kh63g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=dJ8m1NsO;
-	arc=none smtp.remote-ip=212.227.17.22
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEt3lp+a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20083606A33B
-	for <linux-parisc@vger.kernel.org>; Wed, 23 Dec 2026 13:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20083606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B9B606A31A
+	for <linux-parisc@vger.kernel.org>; Sun, 27 Dec 2026 18:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=dJ8m1NsO
-DKIM2-Signature:  i=1; m=1; t=1798031620;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LXBhcmlzY0B2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:M9paV5rjJz+uM5EzAvem4WDO0UGM
-   gWZ1SAhPH29dSo2WKcyAuFzw9otAnNn5bu8uwcof8ep8oR38771Nqmxiw5c2rrVE5BH30YZZxwI
-   WW9YP3G83uz0ArpZa5y4CKhjUrOLLNzrpGU9Iyp6XNuKHISs4Rw2jrlENJSnmyhe0Qs2tQ3KEXD
-   Nvh7ZVo7n6EuUYuFRipNPbq3YHSVk5bVOLnnXrKy2abyjmNcafbK5FOOa0F0PoIEa+nCLE+YcwL
-   dc1BlfgZJdZPw83/92/aDKLAhMkgWkFgTIkfMEW54CuAMQk6ht0oG9z8HyXcPq8BGemZu6AbLJW
-   dyHI4nJ9lrQ08g==;
-Message-Instance:  m=1;
- h=sha256:
-   A2Vc/LF6qaaGqdXkguaseN0ci1eZHkN18dnZO5STJrg=:
-   0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=,
-  sha512:
-   hH0QDT/Eafch5gKHO0T8XRkwP+zvJWDx2sap9irUlVXDM036gdLM0ZmSueXYLn3xwg0LxdlP6DQsifXRrhHBfw==:
-   cLwv88lWrAHqvozUWRBbpYIzoqzkKRTA5O8hkZ0RlrFhbduAFJoKJWnpHjXbQHDFbqK+fwLqUi0GGN+Gx1zAkg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798031580; x=1798636380; i=deller@gmx.de;
-	bh=0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=dJ8m1NsObsTVPma5aM77h7owce9n+y12mCHCZXPgLN4CT7sGEtuqvgasRBbh/hzm
-	 /XsxbjHSLV/7z6j9/tIJZ2qb8Wtim9LvJAcZuaKkV0eABFmIfy/NO58jdMr2pL+cW
-	 PNENt9d7E4tRMX8rsy2YvFgglPvtDfIVmvMz3dxsKD3P+gPPbLBxzkn3YoListBhp
-	 44a2A7YotnD2rnIcTKfNkbdQ5icmknfAAwdMbXYZ+2+ZGmABabWx+sBA7ngUb+db4
-	 ohPJc/H9TFuZEIahIjIqoC7bcORJQkccXDpZN+DqaOFyYlY3Ln1u9+9fkVnEmNVJA
-	 U2sL1agdMXt4lYMtnw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1N7i8Y-1yS39l2Bms-00wme3; Wed, 23
- Dec 2026 14:12:59 +0100
-Message-ID: <fda6ec00-b0f4-441d-b41f-1122ccbc403e@gmx.de>
-Date: Wed, 23 Dec 2026 14:12:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEt3lp+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3B51F000D9;
+	Sun, 27 Dec 2026 18:25:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798395925;
+	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
+	h=Date:From:To:Subject;
+	b=EEt3lp+apgUnXcNvewSedSgohO6H0784gVnHpSVzQnEeFuORhOD3hRmNdmh9iBiEp
+	 jQXXQuqwqnyxFEwrmmap/SrqPr6SBlELnR5JM/Gk5/CqtKRHrqwgMkyQupn9+K0A0Q
+	 WvuNafI1nIKW4V58pwIQhxaQ5C+qNlZ8q1RC5DhMfeF0lSFAcq/iNMkDhvZ0/H943y
+	 YcMmy9a7VoWp6Zgf01i8jqmNguoVWk+fFGuPPRqmNVRb/IXtjNixvdkN7qH7F2Gs/2
+	 +2MzqDaxy+sn0fXcvN43+EFqlm7D6I3MGDLu+FKHMgOVb07ObAjY8B9LeECfpHDQ0Z
+	 i/KnqNw1///kQ==
+Date: Sun, 27 Dec 2026 19:25:21 +0100
+From: Helge Deller <deller@kernel.org>
+To: linux-parisc@vger.kernel.org,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	John David Anglin <dave.anglin@bell.net>,
+	Matt Turner <mattst88@gmail.com>
+Subject: [GIT PULL] parisc architecture fixes and updates for v7.5-rc1
+Message-ID: <azFYEXqpYIYzXbLr@p100>
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -81,193 +56,110 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND bpf-next 0/2] bpf, parisc: Add support for
- BPF_MOVSX in the JITs
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Nicholas Dudar <main.kalliope@gmail.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
- linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
- <DNROY9S7E74R.3OTQO0H6W9ZWK@gmail.com>
- <CAJZwKkhAnb-bThtTRV1HjEmS+rmVi3X4tOmtgBCmynJfY_BNMw@mail.gmail.com>
- <DNRVUU3LBF4H.1MQQWXQUOUR71@gmail.com>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <DNRVUU3LBF4H.1MQQWXQUOUR71@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:gMfOmcGS6N1BZgRUzWKrjSb8DkDm3aMIRJun7yFWGvxgiiKPxVK
- MfYwvr6SWC9ZyUqBNjJpbOZ5t+Uqbjam72IsppX7l5YwBWCVkJxeg8LGCI3/pBhtZ7zjRrc
- Q5Bvt6O4eJAvnda6LAXnatrqXgja/O5meyr6BDqdmVNnUoTC4LO/zgaUo/3uaippBbecbuI
- vpQg0foteN/Dya438D5nA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:DIOpQIt3Tvc=;kIZLfxFLYAZYAghHZeh2lm02fGT
- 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
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 12/23/26 07:03, Alexei Starovoitov wrote:
-> On Tue, Dec 22, 2026 at 07:40 PM Nicholas Dudar <main.kalliope@gmail.com=
-> wrote:
->> Done on bpf-next 204d9a62039b. Both patches apply there unchanged.
->=20
->> movsx is the only subtest whose result changes, on both kernels.
->=20
-> Thanks for retesting.
-> I'll wait for Helge's ack.
+Hi Linus,
 
-For the series:
-Acked-by: Helge Deller <deller@gmx.de>
+please pull the changes for the parisc architecture for 7.5-rc1:
 
-Thank you Alexei and Nicholas!
+Matt Turner contributed many really cool things this time. He fixed the clock
+synchronization issues we faced with the last few kernels, he added support for
+performance counters on the latest CPU generation, and he found the
+undocumented bit in the IOMMU which will probaly allow us (after more than 20
+years) to support the AGP graphics card in the C8000 workstation.  John David
+Anglin fixed an issue which prevented programs with small stacks to start (on
+stack-grows-upwards architectures) and Zhang Jiao and Anh Nguyen Hoang
+provided patches to improve locking of the IOSAPIC and fixups in failure
+paths.
+
+Thanks!
 Helge
+
+----------------------------------------------------------------
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.5-rc1
+
+for you to fetch changes up to 02702a0c189ee62dce3108402e6567663a6b5e4e:
+
+  parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant (2026-12-23 14:05:06 +0100)
+
+----------------------------------------------------------------
+parisc architecture fixes and updates for kernel v7.5-rc1:
+
+- Fix clock issues by synchronizing cr16 across CPUs on SMP
+- Add performance counters for PA8800/PA8900 CPUs
+- Fix HPMC (crash) handler on SMP kernels
+- Clear undocumented ROPE_CFG bit 2 on Pluto to DMA for AGP graphic card
+- Fix IOMMU mappings of more than BITS_PER_LONG IOVA pages
+- Handle allocation failures in arch_dma_alloc()
+- Fix start of programs with small stacks on CONFIG_STACK_GROWSUP
+  architectures
+- Fix locking in iosapic_unmask_irq()
+- Fix NULL pointer dereference in ccio_cujo20_fixup()
+- Drop 64-bit csum_ipv6_magic() inline assembly variant
+
+----------------------------------------------------------------
+Anh Nguyen Hoang (1):
+      parisc: pci-dma: Handle allocation failures in arch_dma_alloc()
+
+John David Anglin (1):
+      fs/exec: Fix off-by-one stack expansion overshoot on CONFIG_STACK_GROWSUP
+
+Matt Turner (22):
+      parisc: Load the CPU number with ldw in the TOC handler
+      parisc: Fix the HPMC handler stack on SMP kernels
+      parisc: Let only one CPU run the HPMC handler
+      parisc: Pass the fifth PDC argument in a register in the HPMC handler
+      parisc: Skip the IODC console init in the HPMC handler on 64-bit
+      parisc: Print the parisc_terminate() report on nbcon consoles
+      parisc: perf: swap the PCX-U and PCX-W RDR tables
+      parisc: perf: add an RDR table for PCX-W2 (PA-8700)
+      parisc: perf: add PA-8800/PA-8900 RDR and DR2 access
+      parisc: perf: program the PA-8800/PA-8900 counters
+      parisc: perf: add a perf events PMU for PA-8800/PA-8900
+      parisc: perf: add PA-8800/PA-8900 event sets and an instruction filter
+      parisc: perf: add PA-8800/PA-8900 memory and branch events
+      parisc: Synchronize cr16 across CPUs on SMP
+      parisc: sba_iommu: clear undocumented ROPE_CFG bit 2 on Pluto
+      parisc: sba_iommu: fix mappings of more than BITS_PER_LONG IOVA pages
+      parisc: iommu-helpers: let iommu_coalesce_chunks() fail
+      parisc: sba_iommu: return errors when out of IOVA space
+      parisc: sba_iommu: move sba_alloc_range() below sba_free_range()
+      parisc: sba_iommu: release delayed frees before failing a mapping
+      parisc: ccio-dma: return errors when out of IOVA space
+      parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant
+
+Zhang Jiao (2):
+      parisc: fix race in iosapic_unmask_irq() missing spinlock
+      parisc: fix NULL pointer dereference in ccio_cujo20_fixup()
+
+ arch/parisc/include/asm/checksum.h   |  29 +-
+ arch/parisc/include/asm/ropes.h      |   1 +
+ arch/parisc/kernel/Makefile          |   5 +-
+ arch/parisc/kernel/hpmc.S            |  56 +++-
+ arch/parisc/kernel/pci-dma.c         |  12 +-
+ arch/parisc/kernel/perf.c            |  88 +++++-
+ arch/parisc/kernel/perf_asm.S        | 163 ++++++++++
+ arch/parisc/kernel/perf_event_mako.c | 586 +++++++++++++++++++++++++++++++++++
+ arch/parisc/kernel/perf_mako.c       | 565 +++++++++++++++++++++++++++++++++
+ arch/parisc/kernel/perf_mako.h       |  88 ++++++
+ arch/parisc/kernel/perf_mako_image.h | 208 +++++++++++++
+ arch/parisc/kernel/time.c            | 238 +++++++++++++-
+ arch/parisc/kernel/toc_asm.S         |   2 +-
+ arch/parisc/kernel/traps.c           |   6 +
+ drivers/parisc/ccio-dma.c            |  54 +++-
+ drivers/parisc/iommu-helpers.h       |  29 +-
+ drivers/parisc/iosapic.c             |   3 +
+ drivers/parisc/sba_iommu.c           | 193 ++++++++----
+ fs/exec.c                            |   3 +-
+ 19 files changed, 2190 insertions(+), 139 deletions(-)
+ create mode 100644 arch/parisc/kernel/perf_event_mako.c
+ create mode 100644 arch/parisc/kernel/perf_mako.c
+ create mode 100644 arch/parisc/kernel/perf_mako.h
+ create mode 100644 arch/parisc/kernel/perf_mako_image.h
