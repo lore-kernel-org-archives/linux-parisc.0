@@ -1,117 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427499;
-	b=hvPEsZkl5hb86vZsUBFy85aWlzHnrxOk9iewuDk5GquJGworRRf7HcZLHhfiAl2rJjA2
-	 d+HyVKQas0XW1ZDAiecNFSZD6CmWOWGKZAzZFR91Kdn7/d+IMznjh1f6wngZCFd1IqU76
-	 k029mdiMFTeF6JCaN5RhRPMdJgDKkGOWgJwjXUjq1TQiLWYK38cU7OTTf5KgWdSMRL2Rn
-	 gNt2whdCfwly8t302pbM3CEAk3T2RnEJ6sZrZucACPbSyh8QofV8G1qwV7Lpuc89CKZzY
-	 sml3B+7bZ99/aL1TNU5hlXhSkXVrZoUo0jGnkEqKaU6rzNUAqLUnfb/mQ8vs9r7fJgg==
+	t=1798471837;
+	b=x+HIJYD+HqwAuK/i8SGyN9ZykYPRq0tHmUeMyYN8sl9RGyRzToOUqb2ERbvdsPqSOjZD
+	 N1Ce3qQ9N88swtZs5U5kXBlSM5jGcZTPOnCGrRkblREeG5p+ACGxa42Aa7LomZ1AKeaNE
+	 rjRxBAOXFqYdxk24XkFKudu5VNs8tbuaQzeDUWAde1+ufQKUFQ8mRqq5etbhkpMJ6PnTQ
+	 vXWfbEX3VtcrxMvrSIxkaCSx3pS7aukKdGGi4oNSIDHGV9a/tUPcYn5omTDF1AkHVXHkY
+	 v1vrE1RA/30I3+Yo9uMyToYZkY1aNPuhsLRm/6+qH7iqExDMjIP1P+fZfdXyljHPSxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=KwQ9iulr8z/YoJTKBPYMYTId8dHcvqZdGRx9rXFJuI4=;
-	b=fTd2YXsBHOJDexlLr+ATKNJFipiePgd9ThuS1p/UJAEHqGmZqEMgOxGk2Zb/41zLVtGa
-	 qDT/LJ3IYb1aQy5MNlNBw5qsEG23Gt6f76jj8Bf3ynTF3Wou8/3WAqECAoUiWBafDi0rX
-	 0W+8lRTFnpqG4SB+IkGDIVNf7xa/yK2asYET+5+hwR5aLevAGepKUxXURmv1uNhmfeoGG
-	 NNx/p/AJAJ0F2P/HNb4FtLurw4uUVDat/6udyyUvfIqLRDaVn3wKuSo98UvJCeX7pq8QS
-	 kmq1eVHrFU6ywuE8RzNu6BObLVtitK0ar4CdJY1ycNkNk73sfDX3j7rn2tTqOqcdpIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471837;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	b=xZqPvr5SAFP+zrm8qutuM7l1yNUiWbiEbiHLPWWGWcomBXQDb3GKUWmdBZLX4GFCpGmR
+	 RMS6cTfc7og37N70RRkIqZY76N1MyDxiWBkP3FfcBv7uk7+U+7tSEv/uFrCp+QBZ/YQpA
+	 barPb/DSI6iKHFhrc/MSvOe09JayjLfh929JhIC1ncm8KrU7eOH16F02+QW0yhBasaGwW
+	 5nWcHCbwV+TY9wjbbdslESvFAJ6zWg63u2aG3+D0H1NWb305JhszvXs1zbVQcEzLMt3Wq
+	 qFgJrvtF0xnP3nAJCOWnUvuaIJy2xLNvRlEIokKbJxuLMocRa9fkBkdXWZ9J1LIH1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=IIgFwuGB;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93EB606A686
-	for <linux-parisc@vger.kernel.org>; Mon, 28 Dec 2026 03:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93EB606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644A7606A335;
+	Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644A7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=IIgFwuGB
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-95460a4e78cso606310985a.0
-        for <linux-parisc@vger.kernel.org>; Sun, 27 Dec 2026 19:11:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798427497; x=1799032297; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KwQ9iulr8z/YoJTKBPYMYTId8dHcvqZdGRx9rXFJuI4=;
-        b=IIgFwuGBjllecckXIxTrum0PYQAWjngFKvkO896HOtgtFT1LvHPiwUU2jsXR8iWoW5
-         8zIw2Jgv4osD77PZKU3wh1be4+LZJcrKsEB13QYKcbh1KDaCc/IoSfVYbPlxzkHZmGQx
-         BlfeiWmRKqvt+6nHbZZ49SAs3tw1HZn5XQDrhiFNLbvnMyZl2jDeG6/OTXtPq/5mMNUH
-         Kj4/c7r1YybOgOUpy1k2SGZFhVzIBf4pdyuwZREJk0PV0lrnipEZsntgQ8/O/6WmEx7q
-         XNP3H7md9cki7JYQa1CtiLnayfOPfqGHB4MhsD+PsH2nF0sqE9XN1eq/4bgDyOE3vtfb
-         NdZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798427497; x=1799032297;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KwQ9iulr8z/YoJTKBPYMYTId8dHcvqZdGRx9rXFJuI4=;
-        b=w18Duya3ayDM0mgskvFw7HK7NWrXAcCRItP9KZ6RurOVjqGu64KXvAykLQ6FDmzm6Z
-         qVw/7P1bcaS5Onpo5kW44i7VPcGVvrAD8ISCoaBS+7c53eYKH1l4gyhiCMrk3939DvdQ
-         r1jfy8NndUDBm0V4cz8CN0NBkXlxgVyf4eDqtQ5RerJCPJmlVxjM7M+Z7Ay5GOVauJq7
-         og+RfTvPRWLgBPL352P97/EKYRsylcPZVxddiPrJk0+eWPpjjkijP7puu7zlibqJx0Cf
-         Lc2/fLHJ4C+IrATqG8jzN7YapBcsTH86Ik6S06MYtJiDLfen2M5zzly+5ys7pT1UJYE9
-         mKLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOFNVck0JMNAL+sx+zOnnwpRKIdxmCrokdk+KN6Jjg6NXDIKjK9coGXnzok3IEqs4sl5H7e0gMA74mVP4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfkYfv4c6UmVd3penEYOlvoqQSVxL0/5ZXnwUDLr9e9CHOR5Uq
-	Rdd1q51qZ97IEnoD8EsnWY7/3JmKFAQH7HelNzxvQMBlGcypLHEQepef7+uk8+PVjw==
-X-Gm-Gg: AZFdTZfSPFfnib2OhXhmrbT2k67Kg1fWHhFcNEls8kb7K7n7w4SA+2EI1CaeXwk+7ir
-	cihnM+dRvVSUPwHrtnzh3Ri8m/SG1HlMt5Fu4136AFulpxFLE8tyGCFv0k0EPdrlbYrBQXlL89T
-	/ruunLD6jKGtolZ4zdy6odlvwIbUB8cVSFKdAzoALKOiWjtIp3X1E6FpXgYuvtZyYL9ph//RumW
-	bwv+FBLLr44accPqM/Re4djFcCZ/mjV6kRfqEm0JrN3GkHbNwPGeZuxkpYcJPVVeFAORdRz8as4
-	ozMK6HUo4FtCkz652iuoZyidym0mqbB0fj6p+FcMJG/oQroUusbgGuMT5Iv937BNL/pCGgfsNv9
-	K7iX545rz8IMvp0gS17yVe3jkD7KmgwmkOki0gwwRjRzc5LGyON3YlQgtyxVX4lU/BNyC8TCRAe
-	L8idlQ53XDzwrL7YmTe4WrumShijhvLeJ+LLIk6EQ5/5SNfUlkwwBUM3vmqkhRYIWqY9M/7KsGD
-	BI2IhrDeoOX9HYfIHkvd8ZGkqaYPhZEqVKrfLTEY9Y9pGV6ID5nWA9e6V5srpwEyVCnoGVm7mbw
-	gSgmuv76PmaeKrkOMTVyKOR/i82Pce3/NC07DIAstRBLvhwftto=
-X-Received: by 2002:a05:620a:2a12:b0:94c:b4e5:a911 with SMTP id af79cd13be357-95627842395mr3151530385a.8.1798427497356;
-        Sun, 27 Dec 2026 19:11:37 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm2085666685a.32.2026.12.27.19.11.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 19:11:36 -0800 (PST)
-Date: Sun, 27 Dec 2026 22:11:33 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Andrea Parri <parri.andrea@gmail.com>,
-	Will Deacon <will@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Boqun Feng <boqun@kernel.org>, Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>, lkmm@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	Helge Deller <deller@gmx.de>, linux-parisc@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, netdev@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>
-Subject: Re: [RFC PATCH 0/4] rcu: Order initialization before the stores
- after rcu_assign_pointer()
-Message-ID: <33e532e7-3c75-4fc9-b5e3-b42369321419@rowland.harvard.edu>
-References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
+	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798471834;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
+	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
+	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
+	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
+	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
+Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
+Date: Mon, 28 Dec 2026 16:30:31 +0100
 X-Mailing-List: linux-parisc@vger.kernel.org
 List-Id: <linux-parisc.vger.kernel.org>
 List-Post: <mailto:linux-parisc@vger.kernel.org>
@@ -121,47 +64,145 @@ List-Unsubscribe: <mailto:linux-parisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-parisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
+	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
+	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
+	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 
-On Sun, Dec 27, 2026 at 03:32:22PM -0500, Mathieu Desnoyers wrote:
-> On arm64 and parisc, the memory model allows an RCU reader to see an object
-> before its initialization. The reader would then follow an invalid pointer,
-> and could crash the kernel.
+
+
+On 12/10/26 22:04, Michal Wilczynski wrote:
+> The in-kernel LZ4 is a fork. The decompressor was last synced with
+> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+> hand. Upstream has made over 600 commits against lib/ since, and the gap
+> is maintained one cherry-pick at a time.
 > 
-> This needs an updater which does two steps in the same critical section:
+> That has left real bugs in place: for example, the forked
+> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+> input reads past its end and before the output buffer.
 > 
-> - it publishes an object with rcu_assign_pointer(),
-> - it then stores a pointer to this object in another place, without
->   rcu_assign_pointer().
+> This series vendors the upstream sources unmodified and adapts them at
+> build time, so a re-sync becomes a directory copy:
 > 
-> rcu_assign_pointer() orders the initialization of the object before its own
-> store, but not before this later store. These updaters do the two steps:
+>   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+>   upstream/lz4hc.c, upstream/lz4hc.h
+>   lz4_deps.h                        the build environment
+>   lz4_kernel_api.h                  hands the LZ4 names back
+>   freestanding/                     ISO C headers -nostdinc drops
+>   lz4_compress.c                    the kernel's entry points
+>   lz4_decompress.c
+>   lz4hc_compress.c
 > 
-> - RCU lists, when an entry is added and the entry before it is then
->   deleted: sctp, nf_tables, mac80211 and TCP congestion control.
-> - RCU lists which are also read backward. list_add_rcu() alone does both
->   steps, for ->next and then for ->prev: the namespace tree.
-> - rbtrees, when the insertion does a rotation: xfrm and nexthop.
 > 
-> Only the list users in networking and most users of the rbtree were
-> checked. Other code can have the same problem.
+> ---
+> Michal Wilczynski (17):
+>       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+>       lib/lz4: remove LZ4_decompress_fast() and its variants
+>       lib/lz4: add lz4hc_mem_compress()
+>       zram: lz4/lz4hc: size the streams by the library's constants
+>       f2fs: size the lz4hc context by the compression level
+>       lib/lz4: import upstream LZ4 sources verbatim
+>       lib/lz4: take upstream's larger in-place decompression margin
+>       lib/lz4: take upstream's rename of the local variable current
+>       lib/lz4: take upstream's lz4hc pattern analysis rework
+>       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+>       lib/lz4: add the build environment for the vendored sources
+>       arch: boot: put the LZ4 freestanding headers on the decompressor path
+>       lib/lz4: switch the compressor to the vendored sources
+>       lib/lz4: switch the HC compressor to the vendored sources
+>       lib/lz4: switch the decompressor to the vendored sources
+>       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+>       MAINTAINERS: add an entry for the LZ4 compression library
+> 
+> S. Biplab Raut (1):
+>       lib/lz4: add KUnit tests for compression and decompression
+> 
+>  Documentation/filesystems/f2fs.rst   |    2 +
+>  MAINTAINERS                          |   10 +
+>  arch/alpha/boot/compressed/Makefile  |    3 +
+>  arch/arm/boot/compressed/Makefile    |    3 +
+>  arch/mips/boot/compressed/Makefile   |    4 +
+>  arch/parisc/boot/compressed/Makefile |    3 +
+>  arch/s390/boot/Makefile              |    3 +
+>  arch/x86/boot/compressed/Makefile    |    3 +
+>  drivers/block/zram/backend_lz4.c     |    6 +-
+>  drivers/block/zram/backend_lz4hc.c   |   13 +-
+>  fs/f2fs/compress.c                   |    2 +-
+>  include/linux/lz4.h                  |  261 +--
+>  lib/Kconfig                          |   15 +
+>  lib/decompress_unlz4.c               |   22 +-
+>  lib/lz4/.kunitconfig                 |    5 +
+>  lib/lz4/Makefile                     |   17 +-
+>  lib/lz4/freestanding/limits.h        |   14 +
+>  lib/lz4/freestanding/stddef.h        |   15 +
+>  lib/lz4/freestanding/stdint.h        |   14 +
+>  lib/lz4/freestanding/string.h        |   14 +
+>  lib/lz4/lz4_compress.c               |  946 +----------
+>  lib/lz4/lz4_decompress.c             |  724 +--------
+>  lib/lz4/lz4_deps.h                   |  119 ++
+>  lib/lz4/lz4_kernel_api.h             |   34 +
+>  lib/lz4/lz4defs.h                    |  247 ---
+>  lib/lz4/lz4hc_compress.c             |  799 +--------
+>  lib/lz4/tests/Makefile               |    2 +
+>  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+>  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4.h               |  873 ++++++++++
+>  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4hc.h             |  402 +++++
+>  32 files changed, 8038 insertions(+), 2752 deletions(-)
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+> 
+> Best regards,
 
-It seems that things like list deletion have other problems in addition 
-to this one (although this is a particularly bad manifestation).
+Hi,
 
-For example, suppose you have an RCU-protected list containing A, B, C, 
-D, and E, and you do:
+Upstream LZ4 has released v1.12.0, which contains the four upstream
+commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
+rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
+patches go away.
 
-	list_del_rcu(D);
-	list_del_rcu(B);
-
-Naively, it would be logical to assume that a reader traversing the list 
-could encounter A, B, C, E but would never encounter A, C, D, E.  But 
-the unordered stores used by list_del_rcu() do not guarantee this.
-
-Maybe a better solution would be just to use store-releases in 
-list_del_rcu() and related routines.  What do you think?
-
-Alan Stern
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
